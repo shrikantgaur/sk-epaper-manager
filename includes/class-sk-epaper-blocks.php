@@ -54,6 +54,30 @@ class SK_EPaper_Blocks {
             )
         );
 
+        /*
+         * Hidden block used only inside the plugin's block theme templates
+         * (see SK_EPaper_Block_Templates). It prints the same reader / archive
+         * body as the classic PHP templates. Not offered in the inserter.
+         */
+        register_block_type(
+            'sk/epaper-template',
+            array(
+                'api_version'     => 2,
+                'editor_script'   => SK_EPAPER_PREFIX . 'blocks',
+                'attributes'      => array(
+                    'type' => array(
+                        'type'    => 'string',
+                        'default' => 'single',
+                    ),
+                ),
+                'supports'        => array(
+                    'inserter' => false,
+                    'html'     => false,
+                ),
+                'render_callback' => array( 'SK_EPaper_Block_Templates', 'render_block' ),
+            )
+        );
+
         register_block_type(
             'sk/epaper-archive',
             array(

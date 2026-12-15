@@ -19,18 +19,8 @@ wp_enqueue_style( 'dashicons' );
 
 get_header();
 
-$sk_epaper_post_id = get_the_ID();
-?>
+// The reader body lives in templates/parts/ so block themes can render the
+// exact same markup between their own header and footer template parts.
+SK_EPaper_CPT::load_part( 'single-epaper-content.php' );
 
-<div id="primary" class="content-area epaper-single-area">
-    <main id="main" class="site-main" role="main">
-        <?php
-        // View counting happens through the REST beacon in assets/epaper-script.js
-        // (with a noscript pixel fallback), so it keeps working behind page caching.
-        echo SK_EPaper_Renderer::render_viewer( $sk_epaper_post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-        echo SK_EPaper_Renderer::render_related( $sk_epaper_post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-        ?>
-    </main>
-</div>
-
-<?php get_footer(); ?>
+get_footer();

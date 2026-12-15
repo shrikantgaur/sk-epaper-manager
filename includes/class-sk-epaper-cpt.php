@@ -141,6 +141,11 @@ class SK_EPaper_CPT {
         // which is what the share default uses to tell old sites from new.
         SK_EPaper_Share::maybe_set_defaults();
         SK_EPaper_Migrations::maybe_upgrade();
+
+        // Reactivation after a deactivate cleared the daily purge.
+        if ( SK_EPaper_Stats::is_ready() ) {
+            SK_EPaper_Stats::schedule();
+        }
     }
 
     /**
@@ -151,6 +156,7 @@ class SK_EPaper_CPT {
     public static function deactivate() {
         flush_rewrite_rules();
         SK_EPaper_Migrations::unschedule();
+        SK_EPaper_Stats::unschedule();
     }
 
     /**
@@ -552,6 +558,39 @@ class SK_EPaper_CPT {
             return $theme_template;
         }
 
+        /*
+         * Block themes have no header.php / footer.php, so the classic PHP
+         * template printed a page with no site header or footer. Hand those
+         * requests to the block template layer instead, which also lets the
+         * theme's own single-epaper.html / archive-epaper.html win.
+         */
+        if ( SK_EPaper_Block_Templates::applies() ) {
+            return SK_EPaper_Block_Templates::template_include( $template, $file );
+        }
+
         return SK_EPAPER_PATH . 'templates/' . $file;
+    }
+
+    /**
+     * Include a template part, letting the theme override it.
+     *
+     * Looks in yourtheme/sk-epaper/parts/ first, then the plugin.
+     *
+     * @since 2.2.0
+     *
+     * @param string $file Part filename inside templates/parts/.
+     * @return void
+     */
+    public static function load_part( $file ) {
+        $file = sanitize_file_name( $file );
+        $path = locate_template( array( 'sk-epaper/parts/' . $file ) );
+
+        if ( ! $path ) {
+            $path = SK_EPAPER_PATH . 'templates/parts/' . $file;
+        }
+
+        if ( file_exists( $path ) ) {
+            include $path;
+        }
     }
 }

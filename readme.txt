@@ -2,9 +2,9 @@
 Contributors: shrikantgaur
 Tags: epaper, pdf, newspaper, magazine, shortcode
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -168,6 +168,24 @@ No. Editions, settings, permalinks and shortcodes are unchanged and upgrade auto
 
 == Changelog ==
 
+= 2.2.0 =
+**Fixes**
+* Block themes (Twenty Twenty-Four, Twenty Twenty-Five and others): ePaper pages now keep the site header and footer. On WordPress 6.7+ the templates appear in the Site Editor and can be customised there; a single-epaper.html or archive-epaper.html in your theme always takes priority. WordPress 5.9 to 6.6 get the same layout through a fallback.
+* View counting no longer writes per-visitor transients to wp_options. Repeat views are now collapsed through a small sk_epaper_stats table that keeps only the last two days. Existing view totals are untouched. If the table cannot be created, counting falls back to the old method.
+* Faster reader, archive and analytics: page attachments, meta and featured images are loaded in a few queries instead of one per page.
+* Admin CSS and JavaScript now load only on ePaper screens (and where an ePaper notice is shown), not on every admin page.
+* Several readers on one page no longer share element ids. The first reader keeps the old ids (#zoom-in, #prev, ...) so existing custom CSS keeps working; every control also gets a class (.sk-epaper-zoom-in, .sk-epaper-prev, ...).
+* [sk_epaper_archive count="-1"] is capped at 100 editions (filter sk_epaper_archive_shortcode_max).
+* The edition date is validated on save; an invalid date no longer overwrites a good one.
+* Sample (demo) editions no longer count towards the review notice.
+* Analytics: "Total Pages" now shows the real number of pages across editions.
+
+**For developers**
+* New action sk_epaper_loaded, and filters sk_epaper_can_view, sk_epaper_restricted_html, sk_epaper_toolbar_buttons, sk_epaper_slide_html, sk_epaper_page_src, sk_epaper_page_file_url, sk_epaper_viewer_html, sk_epaper_settings_defaults, sk_epaper_load_admin_assets, sk_epaper_use_block_templates, sk_epaper_block_template_content, sk_epaper_stats_retention_days.
+* New actions sk_epaper_viewer_start, sk_epaper_viewer_end, sk_epaper_register_settings, sk_epaper_settings_sections, sk_epaper_meta_box_after, sk_epaper_save_meta.
+* Reader JavaScript events: sk-epaper:ready, sk-epaper:pagechange and sk-epaper:zoom, plus wrapper.skEpaper.goTo(page).
+* Template bodies moved to templates/parts/ (overridable in yourtheme/sk-epaper/parts/). Existing theme overrides of single-epaper.php and archive-epaper.php keep working.
+
 = 2.1.0 =
 **Sharing**
 * Added share buttons for WhatsApp, Facebook, X and copy link, plus the device share menu on phones. Readers share the exact page they are on.
@@ -310,6 +328,9 @@ This plugin is licensed under the GPLv2 or later.
 See [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 
 == Upgrade Notice ==
+
+= 2.2.0 =
+Fixes missing header and footer on block themes and moves view dedupe out of wp_options into a small table. View counts, settings, shortcodes, blocks and URLs are unchanged.
 
 = 2.1.0 =
 Adds share buttons and links to individual pages. Sharing stays off on existing sites until you turn it on, so nothing changes on your public pages. Editions, settings, shortcodes and URLs are unchanged.

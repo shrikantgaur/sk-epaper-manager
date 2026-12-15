@@ -89,11 +89,58 @@ class SK_EPaper_Admin {
     }
 
     /**
+     * Whether the current admin screen belongs to the plugin.
+     *
+     * The ePaper list, edit, Editions/Languages and the plugin's own submenu
+     * pages. Up to 2.1.x the admin CSS and JS loaded on every wp-admin screen.
+     *
+     * @since 2.2.0
+     *
+     * @return bool
+     */
+    public static function is_plugin_screen() {
+        $is = false;
+
+        if ( function_exists( 'get_current_screen' ) ) {
+            $screen = get_current_screen();
+
+            if ( $screen ) {
+                $is = 'epaper' === $screen->post_type
+                    || 0 === strpos( (string) $screen->id, 'epaper_page_' )
+                    || in_array( $screen->taxonomy, array( 'epaper_edition', 'epaper_language' ), true );
+            }
+        }
+
+        /**
+         * Filter whether the plugin's admin CSS/JS load on this screen.
+         *
+         * @since 2.2.0
+         *
+         * @param bool $is Default decision.
+         */
+        return (bool) apply_filters( 'sk_epaper_load_admin_assets', $is );
+    }
+
+    /**
+     * Whether one of the plugin's admin notices is on this screen, which
+     * needs the stylesheet even off the plugin's own screens (Dashboard).
+     *
+     * @return bool
+     */
+    protected static function notice_on_screen() {
+        return SK_EPaper_Feedback::should_show() || SK_EPaper_Share::notice_should_show();
+    }
+
+    /**
      * Admin stylesheet.
      *
      * @return void
      */
     public static function enqueue_admin_styles() {
+        if ( ! self::is_plugin_screen() && ! self::notice_on_screen() ) {
+            return;
+        }
+
         wp_enqueue_style(
             SK_EPAPER_PREFIX . 'admin_style',
             SK_EPAPER_URL . 'assets/admin/epaper-admin.css',
@@ -109,6 +156,10 @@ class SK_EPaper_Admin {
      * @return void
      */
     public static function enqueue_admin_scripts() {
+        if ( ! self::is_plugin_screen() ) {
+            return;
+        }
+
         wp_enqueue_script( 'jquery-ui-sortable' );
         wp_enqueue_script(
             SK_EPAPER_PREFIX . 'admin_script',
@@ -147,6 +198,139 @@ class SK_EPaper_Admin {
     }
 
     /**
+     * The menu icon style, on screens that skip the full stylesheet.
+     *
+     * @since 2.2.0
+     *
+     * @return void
+     */
+    public static function print_menu_styles() {
+        if ( wp_style_is( SK_EPAPER_PREFIX . 'admin_style', 'enqueued' ) ) {
+            return;
+        }
+
+        echo '<style id="sk-epaper-menu-css">#adminmenu .sk-menu-external{font-size:14px;width:14px;height:14px;vertical-align:text-bottom;opacity:.7}</style>' . "\n";
+    }
+
+    /**
+     * Point "Request a Feature" at the form in a new tab, on screens that skip
+     * the full admin script. Without JavaScript the menu page redirects.
+     *
+     * @since 2.2.0
+     *
+     * @return void
+     */
+    public static function print_menu_script() {
+        if ( wp_script_is( SK_EPAPER_PREFIX . 'admin_script', 'enqueued' ) || ! current_user_can( 'manage_options' ) ) {
+            return;
+        }
+
+        $url  = SK_EPaper_Feedback::get_url( 'feature_request' );
+        $page = SK_EPaper_Feedback::FEATURE_PAGE;
+        ?>
+        <script id="sk-epaper-menu-js">
+        (function () {
+            var link = document.querySelector('#adminmenu a[href$="page=<?php echo esc_js( $page ); ?>"]');
+            if (!link) return;
+            link.setAttribute('href', <?php echo wp_json_encode( esc_url_raw( $url ) ); ?>);
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+        })();
+        </script>
+        <?php
+    }
+
+    /**
+     * Total pages across published editions.
+     *
+     * 2.1.x showed the number of editions with pages under "Total Pages".
+     * This sums each edition's real page count, cached until an edition changes.
+     *
+     * @since 2.2.0
+     *
+     * @return int
+     */
+    public static function get_total_pages() {
+        $cached = get_transient( 'sk_epaper_total_pages' );
+
+        if ( false !== $cached ) {
+            return absint( $cached );
+        }
+
+        global $wpdb;
+
+        $total  = 0;
+        $offset = 0;
+        $batch  = 1000;
+
+        do {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+            $rows = $wpdb->get_col(
+                $wpdb->prepare(
+                    "SELECT pm.meta_value FROM {$wpdb->postmeta} pm
+                     INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+                     WHERE pm.meta_key = %s AND p.post_type = 'epaper' AND p.post_status = 'publish'
+                     ORDER BY pm.meta_id ASC
+                     LIMIT %d OFFSET %d",
+                    SK_EPAPER_PREFIX . 'images',
+                    $batch,
+                    $offset
+                )
+            );
+
+            foreach ( (array) $rows as $raw ) {
+                $value = maybe_unserialize( $raw );
+
+                if ( ! is_array( $value ) ) {
+                    $value = explode( ',', (string) $value );
+                }
+
+                $total += count( array_filter( array_map( 'absint', $value ) ) );
+            }
+
+            $offset += $batch;
+            $fetched = count( (array) $rows );
+        } while ( $fetched === $batch );
+
+        set_transient( 'sk_epaper_total_pages', $total, DAY_IN_SECONDS );
+
+        return $total;
+    }
+
+    /**
+     * Drop cached analytics totals when editions change.
+     *
+     * @since 2.2.0
+     *
+     * @return void
+     */
+    public static function flush_stats_cache() {
+        delete_transient( 'sk_epaper_total_pages' );
+    }
+
+    /**
+     * A valid Y-m-d edition date, or '' when the input is not one.
+     *
+     * @since 2.2.0
+     *
+     * @param string $value Raw input.
+     * @return string
+     */
+    public static function sanitize_edition_date( $value ) {
+        $value = trim( (string) $value );
+
+        if ( ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $value, $m ) ) {
+            return '';
+        }
+
+        if ( ! checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) || (int) $m[1] < 1900 || (int) $m[1] > 2200 ) {
+            return '';
+        }
+
+        return $value;
+    }
+
+    /**
      * Build the WP_Query arguments used by the Analytics table.
      *
      * Shared by the admin page and the AJAX filter handler so the two stay in
@@ -158,6 +342,8 @@ class SK_EPaper_Admin {
      * never been viewed, so freshly published ePapers never showed up at all.
      *
      * @param array $args {
+     *     Optional. Analytics filters.
+     *
      *     @type int    $paged    Current page number.
      *     @type int    $per_page Results per page.
      *     @type string $edition  Edition term slug filter.
@@ -320,6 +506,8 @@ class SK_EPaper_Admin {
 
         $analytics_query = new WP_Query( $query_args );
         $total_found     = $analytics_query->found_posts;
+
+        SK_EPaper_Renderer::prime_cards( $analytics_query->posts );
         $total_pages     = $analytics_query->max_num_pages;
 
         ob_start();
@@ -543,6 +731,19 @@ class SK_EPaper_Admin {
                 </span>
                 <input type="hidden" name="<?php echo esc_attr( SK_EPAPER_PREFIX . 'images' ); ?>" id="<?php echo esc_attr( SK_EPAPER_PREFIX . 'images' ); ?>" value="<?php echo esc_attr( implode( ',', $image_ids ) ); ?>">
             </div>
+
+            <?php
+            /**
+             * Fires at the end of the "ePaper Details & Pages" meta box.
+             *
+             * Add fields here and save them on sk_epaper_save_meta.
+             *
+             * @since 2.2.0
+             *
+             * @param WP_Post $post Edition being edited.
+             */
+            do_action( 'sk_epaper_meta_box_after', $post );
+            ?>
         </div>
         <?php
     }
@@ -620,9 +821,27 @@ class SK_EPaper_Admin {
         }
 
         if ( isset( $_POST['sk_epaper_edition_date'] ) ) {
-            $edition_date = sanitize_text_field( wp_unslash( $_POST['sk_epaper_edition_date'] ) );
-            update_post_meta( $post_id, SK_EPAPER_PREFIX . 'edition_date', $edition_date );
+            $raw_date     = sanitize_text_field( wp_unslash( $_POST['sk_epaper_edition_date'] ) );
+            $edition_date = self::sanitize_edition_date( $raw_date );
+
+            // An invalid or empty date never overwrites a good stored one;
+            // archive month/date filters and the cards depend on it.
+            if ( '' !== $edition_date ) {
+                update_post_meta( $post_id, SK_EPAPER_PREFIX . 'edition_date', $edition_date );
+            } elseif ( '' === get_post_meta( $post_id, SK_EPAPER_PREFIX . 'edition_date', true ) ) {
+                update_post_meta( $post_id, SK_EPAPER_PREFIX . 'edition_date', get_the_date( 'Y-m-d', $post_id ) );
+            }
         }
+
+        /**
+         * Fires after the meta box fields were saved (nonce and capability
+         * already verified).
+         *
+         * @since 2.2.0
+         *
+         * @param int $post_id Edition ID.
+         */
+        do_action( 'sk_epaper_save_meta', $post_id );
     }
 
     /**

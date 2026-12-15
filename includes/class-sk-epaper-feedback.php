@@ -26,7 +26,8 @@ class SK_EPaper_Feedback {
     const INSTALLED_OPTION = 'sk_epaper_installed_at';
     const STATUS_OPTION    = 'sk_epaper_review_status';
     const SNOOZE_OPTION    = 'sk_epaper_review_snooze_until';
-    const VIEWS_TRANSIENT  = 'sk_epaper_total_views';
+    // 2.2.0: new key, so a cached total that still includes sample views is not reused.
+    const VIEWS_TRANSIENT  = 'sk_epaper_total_views_real';
     const NONCE_ACTION     = 'sk_epaper_review_notice';
     const AJAX_ACTION      = 'sk_epaper_review_notice';
 
@@ -228,6 +229,10 @@ class SK_EPaper_Feedback {
     /**
      * Total counted views across published editions, cached for 12 hours.
      *
+     * Sample (demo) editions are left out: they are seeded with random view
+     * counts, which used to make a fresh test site look established and
+     * trigger the review notice on day 7.
+     *
      * @return int
      */
     public static function get_total_views() {
@@ -245,9 +250,12 @@ class SK_EPaper_Feedback {
                 "SELECT SUM( CAST( pm.meta_value AS UNSIGNED ) )
                  FROM {$wpdb->postmeta} pm
                  INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+                 LEFT JOIN {$wpdb->postmeta} demo ON demo.post_id = p.ID AND demo.meta_key = %s
                  WHERE pm.meta_key = %s
                    AND p.post_type = 'epaper'
-                   AND p.post_status = 'publish'",
+                   AND p.post_status = 'publish'
+                   AND demo.meta_id IS NULL",
+                SK_EPaper_Demo::FLAG,
                 SK_EPaper_Views::META_KEY
             )
         );

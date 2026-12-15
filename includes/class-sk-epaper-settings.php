@@ -65,7 +65,8 @@ class SK_EPaper_Settings {
         }
 
         if ( null === $default ) {
-            $default = isset( self::$defaults[ $name ] ) ? self::$defaults[ $name ] : '';
+            $defaults = self::defaults();
+            $default  = isset( $defaults[ $name ] ) ? $defaults[ $name ] : '';
         }
 
         return get_option( $name, $default );
@@ -77,7 +78,17 @@ class SK_EPaper_Settings {
      * @return array
      */
     public static function defaults() {
-        return self::$defaults;
+        /**
+         * Filter the default settings. Extensions add their own
+         * sk_epaper_* keys here; existing keys keep their stored values.
+         *
+         * @since 2.2.0
+         *
+         * @param array $defaults option name => default.
+         */
+        $defaults = apply_filters( 'sk_epaper_settings_defaults', self::$defaults );
+
+        return is_array( $defaults ) ? array_merge( $defaults, self::$defaults ) : self::$defaults;
     }
 
     /**
@@ -129,6 +140,16 @@ class SK_EPaper_Settings {
                 )
             );
         }
+
+        /**
+         * Fires after the plugin registered its settings. Register extra
+         * settings in SK_EPaper_Settings::GROUP to save them with the same form.
+         *
+         * @since 2.2.0
+         *
+         * @param string $group Settings group name.
+         */
+        do_action( 'sk_epaper_register_settings', self::GROUP );
     }
 
     /**

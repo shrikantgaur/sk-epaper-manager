@@ -38,6 +38,9 @@ class SK_EPaper_Renderer {
 
         $images = array_values( array_filter( array_map( 'absint', $images ) ) );
 
+        // One query for every page's post row instead of one per page.
+        self::prime_posts( $images, false );
+
         /*
          * Skip pages whose attachment has since been deleted from the media
          * library. The stored meta is left alone - it is only rewritten when
@@ -52,6 +55,76 @@ class SK_EPaper_Renderer {
                 }
             )
         );
+    }
+
+    /**
+     * Load many posts into the object cache in one query.
+     *
+     * @since 2.2.0
+     *
+     * @param int[] $ids       Post IDs.
+     * @param bool  $with_meta Also prime their post meta.
+     * @return void
+     */
+    public static function prime_posts( $ids, $with_meta = false ) {
+        $ids = array_values( array_unique( array_filter( array_map( 'absint', (array) $ids ) ) ) );
+
+        if ( empty( $ids ) ) {
+            return;
+        }
+
+        if ( function_exists( '_prime_post_caches' ) ) {
+            _prime_post_caches( $ids, false, $with_meta );
+        } elseif ( $with_meta ) {
+            update_meta_cache( 'post', $ids );
+        }
+    }
+
+    /**
+     * Prime everything the edition cards need for a list of editions:
+     * their meta, featured images and the page attachments behind the page
+     * count badge. Turns a grid of 24 cards from hundreds of queries into a
+     * handful.
+     *
+     * @since 2.2.0
+     *
+     * @param int[]|WP_Post[] $posts Editions.
+     * @return void
+     */
+    public static function prime_cards( $posts ) {
+        $ids = array();
+
+        foreach ( (array) $posts as $post ) {
+            $ids[] = $post instanceof WP_Post ? $post->ID : absint( $post );
+        }
+
+        $ids = array_filter( $ids );
+
+        if ( empty( $ids ) ) {
+            return;
+        }
+
+        update_meta_cache( 'post', $ids );
+
+        $attachments = array();
+
+        foreach ( $ids as $id ) {
+            $raw = get_post_meta( $id, SK_EPAPER_PREFIX . 'images', true );
+
+            if ( ! is_array( $raw ) ) {
+                $raw = explode( ',', (string) $raw );
+            }
+
+            $attachments = array_merge( $attachments, array_map( 'absint', $raw ) );
+
+            $thumb = absint( get_post_meta( $id, '_thumbnail_id', true ) );
+
+            if ( $thumb ) {
+                $attachments[] = $thumb;
+            }
+        }
+
+        self::prime_posts( $attachments, false );
     }
 
     /**
@@ -297,14 +370,55 @@ class SK_EPaper_Renderer {
      * @return string HTML markup.
      */
     public static function render_viewer( $post_id ) {
+        static $instance = 0;
+
         $post_id = absint( $post_id );
-        $images  = self::get_images( $post_id );
+
+        /**
+         * Filter whether the current visitor may open this edition's reader.
+         *
+         * Return false to show the restricted message instead (for example a
+         * subscription or login gate).
+         *
+         * @since 2.2.0
+         *
+         * @param bool $can_view Default true.
+         * @param int  $post_id  ePaper post ID.
+         */
+        if ( ! apply_filters( 'sk_epaper_can_view', true, $post_id ) ) {
+            self::ensure_assets();
+
+            /**
+             * Filter the markup shown when sk_epaper_can_view returns false.
+             *
+             * @since 2.2.0
+             *
+             * @param string $html    Default message.
+             * @param int    $post_id ePaper post ID.
+             */
+            return (string) apply_filters(
+                'sk_epaper_restricted_html',
+                '<div class="epaper-wrapper epaper-restricted" data-epaper-id="' . esc_attr( $post_id ) . '"><p class="sk-epaper-restricted-message">' . esc_html__( 'This edition is not available to you.', 'sk-epaper-manager' ) . '</p></div>',
+                $post_id
+            );
+        }
+
+        $instance++;
+
+        // Only the first reader on a page keeps the legacy element ids, so the
+        // 2.1.x CSS/JS selectors keep working without duplicate ids when a
+        // page embeds more than one edition.
+        $legacy_ids = 1 === $instance;
+
+        $images = self::get_images( $post_id );
+
+        // Attachment meta (file paths, sizes, alt text) for every page in one go.
+        if ( $images ) {
+            update_meta_cache( 'post', $images );
+        }
 
         self::ensure_assets();
 
-        $enable_download = SK_EPaper_Settings::is_enabled( 'download' );
-        $enable_print    = SK_EPaper_Settings::is_enabled( 'print' );
-        $enable_zoom     = SK_EPaper_Settings::is_enabled( 'zoom' );
         $show_thumbs     = (bool) SK_EPaper_Settings::get( 'show_thumbnails' ) && count( $images ) > 1;
         $thumb_position  = SK_EPaper_Settings::get( 'thumb_position' );
 
@@ -342,6 +456,16 @@ class SK_EPaper_Renderer {
             role="region"
             aria-roledescription="<?php esc_attr_e( 'ePaper reader', 'sk-epaper-manager' ); ?>"
             aria-label="<?php echo esc_attr( $title ); ?>">
+            <?php
+            /**
+             * Fires at the top of the reader, inside .epaper-wrapper.
+             *
+             * @since 2.2.0
+             *
+             * @param int $post_id ePaper post ID.
+             */
+            do_action( 'sk_epaper_viewer_start', $post_id );
+            ?>
             <div class="epaper-top-header">
                 <div class="epaper-row">
                     <div class="epaper-col">
@@ -353,32 +477,7 @@ class SK_EPaper_Renderer {
                         </div>
                         <div class="epaper-center">
                             <div class="epaper-controls-group">
-                                <?php if ( $enable_zoom ) : ?>
-                                    <button type="button" id="zoom-in" class="sk-control-button" title="<?php esc_attr_e( 'Zoom In', 'sk-epaper-manager' ); ?>" aria-label="<?php esc_attr_e( 'Zoom In', 'sk-epaper-manager' ); ?>">
-                                        <span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>
-                                    </button>
-                                    <button type="button" id="zoom-out" class="sk-control-button" title="<?php esc_attr_e( 'Zoom Out', 'sk-epaper-manager' ); ?>" aria-label="<?php esc_attr_e( 'Zoom Out', 'sk-epaper-manager' ); ?>">
-                                        <span class="dashicons dashicons-minus" aria-hidden="true"></span>
-                                    </button>
-                                <?php endif; ?>
-                                <?php if ( $enable_print ) : ?>
-                                    <button type="button" id="print-btn" class="sk-control-button" title="<?php esc_attr_e( 'Print Page', 'sk-epaper-manager' ); ?>" aria-label="<?php esc_attr_e( 'Print current page', 'sk-epaper-manager' ); ?>">
-                                        <span class="dashicons dashicons-printer" aria-hidden="true"></span>
-                                    </button>
-                                    <button type="button" id="print-all-btn" class="sk-control-button" title="<?php esc_attr_e( 'Print All Pages', 'sk-epaper-manager' ); ?>" aria-label="<?php esc_attr_e( 'Print all pages', 'sk-epaper-manager' ); ?>">
-                                        <span class="dashicons dashicons-admin-page" aria-hidden="true"></span>
-                                    </button>
-                                <?php endif; ?>
-                                <?php if ( $enable_download ) : ?>
-                                    <a id="download-btn" href="#" download class="sk-control-button" title="<?php esc_attr_e( 'Download Page', 'sk-epaper-manager' ); ?>" aria-label="<?php esc_attr_e( 'Download current page', 'sk-epaper-manager' ); ?>">
-                                        <span class="dashicons dashicons-download" aria-hidden="true"></span>
-                                    </a>
-                                <?php endif; ?>
-                                <?php
-                                if ( $total > 0 ) {
-                                    echo SK_EPaper_Share::render_toolbar_button( $post_id, $start_page ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render_toolbar_button().
-                                }
-                                ?>
+                                <?php echo self::render_toolbar( $post_id, $start_page, $total, $legacy_ids ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render_toolbar(). ?>
                             </div>
                         </div>
                         <div class="epaper-right">
@@ -398,13 +497,13 @@ class SK_EPaper_Renderer {
                 <div class="epaper-row">
                     <div class="epaper-col">
                         <div class="slider-container">
-                            <button type="button" class="arrow left-arrow" id="prev" aria-label="<?php esc_attr_e( 'Previous page', 'sk-epaper-manager' ); ?>">
+                            <button type="button" class="arrow left-arrow sk-epaper-prev"<?php echo $legacy_ids ? ' id="prev"' : ''; ?> aria-label="<?php esc_attr_e( 'Previous page', 'sk-epaper-manager' ); ?>">
                                 <span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
                             </button>
                             <div class="image-slider"<?php echo $start_index > 0 ? ' style="transform: translateX(-' . absint( $start_index * 100 ) . '%);"' : ''; ?>>
-                                <?php echo self::render_slides( $images, $start_index ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                                <?php echo self::render_slides( $images, $start_index, $post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                             </div>
-                            <button type="button" class="arrow right-arrow" id="next" aria-label="<?php esc_attr_e( 'Next page', 'sk-epaper-manager' ); ?>">
+                            <button type="button" class="arrow right-arrow sk-epaper-next"<?php echo $legacy_ids ? ' id="next"' : ''; ?> aria-label="<?php esc_attr_e( 'Next page', 'sk-epaper-manager' ); ?>">
                                 <span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
                             </button>
                         </div>
@@ -421,12 +520,95 @@ class SK_EPaper_Renderer {
             if ( $total > 0 ) {
                 echo SK_EPaper_Share::render_bar( $post_id, $start_page ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render_bar().
             }
+
+            /**
+             * Fires at the bottom of the reader, inside .epaper-wrapper.
+             *
+             * @since 2.2.0
+             *
+             * @param int $post_id ePaper post ID.
+             */
+            do_action( 'sk_epaper_viewer_end', $post_id );
             ?>
         </div>
         <?php
         echo SK_EPaper_Views::get_noscript_pixel( $post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
-        return ob_get_clean();
+        /**
+         * Filter the complete reader markup.
+         *
+         * @since 2.2.0
+         *
+         * @param string $html    Reader HTML.
+         * @param int    $post_id ePaper post ID.
+         */
+        return (string) apply_filters( 'sk_epaper_viewer_html', ob_get_clean(), $post_id );
+    }
+
+    /**
+     * Toolbar controls, filterable as an ordered array.
+     *
+     * @since 2.2.0
+     *
+     * @param int  $post_id    ePaper post ID.
+     * @param int  $start_page 1-based page the reader opens on.
+     * @param int  $total      Page count.
+     * @param bool $legacy_ids Whether to print the 2.1.x element ids.
+     * @return string
+     */
+    protected static function render_toolbar( $post_id, $start_page, $total, $legacy_ids ) {
+        $button = static function ( $key, $legacy_id, $title, $label, $icon, $tag = 'button' ) use ( $legacy_ids ) {
+            $id_attr = $legacy_ids ? ' id="' . esc_attr( $legacy_id ) . '"' : '';
+            $class   = 'sk-control-button sk-epaper-' . str_replace( '_', '-', $key );
+            $inner   = '<span class="dashicons ' . esc_attr( $icon ) . '" aria-hidden="true"></span>';
+
+            if ( 'a' === $tag ) {
+                return '<a' . $id_attr . ' href="#" download class="' . esc_attr( $class ) . '" data-sk-control="' . esc_attr( $key ) . '" title="' . esc_attr( $title ) . '" aria-label="' . esc_attr( $label ) . '">' . $inner . '</a>';
+            }
+
+            return '<button type="button"' . $id_attr . ' class="' . esc_attr( $class ) . '" data-sk-control="' . esc_attr( $key ) . '" title="' . esc_attr( $title ) . '" aria-label="' . esc_attr( $label ) . '">' . $inner . '</button>';
+        };
+
+        $buttons = array();
+
+        if ( SK_EPaper_Settings::is_enabled( 'zoom' ) ) {
+            $buttons['zoom_in']  = $button( 'zoom_in', 'zoom-in', __( 'Zoom In', 'sk-epaper-manager' ), __( 'Zoom In', 'sk-epaper-manager' ), 'dashicons-plus-alt2' );
+            $buttons['zoom_out'] = $button( 'zoom_out', 'zoom-out', __( 'Zoom Out', 'sk-epaper-manager' ), __( 'Zoom Out', 'sk-epaper-manager' ), 'dashicons-minus' );
+        }
+
+        if ( SK_EPaper_Settings::is_enabled( 'print' ) ) {
+            $buttons['print']     = $button( 'print', 'print-btn', __( 'Print Page', 'sk-epaper-manager' ), __( 'Print current page', 'sk-epaper-manager' ), 'dashicons-printer' );
+            $buttons['print_all'] = $button( 'print_all', 'print-all-btn', __( 'Print All Pages', 'sk-epaper-manager' ), __( 'Print all pages', 'sk-epaper-manager' ), 'dashicons-admin-page' );
+        }
+
+        if ( SK_EPaper_Settings::is_enabled( 'download' ) ) {
+            $buttons['download'] = $button( 'download', 'download-btn', __( 'Download Page', 'sk-epaper-manager' ), __( 'Download current page', 'sk-epaper-manager' ), 'dashicons-download', 'a' );
+        }
+
+        if ( $total > 0 ) {
+            $share = SK_EPaper_Share::render_toolbar_button( $post_id, $start_page );
+
+            if ( '' !== $share ) {
+                $buttons['share'] = $share;
+            }
+        }
+
+        /**
+         * Filter the reader toolbar controls.
+         *
+         * Keys: zoom_in, zoom_out, print, print_all, download, share. Add,
+         * remove or reorder entries; each value is ready-to-print HTML. Give
+         * custom buttons the sk-control-button class to match the styling.
+         *
+         * @since 2.2.0
+         *
+         * @param array $buttons    key => HTML.
+         * @param int   $post_id    ePaper post ID.
+         * @param int   $start_page 1-based page the reader opens on.
+         */
+        $buttons = (array) apply_filters( 'sk_epaper_toolbar_buttons', $buttons, $post_id, $start_page );
+
+        return implode( '', array_map( 'strval', $buttons ) );
     }
 
     /**
@@ -471,11 +653,12 @@ class SK_EPaper_Renderer {
      * The page a deep link opens on is the one loaded eagerly; with no deep
      * link that is page 1, exactly as before.
      *
-     * @param array $images Attachment IDs.
-     * @param int   $start  Zero based index of the page the reader opens on.
+     * @param array $images  Attachment IDs.
+     * @param int   $start   Zero based index of the page the reader opens on.
+     * @param int   $post_id Edition ID, passed to the slide filters.
      * @return string HTML markup (already escaped).
      */
-    protected static function render_slides( $images, $start = 0 ) {
+    protected static function render_slides( $images, $start = 0, $post_id = 0 ) {
         if ( empty( $images ) ) {
             return '';
         }
@@ -499,29 +682,66 @@ class SK_EPaper_Renderer {
                 $src = wp_get_attachment_image_src( $attachment_id, 'full' );
             }
 
+            /**
+             * Filter a page's image source before it is printed.
+             *
+             * @since 2.2.0
+             *
+             * @param array|false $src           wp_get_attachment_image_src() result, or false for PDFs.
+             * @param int         $attachment_id Page attachment ID.
+             * @param int         $post_id       ePaper post ID.
+             * @param int         $index         Zero based page index.
+             */
+            $src = apply_filters( 'sk_epaper_page_src', $src, $attachment_id, $post_id, $index );
+
+            /**
+             * Filter a page's file URL (download link, PDF embed, print).
+             *
+             * @since 2.2.0
+             *
+             * @param string $file_url      Attachment URL.
+             * @param int    $attachment_id Page attachment ID.
+             * @param int    $post_id       ePaper post ID.
+             * @param int    $index         Zero based page index.
+             */
+            $file_url = (string) apply_filters( 'sk_epaper_page_file_url', $file_url, $attachment_id, $post_id, $index );
+
             $render_as_image = ! empty( $src[0] );
             $defer           = $lazy && $index !== $start;
+            $slide           = '';
 
-            $html .= '<div class="image-slide" data-index="' . esc_attr( $index ) . '"'
+            $slide .= '<div class="image-slide" data-index="' . esc_attr( $index ) . '"'
                 . ' data-download-url="' . esc_url( $file_url ) . '"'
                 . ' data-file-url="' . esc_url( $file_url ) . '"'
                 . ' data-is-image="' . ( $render_as_image ? '1' : '0' ) . '"'
                 . ' data-loaded="' . ( $defer ? '0' : '1' ) . '">';
-            $html .= '<div class="zoom-container">';
+            $slide .= '<div class="zoom-container">';
 
             if ( $render_as_image ) {
-                $html .= self::render_page_image( $attachment_id, $src, $defer, $index, $start );
+                $slide .= self::render_page_image( $attachment_id, $src, $defer, $index, $start );
             } elseif ( 'pdfjs' === $pdf_mode ) {
-                $html .= '<div class="epaper-pdf-canvas" data-pdf-url="' . esc_url( $file_url ) . '"></div>';
+                $slide .= '<div class="epaper-pdf-canvas" data-pdf-url="' . esc_url( $file_url ) . '"></div>';
             } else {
                 // Strip the built in PDF viewer chrome and fit to width so an
                 // embedded PDF reads like a page image rather than a document.
                 $embed_url  = esc_url( $file_url ) . '#toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;statusbar=0&amp;view=FitH';
                 $iframe_src = $defer ? ' data-src="' . $embed_url . '"' : ' src="' . $embed_url . '"';
-                $html      .= '<iframe' . $iframe_src . ' class="epaper-pdf-embed" width="100%" title="' . esc_attr( get_the_title( $attachment_id ) ) . '"></iframe>';
+                $slide     .= '<iframe' . $iframe_src . ' class="epaper-pdf-embed" width="100%" title="' . esc_attr( get_the_title( $attachment_id ) ) . '"></iframe>';
             }
 
-            $html .= '</div></div>';
+            $slide .= '</div></div>';
+
+            /**
+             * Filter one page slide's markup.
+             *
+             * @since 2.2.0
+             *
+             * @param string $slide         Slide HTML.
+             * @param int    $attachment_id Page attachment ID.
+             * @param int    $index         Zero based page index.
+             * @param int    $post_id       ePaper post ID.
+             */
+            $html .= (string) apply_filters( 'sk_epaper_slide_html', $slide, $attachment_id, $index, $post_id );
 
             $index++;
         }
@@ -707,6 +927,8 @@ class SK_EPaper_Renderer {
         if ( empty( $related ) ) {
             return '';
         }
+
+        self::prime_cards( $related );
 
         ob_start();
         ?>
@@ -969,9 +1191,28 @@ class SK_EPaper_Renderer {
             'sk_epaper_archive'
         );
 
+        /**
+         * Filter the most editions [sk_epaper_archive] / the archive block may list.
+         *
+         * count="-1" used to load every edition ever published in one query.
+         *
+         * @since 2.2.0
+         *
+         * @param int $max Default 100.
+         */
+        $max   = max( 1, (int) apply_filters( 'sk_epaper_archive_shortcode_max', 100 ) );
+        $count = intval( $atts['count'] );
+
+        if ( $count < 1 || $count > $max ) {
+            $count = $max;
+        }
+
         $args = array(
-            'post_type'      => 'epaper',
-            'posts_per_page' => intval( $atts['count'] ),
+            'post_type'           => 'epaper',
+            'post_status'         => 'publish',
+            'posts_per_page'      => $count,
+            'no_found_rows'       => true,
+            'ignore_sticky_posts' => true,
         );
 
         $tax_query = array();
@@ -1002,6 +1243,10 @@ class SK_EPaper_Renderer {
         }
 
         $query = new WP_Query( $args );
+
+        if ( $query->posts && function_exists( 'update_post_thumbnail_cache' ) ) {
+            update_post_thumbnail_cache( $query );
+        }
 
         wp_enqueue_style( 'dashicons' );
 

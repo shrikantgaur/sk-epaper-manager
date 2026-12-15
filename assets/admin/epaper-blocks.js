@@ -163,6 +163,33 @@
       return null; // Rendered server side.
     }
   });
+
+  // Placeholder for the block that the plugin's block theme templates use.
+  // The real output depends on the page being viewed, so the Site Editor
+  // shows a label rather than a preview.
+  blocks.registerBlockType('sk/epaper-template', {
+    title: __('ePaper Template Content', 'sk-epaper-manager'),
+    description: __('Prints the ePaper reader or archive on ePaper pages.', 'sk-epaper-manager'),
+    icon: 'book-alt',
+    category: 'theme',
+    supports: { html: false, inserter: false },
+    attributes: { type: { type: 'string', default: 'single' } },
+
+    edit: function (props) {
+      const isArchive = props.attributes.type === 'archive';
+      return el(Placeholder, {
+        icon: 'book-alt',
+        label: isArchive ? __('ePaper Archive', 'sk-epaper-manager') : __('ePaper Reader', 'sk-epaper-manager'),
+        instructions: isArchive
+          ? __('The edition grid, filters and pagination appear here on the site.', 'sk-epaper-manager')
+          : __('The ePaper reader and More Editions appear here on the site.', 'sk-epaper-manager')
+      });
+    },
+
+    save: function () {
+      return null; // Rendered server side.
+    }
+  });
 })(
   window.wp.blocks,
   window.wp.element,

@@ -341,6 +341,16 @@ $sk_epaper_seo_plugin        = SK_EPaper_Share::detect_seo_plugin();
             </table>
         </div>
 
+        <?php
+        /**
+         * Fires inside the settings form, after the built-in cards. Print
+         * extra setting cards here (register them on sk_epaper_register_settings).
+         *
+         * @since 2.2.0
+         */
+        do_action( 'sk_epaper_settings_sections' );
+        ?>
+
         </div><!-- .sk-settings-grid -->
 
         <div class="sk-settings-actions">

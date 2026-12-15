@@ -57,6 +57,8 @@ $sk_epaper_options = array(
     'sk_epaper_share_notice',
     'sk_epaper_share_position',
     'sk_epaper_share_on_cards',
+    'sk_epaper_stats_table_ready',
+    'sk_epaper_legacy_transients_cleaned',
 );
 
 foreach ( $sk_epaper_options as $sk_epaper_option ) {
@@ -81,6 +83,8 @@ foreach ( $sk_epaper_meta_keys as $sk_epaper_meta_key ) {
 delete_transient( 'sk_epaper_archive_months' );
 delete_transient( 'sk_epaper_available_dates' );
 delete_transient( 'sk_epaper_total_views' );
+delete_transient( 'sk_epaper_total_views_real' );
+delete_transient( 'sk_epaper_total_pages' );
 
 // View dedupe transients.
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
@@ -92,6 +96,14 @@ $wpdb->query(
     )
 );
 // phpcs:enable
+
+// Visit dedupe table (2.2.0+). Only holds the last couple of days of
+// anonymous visit hashes; totals live in post meta handled above.
+$sk_epaper_stats_table = esc_sql( $wpdb->prefix . 'sk_epaper_stats' );
+$wpdb->query( "DROP TABLE IF EXISTS {$sk_epaper_stats_table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+wp_clear_scheduled_hook( 'sk_epaper_purge_stats' );
+wp_clear_scheduled_hook( 'sk_epaper_cleanup_legacy_transients' );
 
 // Any scheduled migration batch.
 $sk_epaper_cron = wp_next_scheduled( 'sk_epaper_run_migration_batch' );

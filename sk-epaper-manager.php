@@ -4,7 +4,7 @@ Plugin Name: SK ePaper Manager
 Text Domain: sk-epaper-manager
 Domain Path: /languages
 Description: SK ePaper Manager lets you upload, manage, and display beautiful ePapers on your WordPress site.
-Version: 2.1.0
+Version: 2.2.0
 Author: Shri Kant Gaur
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -21,7 +21,7 @@ if ( ! defined( 'SK_EPAPER_PREFIX' ) ) {
 }
 
 if ( ! defined( 'SK_EPAPER_VERSION' ) ) {
-    define( 'SK_EPAPER_VERSION', '2.1.0' );
+    define( 'SK_EPAPER_VERSION', '2.2.0' );
 }
 
 /*
@@ -30,7 +30,7 @@ if ( ! defined( 'SK_EPAPER_VERSION' ) ) {
  * 2.0.0 must not re-run a migration sites have already completed.
  */
 if ( ! defined( 'SK_EPAPER_DB_VERSION' ) ) {
-    define( 'SK_EPAPER_DB_VERSION', '1.3.0' );
+    define( 'SK_EPAPER_DB_VERSION', '1.4.0' );
 }
 
 /*
@@ -53,8 +53,10 @@ define( 'SK_EPAPER_URL', plugin_dir_url( __FILE__ ) );
 
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-settings.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-views.php';
+require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-stats.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-migrations.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-cpt.php';
+require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-block-templates.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-renderer.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-admin.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-blocks.php';
@@ -78,6 +80,8 @@ add_filter( 'posts_join', array( 'SK_EPaper_CPT', 'search_join' ), 10, 2 );
 add_filter( 'posts_search', array( 'SK_EPaper_CPT', 'search_where' ), 10, 2 );
 add_filter( 'posts_distinct', array( 'SK_EPaper_CPT', 'search_distinct' ), 10, 2 );
 add_filter( 'template_include', SK_EPAPER_PREFIX . 'template_include' );
+// Block themes: real block templates (WP 6.7+), canvas fallback for 5.9-6.6.
+add_action( 'init', array( 'SK_EPaper_Block_Templates', 'register' ), 20 );
 add_filter( 'use_block_editor_for_post_type', array( 'SK_EPaper_CPT', 'use_block_editor' ), 10, 2 );
 
 register_activation_hook( __FILE__, SK_EPAPER_PREFIX . 'activate' );
@@ -107,10 +111,14 @@ add_action( 'init', array( 'SK_EPaper_Blocks', 'register' ) );
 // View counting.
 add_action( 'transition_post_status', SK_EPAPER_PREFIX . 'init_views_meta', 10, 3 );
 add_action( 'save_post_epaper', array( 'SK_EPaper_CPT', 'flush_month_cache' ) );
+add_action( 'save_post_epaper', array( 'SK_EPaper_Admin', 'flush_stats_cache' ) );
+add_action( 'deleted_post', array( 'SK_EPaper_Admin', 'flush_stats_cache' ) );
 add_action( 'deleted_post', array( 'SK_EPaper_CPT', 'flush_month_cache' ) );
 add_action( 'rest_api_init', array( 'SK_EPaper_Views', 'register_rest_routes' ) );
 add_action( 'wp_ajax_sk_epaper_view_pixel', array( 'SK_EPaper_Views', 'handle_pixel' ) );
 add_action( 'wp_ajax_nopriv_sk_epaper_view_pixel', array( 'SK_EPaper_Views', 'handle_pixel' ) );
+add_action( SK_EPaper_Stats::PURGE_HOOK, array( 'SK_EPaper_Stats', 'purge' ) );
+add_action( SK_EPaper_Stats::LEGACY_HOOK, array( 'SK_EPaper_Stats', 'cleanup_legacy_transients' ) );
 
 // Review / feedback notice.
 add_action( 'admin_init', array( 'SK_EPaper_Feedback', 'maybe_set_install_time' ) );
@@ -133,3 +141,26 @@ add_filter( 'sk_epaper_show_review_notice', array( 'SK_EPaper_Share', 'suppress_
 // Data migrations.
 add_action( 'admin_init', array( 'SK_EPaper_Migrations', 'maybe_upgrade' ) );
 add_action( 'sk_epaper_run_migration_batch', array( 'SK_EPaper_Migrations', 'run_batch' ) );
+
+// Admin menu link icon and "Request a Feature" new-tab link on screens that
+// do not load the full admin assets.
+add_action( 'admin_head', array( 'SK_EPaper_Admin', 'print_menu_styles' ) );
+add_action( 'admin_footer', array( 'SK_EPaper_Admin', 'print_menu_script' ) );
+
+/**
+ * Fires once SK ePaper Manager has loaded and registered its hooks.
+ *
+ * Extensions (such as SK ePaper Pro) should hook in here rather than on
+ * plugins_loaded directly, so they never run against a missing free plugin.
+ *
+ * @since 2.2.0
+ *
+ * @param string $version Plugin version.
+ */
+add_action(
+    'plugins_loaded',
+    static function () {
+        do_action( 'sk_epaper_loaded', SK_EPAPER_VERSION );
+    },
+    20
+);

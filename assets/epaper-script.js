@@ -266,11 +266,33 @@ document.addEventListener('DOMContentLoaded', function () {
     const thumbPrev = wrapper.querySelector('.epaper-thumb-prev');
     const thumbNext = wrapper.querySelector('.epaper-thumb-next');
 
-    const zoomInBtn = wrapper.querySelector('#zoom-in');
-    const zoomOutBtn = wrapper.querySelector('#zoom-out');
-    const downloadBtn = wrapper.querySelector('#download-btn');
-    const printBtn = wrapper.querySelector('#print-btn');
-    const printAllBtn = wrapper.querySelector('#print-all-btn');
+    // 2.2.0: controls carry classes so several readers can share a page. The
+    // 2.1.x ids are still printed on the first reader and still matched here.
+    const zoomInBtn = wrapper.querySelector('.sk-epaper-zoom-in') || wrapper.querySelector('#zoom-in');
+    const zoomOutBtn = wrapper.querySelector('.sk-epaper-zoom-out') || wrapper.querySelector('#zoom-out');
+    const downloadBtn = wrapper.querySelector('.sk-epaper-download') || wrapper.querySelector('#download-btn');
+    const printBtn = wrapper.querySelector('.sk-epaper-print') || wrapper.querySelector('#print-btn');
+    const printAllBtn = wrapper.querySelector('.sk-epaper-print-all') || wrapper.querySelector('#print-all-btn');
+
+    // Public events for themes and add-ons. They bubble, so listen on the
+    // wrapper or on document:
+    //   sk-epaper:ready       detail { epaperId, page, total, api }
+    //   sk-epaper:pagechange  detail { epaperId, page, previous, total }
+    //   sk-epaper:zoom        detail { epaperId, page, level }
+    // jQuery listeners get the same names with the detail as second argument.
+    function emit(name, detail) {
+      detail = Object.assign({ epaperId: wrapper.dataset.epaperId, total: numImages }, detail || {});
+      let event;
+      try {
+        event = new CustomEvent(name, { bubbles: true, detail: detail });
+      } catch (err) {
+        event = document.createEvent('CustomEvent');
+        event.initCustomEvent(name, true, false, detail);
+      }
+      wrapper.dispatchEvent(event);
+      if (window.jQuery) window.jQuery(wrapper).triggerHandler(name, [detail]);
+    }
+    let lastReportedIndex = null;
 
     const numImages = slides.length;
     let zoomLevel = 1;
@@ -640,6 +662,14 @@ document.addEventListener('DOMContentLoaded', function () {
       resetZoom();
       updateShare();
       syncAddressBar();
+
+      if (started && lastReportedIndex !== currentIndex) {
+        emit('sk-epaper:pagechange', {
+          page: currentIndex + 1,
+          previous: lastReportedIndex === null ? null : lastReportedIndex + 1
+        });
+      }
+      lastReportedIndex = currentIndex;
     }
 
     function goTo(index) {
@@ -777,6 +807,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (currentTarget) {
         currentTarget.style.transform = `scale(${zoomLevel})`;
       }
+      emit('sk-epaper:zoom', { page: currentIndex + 1, level: zoomLevel });
     }
 
     function updateDownloadLink() {
@@ -1014,8 +1045,20 @@ document.addEventListener('DOMContentLoaded', function () {
     function start() {
       if (started) return;
       started = true;
+      lastReportedIndex = currentIndex;
       updateSlider();
       reportView(wrapper);
+
+      // Small API for add-ons: wrapper.skEpaper.goTo(3) opens page 3.
+      const api = {
+        goTo: function (page) { goTo(parseInt(page, 10) - 1); },
+        next: function () { goTo(currentIndex + 1); },
+        prev: function () { goTo(currentIndex - 1); },
+        getPage: function () { return currentIndex + 1; },
+        getTotal: function () { return numImages; }
+      };
+      wrapper.skEpaper = api;
+      emit('sk-epaper:ready', { page: currentIndex + 1, api: api });
     }
 
     // Embedded viewers can sit far below the fold; hold off until they are

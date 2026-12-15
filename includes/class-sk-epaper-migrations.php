@@ -35,6 +35,15 @@ class SK_EPaper_Migrations {
             return;
         }
 
+        /*
+         * 1.4.0 (plugin 2.2.0): the visit dedupe table. Additive only - it is
+         * created next to the existing data and nothing is moved out of post
+         * meta. Runs first so it exists however the rest of the upgrade goes.
+         */
+        if ( '' === $stored || version_compare( $stored, '1.4.0', '<' ) ) {
+            SK_EPaper_Stats::install();
+        }
+
         // Fresh install: nothing to migrate, just stamp the version. New sites
         // start on the block editor; upgrades keep the classic editor they know.
         if ( '' === $stored && ! self::has_epapers() ) {
@@ -181,9 +190,11 @@ class SK_EPaper_Migrations {
      * @return void
      */
     protected static function migrate_post( $post_id ) {
-        // 1. Normalise the legacy comma-separated page list into an array.
-        //    The read-side fallback in SK_EPaper_Renderer::get_images() stays in
-        //    place regardless - this only saves it from doing the work.
+        /*
+         * 1. Normalise the legacy comma-separated page list into an array.
+         * The read-side fallback in SK_EPaper_Renderer::get_images() stays in
+         * place regardless - this only saves it from doing the work.
+         */
         $raw = get_post_meta( $post_id, SK_EPAPER_PREFIX . 'images', true );
 
         if ( ! is_array( $raw ) && '' !== $raw && null !== $raw ) {

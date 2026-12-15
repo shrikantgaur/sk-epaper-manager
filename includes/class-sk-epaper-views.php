@@ -8,8 +8,10 @@
  * cached HTML never reaches PHP.
  *
  * Counting now happens out of band: a small beacon hits a REST endpoint (with a
- * noscript pixel fallback), so it survives page caching, and a per-visitor
- * transient collapses repeat views inside a 24 hour window.
+ * noscript pixel fallback), so it survives page caching. Repeat views by the
+ * same visitor on the same day are collapsed through the small
+ * sk_epaper_stats table (2.2.0+; see SK_EPaper_Stats), falling back to the
+ * 2.1.x per-visitor transient if that table is unavailable.
  *
  * The meta key is unchanged, so historical totals carry over untouched.
  *
@@ -115,13 +117,10 @@ class SK_EPaper_Views {
             return false;
         }
 
-        $key = self::dedupe_key( $post_id );
-
-        if ( get_transient( $key ) ) {
+        if ( ! self::claim( $post_id ) ) {
             return false;
         }
 
-        set_transient( $key, 1, self::DEDUPE_TTL );
         self::increment( $post_id );
 
         /**
@@ -175,7 +174,53 @@ class SK_EPaper_Views {
     }
 
     /**
-     * Per-visitor dedupe key. No raw IP is stored - only a salted hash.
+     * Claim today's view for this visitor.
+     *
+     * Uses the sk_epaper_stats table from 2.2.0 on (one atomic INSERT IGNORE,
+     * nothing written to wp_options). Falls back to the 2.1.x transient method
+     * if the table is unavailable, so counting never silently stops.
+     *
+     * @since 2.2.0
+     *
+     * @param int $post_id ePaper post ID.
+     * @return bool Whether this is a new view.
+     */
+    protected static function claim( $post_id ) {
+        if ( SK_EPaper_Stats::is_ready() ) {
+            $claimed = SK_EPaper_Stats::claim_visit( $post_id, self::visitor_hash() );
+
+            if ( null !== $claimed ) {
+                return $claimed;
+            }
+        }
+
+        $key = self::dedupe_key( $post_id );
+
+        if ( get_transient( $key ) ) {
+            return false;
+        }
+
+        set_transient( $key, 1, self::DEDUPE_TTL );
+
+        return true;
+    }
+
+    /**
+     * Salted visitor hash. No raw IP is stored.
+     *
+     * @since 2.2.0
+     *
+     * @return string 32 character hash.
+     */
+    protected static function visitor_hash() {
+        $ip         = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+        $user_agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
+
+        return md5( get_current_user_id() . '|' . $ip . '|' . $user_agent . '|' . wp_salt() );
+    }
+
+    /**
+     * Per-visitor dedupe key (transient fallback). No raw IP is stored - only a salted hash.
      *
      * @param int $post_id ePaper post ID.
      * @return string

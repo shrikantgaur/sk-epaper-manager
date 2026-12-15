@@ -11,13 +11,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 global $wpdb;
 
-// Pagination Parameters
+// Pagination parameters.
 $sk_per_page = 15;
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 $sk_current_page = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
 $sk_offset       = ( $sk_current_page - 1 ) * $sk_per_page;
 
-// Filter Inputs
+// Filter inputs.
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
 $sk_filter_edition  = isset( $_GET['filter_edition'] ) ? sanitize_text_field( wp_unslash( $_GET['filter_edition'] ) ) : '';
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
@@ -71,15 +71,13 @@ $sk_analytics_query = new WP_Query( $sk_query_args );
 $sk_total_found     = $sk_analytics_query->found_posts;
 $sk_total_pages     = $sk_analytics_query->max_num_pages;
 
-// Total Pages count approximation for top stats
-// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-$sk_total_pages_count = $wpdb->get_var(
-    "SELECT COUNT(*) FROM {$wpdb->postmeta} pm 
-     INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id 
-     WHERE pm.meta_key = 'sk_epaper_images' AND p.post_type = 'epaper' AND p.post_status = 'publish'"
-);
+// Real page total across published editions (2.1.x counted editions here).
+$sk_total_pages_count = SK_EPaper_Admin::get_total_pages();
 
-// Fetch Taxonomies for Dropdowns
+// Meta and page attachments for the visible rows in one go.
+SK_EPaper_Renderer::prime_cards( $sk_analytics_query->posts );
+
+// Taxonomies for the dropdowns.
 $sk_all_editions  = get_terms( array( 'taxonomy' => 'epaper_edition', 'hide_empty' => false ) );
 $sk_all_languages = get_terms( array( 'taxonomy' => 'epaper_language', 'hide_empty' => false ) );
 ?>
@@ -119,7 +117,7 @@ $sk_all_languages = get_terms( array( 'taxonomy' => 'epaper_language', 'hide_emp
             <div class="sk-stat-icon icon-purple"><span class="dashicons dashicons-images-alt2"></span></div>
             <div class="sk-stat-info">
                 <h3><?php echo esc_html( number_format( $sk_total_pages_count ) ); ?></h3>
-                <p><?php esc_html_e( 'Total Editions Count', 'sk-epaper-manager' ); ?></p>
+                <p><?php esc_html_e( 'Total Pages', 'sk-epaper-manager' ); ?></p>
             </div>
         </div>
 

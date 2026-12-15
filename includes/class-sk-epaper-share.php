@@ -578,7 +578,8 @@ class SK_EPaper_Share {
             return 'The SEO Framework';
         }
 
-        if ( class_exists( 'Jetpack' ) && apply_filters( 'jetpack_enable_open_graph', false ) ) {
+        // Jetpack's own filter: asks whether Jetpack prints Open Graph tags, so ours are not duplicated.
+        if ( class_exists( 'Jetpack' ) && apply_filters( 'jetpack_enable_open_graph', false ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
             return 'Jetpack';
         }
 

@@ -296,7 +296,7 @@ class SK_EPaper_Demo {
                     break;
                 }
 
-                imagefilledrectangle( $image, $x, $line_y, $x + $col_width - ( $line % 5 === 4 ? 60 : 0 ), $line_y + 3, $body );
+                imagefilledrectangle( $image, $x, $line_y, $x + $col_width - ( 4 === $line % 5 ? 60 : 0 ), $line_y + 3, $body );
             }
         }
 
