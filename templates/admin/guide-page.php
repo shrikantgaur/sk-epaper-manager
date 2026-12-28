@@ -291,17 +291,22 @@ $sk_epaper_notice = isset( $_GET['sk_demo_notice'] ) ? sanitize_text_field( wp_u
                 </p>
             </div>
 
+            <?php if ( ! defined( 'SKEP_VERSION' ) ) : // Nothing to offer once Pro is active. ?>
             <div class="sk-dashboard-card sk-feedback-card sk-early-access-card">
                 <h2><span class="dashicons dashicons-star-filled"></span>
                     <?php esc_html_e( 'Early Access to Pro', 'sk-epaper-manager' ); ?></h2>
 
-                <p><?php esc_html_e( 'A Pro add-on is in the works. Join the early access list to try it first and help shape what goes in:', 'sk-epaper-manager' ); ?></p>
+                <p><?php esc_html_e( 'A Pro add-on for people who publish often. Everything you use today stays free.', 'sk-epaper-manager' ); ?></p>
 
+                <p><strong><?php esc_html_e( 'Ready to try', 'sk-epaper-manager' ); ?></strong></p>
                 <ul class="sk-guide-list">
-                    <li><?php esc_html_e( 'Paywall and reader subscriptions', 'sk-epaper-manager' ); ?></li>
-                    <li><?php esc_html_e( 'Article clipping: readers crop and share a single story', 'sk-epaper-manager' ); ?></li>
-                    <li><?php esc_html_e( 'Multi-station manager for groups running several publications', 'sk-epaper-manager' ); ?></li>
-                    <li><?php esc_html_e( 'Bulk PDF upload: a whole edition in one go', 'sk-epaper-manager' ); ?></li>
+                    <li><?php esc_html_e( 'Bulk upload: a whole edition, or a week of editions, in one go', 'sk-epaper-manager' ); ?></li>
+                </ul>
+
+                <p><strong><?php esc_html_e( 'Planned', 'sk-epaper-manager' ); ?></strong></p>
+                <ul class="sk-guide-list">
+                    <li><?php esc_html_e( 'PDF to pages: add one PDF and every page is made for you', 'sk-epaper-manager' ); ?></li>
+                    <li><?php esc_html_e( 'Clip and share: readers cut out one story and share it', 'sk-epaper-manager' ); ?></li>
                 </ul>
 
                 <p>
@@ -316,6 +321,7 @@ $sk_epaper_notice = isset( $_GET['sk_demo_notice'] ) ? sanitize_text_field( wp_u
                     <?php esc_html_e( 'Opens a sign-up form on an external site. The plugin itself never sends any data.', 'sk-epaper-manager' ); ?>
                 </p>
             </div>
+            <?php endif; ?>
 
             <div class="sk-dashboard-card">
                 <h2><span class="dashicons dashicons-admin-settings"></span>

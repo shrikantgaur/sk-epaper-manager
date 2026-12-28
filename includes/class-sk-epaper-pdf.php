@@ -178,7 +178,7 @@ class SK_EPaper_PDF {
             </p>
             <?php if ( self::shows_pro_line() ) : ?>
                 <p class="sk-pdf-warning-pro">
-                    <?php esc_html_e( 'Pro will split the PDF into pages for you. It is not out yet.', 'sk-epaper-manager' ); ?>
+                    <?php esc_html_e( 'Planned for Pro: splitting the PDF into pages for you.', 'sk-epaper-manager' ); ?>
                     <a href="<?php echo esc_url( SK_EPaper_Feedback::get_url( 'early_access' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Join Early Access', 'sk-epaper-manager' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'sk-epaper-manager' ); ?></span></a>
                     <button type="button" class="button-link sk-pdf-warning-hide"><?php esc_html_e( 'Hide this line', 'sk-epaper-manager' ); ?></button>
                 </p>
