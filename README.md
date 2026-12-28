@@ -59,27 +59,27 @@ The same demo is behind the **Live Preview** button on the
 
 | Add or edit an edition | Pages, order and labels |
 | :---: | :---: |
-| ![Add or edit an edition](assets/screenshots/screenshot-1.png) | ![Pages, order and labels](assets/screenshots/screenshot-2.png) |
+| ![Add or edit an edition](assets/screenshots/screenshot-9.png) | ![Pages, order and labels](assets/screenshots/screenshot-3.png) |
 
 | Archive with filters | The reader |
 | :---: | :---: |
-| ![Archive with filters](assets/screenshots/screenshot-3.png) | ![The reader](assets/screenshots/screenshot-4.png) |
+| ![Archive with filters](assets/screenshots/screenshot-2.png) | ![The reader](assets/screenshots/screenshot-1.png) |
 
-| Turning pages | A full edition page |
+| More editions | A full edition page |
 | :---: | :---: |
-| ![Turning pages](assets/screenshots/screenshot-5.png) | ![A full edition page](assets/screenshots/screenshot-6.png) |
+| ![More editions](assets/screenshots/screenshot-6.png) | ![A full edition page](assets/screenshots/screenshot-4.png) |
 
 | Editions taxonomy | Languages taxonomy |
 | :---: | :---: |
-| ![Editions](assets/screenshots/screenshot-7.png) | ![Languages](assets/screenshots/screenshot-8.png) |
+| ![Editions](assets/screenshots/screenshot-12.png) | ![Languages](assets/screenshots/screenshot-13.png) |
 
 | Getting Started | Analytics |
 | :---: | :---: |
-| ![Getting Started](assets/screenshots/screenshot-9.png) | ![Analytics](assets/screenshots/screenshot-10.png) |
+| ![Getting Started](assets/screenshots/screenshot-7.png) | ![Analytics](assets/screenshots/screenshot-5.png) |
 
 | Shortcodes & Helper | Settings |
 | :---: | :---: |
-| ![Shortcodes and Helper](assets/screenshots/screenshot-11.png) | ![Settings](assets/screenshots/screenshot-12.png) |
+| ![Shortcodes and Helper](assets/screenshots/screenshot-8.png) | ![Settings](assets/screenshots/screenshot-10.png) |
 
 ---
 

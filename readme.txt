@@ -1,6 +1,6 @@
 === SK ePaper Manager ===
 Contributors: shrikantgaur
-Tags: epaper, pdf, newspaper, magazine, shortcode
+Tags: epaper, e-paper, newspaper, magazine, pdf
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,61 +8,74 @@ Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-SK ePaper Manager makes it easy to publish digital newspapers or magazines on your WordPress site using **images or PDF files**.
+Publish your newspaper or magazine online. Upload the pages and readers get a fast ePaper reader with zoom, archive and sharing.
 
 == Description ==
 
-**SK ePaper Manager** lets you create and display digital ePapers by uploading multiple images or PDF files for each edition.
+**Put your printed paper on your own website.** Upload the pages of each edition as images or PDFs, set the date and publish. Readers open it on a phone or computer, zoom in to read, turn the pages and share them.
 
-Visitors can browse all ePapers in an archive view or open single editions to read page by page — with support for **zoom**, **print**, **download**, and **shortcode embedding**.
+Made for daily and weekly newspapers, magazines, schools, colleges and societies.
 
-Perfect for news portals, daily newspapers, schools, or local publications.
+**[Try the live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/shrikantgaur/sk-epaper-manager/main/blueprints/blueprint-standalone.json)** - a temporary WordPress site in your browser with sample editions already loaded. No install and no signup.
 
-**Try it first:** [open the live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/shrikantgaur/sk-epaper-manager/main/blueprints/blueprint-standalone.json) - a throwaway WordPress site in your browser with sample editions already loaded. No install, no signup, and nothing touches your own site.
+= Publish an edition in 3 steps =
 
-== Features ==
+1. **Upload** all the pages together and drag them into order.
+2. **Set** the date, and the city and language if you have more than one.
+3. **Publish.** The edition appears in your archive at `/epapers/`.
 
-**For your readers**
+= What your readers get =
 
-* Page reader with zoom, print (one page or all), download, keyboard arrows and touch swipe
-* Thumbnail page rail, below the reader or as a side rail, with optional section names
-* Pages load as the reader moves through them, so a long edition opens quickly
-* Archive filters: search, Edition, Language, month and exact edition date
-* A "More Editions" row under every edition
-* Share buttons for WhatsApp, Facebook, X and copy link, plus the phone's own share menu, in the toolbar, under the reader and on archive cards
-* Page links: share or bookmark one page of an edition, e.g. `/epapers/todays-edition/p/5/`
-* Accessible controls, live page counter and reduced-motion support
+* **Zoom that makes small print readable** - pinch or double tap on a phone, drag to move around the page, and a sharper image loads as they zoom in
+* **Easy page turning** - swipe, arrow keys, or a strip of page thumbnails with names like Front Page, City and Sports
+* **Every past edition** - an archive they can filter by city, language, month or exact date, and search
+* **Sharing of one exact page** - on WhatsApp, Facebook and X, or by copying a link that opens on that page
+* **Print and download**, which you can switch off
 
-**For you**
+= What you get =
 
-* Custom post type for editions, with Editions (city or regional) and Languages taxonomies
-* Drag-and-drop page ordering, a publication date, and a name for each page
-* Upload images or PDFs, mixed in the same edition
-* Analytics with reader engagement, top editions and an edition date range
-* Getting Started screen with a guide and one-click sample content
-* Blocks and shortcodes: `[sk_epaper id="123"]` and `[sk_epaper_archive]`
-* Brand colour, content width and reader controls, all configurable
+* **One link that never changes** - `/epapers/latest/` always opens your newest edition. Put it in your menu, your WhatsApp group or a printed QR code once
+* **Today's paper on your homepage** - add `[sk_epaper id="latest"]` once and it shows each new edition as you publish it
+* **Several cities and languages** in one place, each with its own page
+* **Reader numbers** - see which editions are read most. Known bots and repeat visits are not counted
+* **Your own look** - brand colour, width, thumbnails on the side or below, and templates your theme can override
+* **Blocks and shortcodes** - for the block editor, Elementor, Divi and other page builders
 
-**Built to last**
+= Yours, on your own site =
 
-* View counting keeps working behind full page caching
-* No tracking and no third-party scripts: share buttons are plain links
-* Open Graph tags for link previews, switched off automatically when an SEO plugin already adds them
-* Templates can be overridden from your theme
-* Uninstall removes nothing unless you ask it to
+* Your pages stay in your own media library, on your own domain
+* No account, no page limit and no watermark
+* No tracking, and no scripts from other companies
+* Pages load as the reader reaches them, so a long edition opens quickly
+* Deleting the plugin never deletes your editions
 
-== Shortcodes ==
+= Shortcodes =
 
-* `[sk_epaper id="123"]` - Embeds single ePaper reader inside any post or page.
-* `[sk_epaper_archive count="6" edition="delhi"]` - Displays a grid of ePapers with optional edition filtering.
+* `[sk_epaper id="latest"]` - the newest edition, always
+* `[sk_epaper id="123"]` - one edition
+* `[sk_epaper_latest_button text="Read today's ePaper"]` - a button to the newest edition
+* `[sk_epaper_archive count="6" edition="delhi"]` - a grid of editions, for one city if you like
 
 == Installation ==
 
-1. Upload the plugin to `/wp-content/plugins/sk-epaper-manager` or install through the Plugins screen.
-2. Activate **SK ePaper Manager** from the Plugins screen.
-3. Use the **ePapers** menu in your dashboard to create and manage ePaper editions.
+1. In your dashboard go to **Plugins > Add New**, search for **SK ePaper Manager**, then install and activate it.
+2. Open **ePapers > Getting Started**. One click adds sample editions, so you can see how everything looks. One more click removes them.
+3. Go to **ePapers > Add New**, add your pages, set the date and publish.
+4. Copy your permanent link from the edition screen and add it to your site menu.
 
 == Frequently Asked Questions ==
+
+= My paper is one PDF with many pages. What should I do? =
+
+Turn it into one JPG image per page first, then add all the images together. Export JPG from the program you design the paper in, or use any PDF to JPG converter. About 2000 pixels wide keeps small text readable.
+
+Each file you add becomes one page of the edition. If you add a PDF with several pages, the edit screen tells you so. **ePapers > Getting Started** has the steps.
+
+= How do I show today's paper in my menu or on my homepage? =
+
+For the menu, add a custom link to `/epapers/latest/` on your site. It always opens the newest edition, by the edition date you set. For one city use `/epapers/latest/your-city/`.
+
+To show the paper itself, put `[sk_epaper id="latest"]` on your homepage, or add the **ePaper Viewer** block and choose *Always the newest edition*. If you use a page cache and the homepage shows an old edition, clear the cache after publishing.
 
 = Can readers share a single page? =
 
@@ -86,7 +99,7 @@ Once installed, **ePapers > Getting Started** can create the same sample edition
 
 = Does it support PDF files? =
 
-Yes. Upload images, PDFs, or a mix of both in one edition.
+Yes. Upload images, PDFs, or a mix of both in one edition. Each file counts as one page.
 
 Under **Settings > PDF Rendering** you can choose how PDFs are shown:
 
@@ -152,19 +165,19 @@ No. Editions, settings, permalinks and shortcodes are unchanged and upgrade auto
 
 == Screenshots ==
 
-1. Admin: add or edit an edition - title, publication date, Editions and Languages.
-2. Admin: ePaper Details & Pages - drag and drop page order and per-page labels.
-3. Frontend: the ePaper archive with search, Edition, Language, month and exact-date filters.
-4. Frontend: the ePaper reader - zoom, print and download controls, with the page rail below.
-5. Frontend: turning pages in the reader.
-6. Frontend: a full edition page end to end, with the page rail and the More Editions row.
-7. Admin: City and regional Editions.
-8. Admin: Languages for multi-language publications.
-9. Admin: Getting Started - a step-by-step guide, shortcode reference and one-click sample content.
-10. Admin: Analytics - reader engagement, top editions, live filtering and an edition date range.
-11. Admin: Shortcodes & Helper - build and copy shortcodes for any page builder.
-12. Admin: Settings - reader controls, performance and lazy loading.
-13. Admin: Settings - brand colour, content width, thumbnail position and uninstall behaviour.
+1. Reading an edition: zoom, print, download and page thumbnails with names.
+2. The archive: readers find any edition by city, language, month or date.
+3. Adding pages: upload them together, drag into order and name them.
+4. A full page with the strip of pages and more editions below it.
+5. Analytics: which editions are read most, by city, language and date.
+6. More editions, shown under every paper.
+7. Getting Started: a short guide and one-click sample editions.
+8. Shortcodes: build one, copy it and paste it anywhere.
+9. Adding an edition: title, city and language.
+10. Settings: choose which controls readers see.
+11. Settings: brand colour, width and what happens on uninstall.
+12. Editions: one for each city or region.
+13. Languages, for papers published in more than one.
 
 == Changelog ==
 
