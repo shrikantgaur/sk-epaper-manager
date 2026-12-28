@@ -4,7 +4,7 @@ Tags: epaper, e-paper, newspaper, magazine, pdf
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,23 @@ No. Editions, settings, permalinks and shortcodes are unchanged and upgrade auto
 
 == Changelog ==
 
+= 2.3.0 =
+**New**
+* Better zoom: a sharper image loads as readers zoom in, the page can be dragged with a mouse or finger, and phones get pinch and double tap. On a computer, double click, trackpad pinch and the + - 0 keys work too.
+* Latest edition link: /epapers/latest/ always opens your newest edition, and /epapers/latest/{city}/ the newest of one city. Copy it from the edition screen or Shortcodes & Helper.
+* [sk_epaper id="latest"] shows the newest edition on any page, [sk_epaper_latest_button] adds a button to it, and the ePaper Viewer block has an "Always the newest edition" choice.
+* The edit screen warns when a PDF with several pages is added, because it counts as one page of the edition, and explains how to fix it.
+* Getting Started: how to use the latest edition link, and how to turn a PDF into page images.
+
+**Changes**
+* Scrolling past the reader on a phone no longer turns the page by accident.
+* The Early Access card lists only what is ready or planned next.
+* New editions can no longer take the address /epapers/latest/. An existing edition that has it keeps it.
+
+**For developers**
+* New filters sk_epaper_latest_id and sk_epaper_show_pro_line.
+* Zoom now transforms .zoom-container instead of the image inside it.
+
 = 2.2.0 =
 **Fixes**
 * Block themes (Twenty Twenty-Four, Twenty Twenty-Five and others): ePaper pages now keep the site header and footer. On WordPress 6.7+ the templates appear in the Site Editor and can be customised there; a single-epaper.html or archive-epaper.html in your theme always takes priority. WordPress 5.9 to 6.6 get the same layout through a fallback.
@@ -341,6 +358,9 @@ This plugin is licensed under the GPLv2 or later.
 See [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 
 == Upgrade Notice ==
+
+= 2.3.0 =
+Better zoom on phones and computers, and one permanent link that always opens your newest edition. Editions, settings, shortcodes, links and view counts are unchanged.
 
 = 2.2.0 =
 Fixes missing header and footer on block themes and moves view dedupe out of wp_options into a small table. View counts, settings, shortcodes, blocks and URLs are unchanged.
