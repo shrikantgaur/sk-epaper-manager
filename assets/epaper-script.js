@@ -295,7 +295,10 @@ document.addEventListener('DOMContentLoaded', function () {
     let lastReportedIndex = null;
 
     const numImages = slides.length;
+    const MAX_ZOOM = 5;
     let zoomLevel = 1;
+    let panX = 0;
+    let panY = 0;
     let started = false;
 
     /* ----------------------------------------------------------------
@@ -787,28 +790,129 @@ document.addEventListener('DOMContentLoaded', function () {
       window.addEventListener('resize', updateThumbNavState);
     }
 
+    /* ----------------------------------------------------------------
+       Zoom and pan
+
+       The page is moved and scaled from its top left corner, so a point on
+       it sits at: base + pan + point * zoomLevel.
+    ---------------------------------------------------------------- */
+
+    const sliderContainer = wrapper.querySelector('.slider-container');
+
+    function zoomTarget() {
+      const slide = slides[currentIndex];
+      return slide ? slide.querySelector('.zoom-container') : null;
+    }
+
     function resetZoom() {
       zoomLevel = 1;
+      panX = 0;
+      panY = 0;
       slides.forEach(slide => {
-        const target = slide.querySelector('.zoom-container img, .zoom-container iframe, .zoom-container canvas');
-        if (target) {
-          target.style.transform = 'scale(1)';
-        }
+        const target = slide.querySelector('.zoom-container');
+        if (target) target.style.transform = '';
       });
+      if (sliderContainer) sliderContainer.classList.remove('is-zoomed', 'is-gesturing');
     }
 
-    function zoomImage(factor) {
-      if (!slides[currentIndex]) return;
-      zoomLevel += factor;
-      if (zoomLevel < 1) zoomLevel = 1;
-      if (zoomLevel > 5) zoomLevel = 5;
+    // Where the unzoomed page sits inside the reader frame. Slides centre
+    // their page, and offset sizes ignore the current transform.
+    function zoomGeometry(target) {
+      const frame = sliderContainer.getBoundingClientRect();
+      const slide = slides[currentIndex].getBoundingClientRect();
+      return {
+        frame: frame,
+        width: target.offsetWidth,
+        height: target.offsetHeight,
+        left: (frame.width - target.offsetWidth) / 2,
+        top: slide.top - frame.top + (slide.height - target.offsetHeight) / 2
+      };
+    }
 
-      const currentTarget = slides[currentIndex].querySelector('.zoom-container img, .zoom-container iframe, .zoom-container canvas');
-      if (currentTarget) {
-        currentTarget.style.transform = `scale(${zoomLevel})`;
+    // Keep the page covering the frame, or centred when it is smaller.
+    function clampPan(pan, base, size, frameSize) {
+      const scaled = size * zoomLevel;
+      if (scaled <= frameSize) return (frameSize - scaled) / 2 - base;
+      return Math.min(-base, Math.max(frameSize - scaled - base, pan));
+    }
+
+    function applyZoom(target, geo) {
+      if (zoomLevel <= 1) {
+        resetZoom();
+        return;
       }
+      panX = clampPan(panX, geo.left, geo.width, geo.frame.width);
+      panY = clampPan(panY, geo.top, geo.height, geo.frame.height);
+      target.style.transformOrigin = '0 0';
+      target.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
+      sliderContainer.classList.add('is-zoomed');
+    }
+
+    // Tell the browser how large the page is really shown, so it fetches a
+    // bigger file from srcset instead of stretching the small one. The value
+    // only ever grows: the larger file is already downloaded.
+    function sharpenPage() {
+      const slide = slides[currentIndex];
+      const img = slide && slide.querySelector('.zoom-container img');
+      if (!img || !img.srcset || zoomLevel <= 1) return;
+
+      const shown = Math.ceil(img.offsetWidth * zoomLevel);
+      if (shown > (parseInt(img.dataset.zoomWidth, 10) || 0)) {
+        img.dataset.zoomWidth = String(shown);
+        img.sizes = shown + 'px';
+      }
+    }
+
+    function reportZoom() {
+      sharpenPage();
       emit('sk-epaper:zoom', { page: currentIndex + 1, level: zoomLevel });
     }
+
+    // Zoom while keeping the given screen point still.
+    function zoomTo(level, clientX, clientY) {
+      const target = zoomTarget();
+      if (!target || !sliderContainer) return;
+
+      const geo = zoomGeometry(target);
+      const next = Math.min(MAX_ZOOM, Math.max(1, level));
+      const x = clientX - geo.frame.left - geo.left;
+      const y = clientY - geo.frame.top - geo.top;
+
+      panX = x - (x - panX) * (next / zoomLevel);
+      panY = y - (y - panY) * (next / zoomLevel);
+      zoomLevel = next;
+      applyZoom(target, geo);
+    }
+
+    function panBy(dx, dy) {
+      const target = zoomTarget();
+      if (!target || zoomLevel <= 1) return;
+      panX += dx;
+      panY += dy;
+      applyZoom(target, zoomGeometry(target));
+    }
+
+    // Buttons and keys zoom around the middle of what is on screen: a page is
+    // often taller than the window.
+    function zoomImage(step) {
+      if (!sliderContainer) return;
+      const frame = sliderContainer.getBoundingClientRect();
+      const top = Math.max(frame.top, 0);
+      const bottom = Math.min(frame.bottom, window.innerHeight);
+      const middle = bottom > top ? (top + bottom) / 2 : (frame.top + frame.bottom) / 2;
+
+      zoomTo(zoomLevel + step, frame.left + frame.width / 2, middle);
+      reportZoom();
+    }
+
+    function toggleZoomAt(clientX, clientY) {
+      zoomTo(zoomLevel > 1 ? 1 : 2.5, clientX, clientY);
+      reportZoom();
+    }
+
+    window.addEventListener('resize', () => {
+      if (zoomLevel > 1) panBy(0, 0);
+    });
 
     function updateDownloadLink() {
       if (!slides[currentIndex] || !downloadBtn) return;
@@ -871,6 +975,22 @@ document.addEventListener('DOMContentLoaded', function () {
       return epaperWrappers.length === 1;
     }
 
+    // + and - zoom, 0 resets, while this reader holds focus.
+    wrapper.addEventListener('keydown', e => {
+      if (!zoomInBtn || e.ctrlKey || e.metaKey || e.altKey || isTypingTarget(e.target)) return;
+      if (e.key === '+' || e.key === '=') {
+        zoomImage(0.5);
+      } else if (e.key === '-') {
+        zoomImage(-0.5);
+      } else if (e.key === '0') {
+        resetZoom();
+        reportZoom();
+      } else {
+        return;
+      }
+      e.preventDefault();
+    });
+
     document.addEventListener('keydown', e => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       if (isTypingTarget(e.target)) return;
@@ -886,30 +1006,217 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     /* ----------------------------------------------------------------
-       Touch
+       Touch and mouse
+
+       One finger turns the page, or moves it when zoomed in. Two fingers
+       zoom. With the Zoom Controls setting off only page turning is added
+       and the browser's own pinch zoom is left alone.
     ---------------------------------------------------------------- */
 
-    let touchStartX = 0;
-    let touchEndX = 0;
-    const sliderContainer = wrapper.querySelector('.slider-container');
-
-    if (sliderContainer) {
-      sliderContainer.addEventListener('touchstart', e => {
-        touchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
-
-      sliderContainer.addEventListener('touchend', e => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-      }, { passive: true });
+    // True when the visitor has already zoomed the whole web page: their
+    // fingers must keep controlling that.
+    function browserIsZoomed() {
+      return !!(window.visualViewport && window.visualViewport.scale > 1.01);
     }
 
-    function handleSwipe() {
-      if (touchEndX < touchStartX - 40) {
-        goTo(currentIndex + 1);
-      }
-      if (touchEndX > touchStartX + 40) {
-        goTo(currentIndex - 1);
+    function isControl(el) {
+      return !!(el && el.closest && el.closest('a, button, input, select, textarea'));
+    }
+
+    if (sliderContainer) {
+      const TAP_SLOP = 10;
+      let gesture = null; // swipe | pan | pinch | ignore
+      let startX = 0;
+      let startY = 0;
+      let lastX = 0;
+      let lastY = 0;
+      let pinchDistance = 0;
+      let lastTap = null;
+
+      const spread = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+      const middleOf = t => ({
+        x: (t[0].clientX + t[1].clientX) / 2,
+        y: (t[0].clientY + t[1].clientY) / 2
+      });
+
+      const beginTouch = (x, y) => {
+        startX = lastX = x;
+        startY = lastY = y;
+      };
+
+      sliderContainer.addEventListener('touchstart', e => {
+        if (browserIsZoomed()) {
+          gesture = 'ignore';
+          return;
+        }
+
+        if (e.touches.length === 2 && zoomInBtn) {
+          e.preventDefault();
+          const mid = middleOf(e.touches);
+          gesture = 'pinch';
+          pinchDistance = spread(e.touches);
+          beginTouch(mid.x, mid.y);
+          sliderContainer.classList.add('is-gesturing');
+        } else if (e.touches.length === 1) {
+          gesture = zoomLevel > 1 ? 'pan' : 'swipe';
+          beginTouch(e.touches[0].clientX, e.touches[0].clientY);
+        } else {
+          gesture = 'ignore';
+        }
+      }, { passive: false });
+
+      sliderContainer.addEventListener('touchmove', e => {
+        if (gesture === 'pinch' && e.touches.length === 2) {
+          e.preventDefault();
+          const mid = middleOf(e.touches);
+          const distance = spread(e.touches);
+          if (pinchDistance > 0) zoomTo(zoomLevel * (distance / pinchDistance), mid.x, mid.y);
+          panBy(mid.x - lastX, mid.y - lastY);
+          sliderContainer.classList.add('is-gesturing');
+          pinchDistance = distance;
+          lastX = mid.x;
+          lastY = mid.y;
+          return;
+        }
+
+        if (gesture !== 'pan' || e.touches.length !== 1) return;
+
+        const touch = e.touches[0];
+        const dx = touch.clientX - lastX;
+        const dy = touch.clientY - lastY;
+
+        // A vertical drag that starts at the edge of the zoomed page scrolls
+        // the website, so nobody gets stuck inside the reader.
+        if (!sliderContainer.classList.contains('is-gesturing')) {
+          const before = panY;
+          panBy(0, dy);
+          const stuck = Math.abs(panY - before) < 0.5;
+          panY = before;
+          panBy(0, 0);
+          if (stuck && Math.abs(dy) > Math.abs(dx)) {
+            gesture = 'ignore';
+            return;
+          }
+          sliderContainer.classList.add('is-gesturing');
+        }
+
+        e.preventDefault();
+        panBy(dx, dy);
+        lastX = touch.clientX;
+        lastY = touch.clientY;
+      }, { passive: false });
+
+      sliderContainer.addEventListener('touchend', e => {
+        const finished = gesture;
+
+        if (finished === 'pinch') {
+          reportZoom();
+          // One finger may still be down: let it carry on moving the page.
+          if (e.touches.length === 1 && zoomLevel > 1) {
+            gesture = 'pan';
+            beginTouch(e.touches[0].clientX, e.touches[0].clientY);
+          } else {
+            gesture = 'ignore';
+            sliderContainer.classList.remove('is-gesturing');
+          }
+          lastTap = null;
+          return;
+        }
+
+        if (e.touches.length) return;
+
+        gesture = null;
+        sliderContainer.classList.remove('is-gesturing');
+        if (finished !== 'swipe' && finished !== 'pan') return;
+
+        const touch = e.changedTouches[0];
+        const dx = touch.clientX - startX;
+        const dy = touch.clientY - startY;
+
+        if (Math.abs(dx) < TAP_SLOP && Math.abs(dy) < TAP_SLOP) {
+          if (!zoomInBtn || isControl(e.target)) return;
+          const now = Date.now();
+          if (lastTap && now - lastTap.time < 300 &&
+            Math.hypot(touch.clientX - lastTap.x, touch.clientY - lastTap.y) < 30) {
+            e.preventDefault(); // no synthetic dblclick on top of this
+            lastTap = null;
+            toggleZoomAt(touch.clientX, touch.clientY);
+          } else {
+            lastTap = { time: now, x: touch.clientX, y: touch.clientY };
+          }
+          return;
+        }
+
+        lastTap = null;
+        // Mostly sideways only, so scrolling past the reader never turns a page.
+        if (finished === 'swipe' && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          goTo(currentIndex + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: false });
+
+      sliderContainer.addEventListener('touchcancel', () => {
+        gesture = null;
+        lastTap = null;
+        sliderContainer.classList.remove('is-gesturing');
+      });
+
+      if (zoomInBtn) {
+        let dragging = false;
+        let dragged = false;
+
+        sliderContainer.addEventListener('mousedown', e => {
+          dragged = false;
+          if (e.button !== 0 || zoomLevel <= 1 || e.target.closest('.arrow')) return;
+          e.preventDefault(); // no native image drag
+          wrapper.focus({ preventScroll: true });
+          dragging = true;
+          beginTouch(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('mousemove', e => {
+          if (!dragging) return;
+          if (!dragged && Math.hypot(e.clientX - startX, e.clientY - startY) < 4) return;
+          dragged = true;
+          sliderContainer.classList.add('is-gesturing');
+          panBy(e.clientX - lastX, e.clientY - lastY);
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+
+        document.addEventListener('mouseup', () => {
+          if (!dragging) return;
+          dragging = false;
+          sliderContainer.classList.remove('is-gesturing');
+        });
+
+        // Letting go after a drag is not a click on whatever is underneath.
+        sliderContainer.addEventListener('click', e => {
+          if (!dragged) return;
+          dragged = false;
+          e.preventDefault();
+          e.stopPropagation();
+        }, true);
+
+        sliderContainer.addEventListener('dblclick', e => {
+          if (isControl(e.target)) return;
+          e.preventDefault();
+          toggleZoomAt(e.clientX, e.clientY);
+        });
+
+        // Trackpad pinch arrives as ctrl + wheel. A plain wheel still scrolls.
+        let wheelTimer = null;
+        sliderContainer.addEventListener('wheel', e => {
+          if (!e.ctrlKey) return;
+          e.preventDefault();
+          const delta = Math.max(-25, Math.min(25, e.deltaY));
+          zoomTo(zoomLevel * Math.exp(-delta * 0.01), e.clientX, e.clientY);
+          if (zoomLevel > 1) sliderContainer.classList.add('is-gesturing');
+          clearTimeout(wheelTimer);
+          wheelTimer = setTimeout(() => {
+            sliderContainer.classList.remove('is-gesturing');
+            reportZoom();
+          }, 150);
+        }, { passive: false });
       }
     }
 

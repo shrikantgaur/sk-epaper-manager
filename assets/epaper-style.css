@@ -241,6 +241,38 @@
   border-radius: 4px;
 }
 
+/* Zoomed page: drag to move it. */
+.slider-container.is-zoomed {
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.slider-container.is-zoomed.is-gesturing {
+  cursor: grabbing;
+}
+
+/* Follow the finger or mouse exactly, without easing. */
+.slider-container.is-gesturing .zoom-container {
+  transition: none;
+}
+
+/* An embedded PDF would swallow the drag. */
+.slider-container.is-zoomed iframe {
+  pointer-events: none;
+}
+
+/* The reader has its own double tap zoom. */
+.slider-container {
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom-container {
+    transition: none;
+  }
+}
+
 /* PDF Embed Rule */
 .zoom-container iframe,
 .epaper-pdf-embed {
