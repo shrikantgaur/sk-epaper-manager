@@ -65,6 +65,7 @@ require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-feedback.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-share.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-latest.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-whats-new.php';
+require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-pdf.php';
 require_once SK_EPAPER_PATH . 'includes/functions-compat.php';
 
 /*
@@ -154,6 +155,10 @@ add_action( 'admin_enqueue_scripts', array( 'SK_EPaper_Whats_New', 'enqueue_asse
 add_action( 'admin_notices', array( 'SK_EPaper_Whats_New', 'render_notice' ) );
 add_action( 'wp_ajax_sk_epaper_whats_new', array( 'SK_EPaper_Whats_New', 'ajax_dismiss' ) );
 add_filter( 'sk_epaper_show_review_notice', array( 'SK_EPaper_Whats_New', 'suppress_review_notice' ) );
+
+// Multi-page PDF warning on the edit screen.
+add_action( 'wp_ajax_sk_epaper_pdf_pages', array( 'SK_EPaper_PDF', 'ajax_pages' ) );
+add_action( 'wp_ajax_sk_epaper_hide_pdf_pro', array( 'SK_EPaper_PDF', 'ajax_hide_pro' ) );
 
 // Data migrations.
 add_action( 'admin_init', array( 'SK_EPaper_Migrations', 'maybe_upgrade' ) );

@@ -55,7 +55,50 @@ jQuery(function ($) {
 
     const totalPages = index - 1;
     $('.sk-page-counter-badge .count-text').text(skFormat(skText('totalPages', 'Total Pages: %d'), totalPages));
+    updatePdfWarning();
   }
+
+  // Warn when a PDF with several pages sits in the list as a single page.
+  const pdfWarning = $('#sk-pdf-warning');
+
+  function updatePdfWarning() {
+    if (!pdfWarning.length) return;
+
+    const files = pdfWarning.find('.sk-pdf-warning-files').empty();
+    $('.sk-epaper-image-list li').each(function () {
+      const pages = parseInt($(this).attr('data-pdf-pages'), 10) || 0;
+      if (pages < 2) return;
+      const line = skText('pdfPages', '%1$s has %2$d pages')
+        .replace('%1$s', () => $(this).attr('data-pdf-name') || 'PDF')
+        .replace('%2$d', () => pages);
+      $('<li>').text(line).appendTo(files);
+    });
+    pdfWarning.prop('hidden', !files.children().length);
+  }
+
+  // Page counts of PDFs that were just added. No answer means no warning.
+  function fetchPdfPages(ids) {
+    if (!ids.length || !pdfWarning.length || typeof sk_epaper_admin_ajax === 'undefined') return;
+
+    $.post(sk_epaper_admin_ajax.ajax_url, {
+      action: 'sk_epaper_pdf_pages',
+      nonce: pdfWarning.data('nonce'),
+      ids: ids.join(',')
+    }, function (response) {
+      if (!response || !response.success) return;
+      $.each(response.data, function (id, pages) {
+        $('.sk-epaper-image-list li[data-id="' + parseInt(id, 10) + '"]').attr('data-pdf-pages', pages);
+      });
+      updatePdfWarning();
+    });
+  }
+
+  pdfWarning.on('click', '.sk-pdf-warning-hide', function () {
+    $(this).closest('.sk-pdf-warning-pro').remove();
+    $.post(sk_epaper_admin_ajax.ajax_url, { action: 'sk_epaper_hide_pdf_pro', nonce: pdfWarning.data('nonce') });
+  });
+
+  updatePdfWarning();
 
   // Initialize sortable drag-and-drop
   if (imageList.length && $.fn.sortable) {
@@ -86,6 +129,7 @@ jQuery(function ($) {
       const selection = customUploader.state().get('selection');
       let currentIDs = $('#sk_epaper_images').val().split(',').map(id => id.trim()).filter(Boolean);
       let invalidFiles = [];
+      const addedPdfs = [];
       const validExts = ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.pdf'];
 
       selection.each(function (attachment) {
@@ -140,7 +184,12 @@ jQuery(function ($) {
                 <span class="remove-image" title="${removeLabel}"><span class="text-remove-btn hidden">${removeText}</span></span>
               </li>`;
 
-          imageList.append(itemHtml);
+          const item = $(itemHtml).appendTo(imageList);
+
+          if (isPDF) {
+            item.attr('data-pdf-name', title);
+            addedPdfs.push(id);
+          }
         }
       });
 
@@ -154,6 +203,7 @@ jQuery(function ($) {
       }
 
       updateImageIDsInput();
+      fetchPdfPages(addedPdfs);
     });
 
     customUploader.open();

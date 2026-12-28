@@ -75,11 +75,14 @@ $sk_epaper_meta_keys = array(
     'sk_epaper_page_labels',
     'sk_epaper_views',
     '_sk_epaper_demo',
+    '_sk_epaper_pdf_pages',
 );
 
 foreach ( $sk_epaper_meta_keys as $sk_epaper_meta_key ) {
     delete_post_meta_by_key( $sk_epaper_meta_key );
 }
+
+delete_metadata( 'user', 0, 'sk_epaper_hide_pdf_pro', '', true );
 
 // Cached archive lookups.
 delete_transient( 'sk_epaper_archive_months' );

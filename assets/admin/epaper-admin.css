@@ -1284,6 +1284,41 @@ ul.sk-guide-steps {
   list-style: disc;
 }
 
-#sk-epaper-latest {
+#sk-epaper-latest,
+#sk-epaper-pdf {
   scroll-margin-top: 50px;
+}
+
+/* Multi-page PDF warning. */
+.sk-pdf-warning {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-left-width: 4px;
+  border-radius: 8px;
+  color: #451a03;
+}
+
+.sk-pdf-warning[hidden] {
+  display: none;
+}
+
+.sk-pdf-warning p {
+  margin: 0 0 8px;
+}
+
+.sk-pdf-warning p:last-child {
+  margin-bottom: 0;
+}
+
+.sk-pdf-warning .sk-pdf-warning-files {
+  margin: 0 0 8px 18px;
+  list-style: disc;
+  overflow-wrap: anywhere;
+}
+
+.sk-pdf-warning-pro {
+  padding-top: 8px;
+  border-top: 1px solid #fde68a;
 }

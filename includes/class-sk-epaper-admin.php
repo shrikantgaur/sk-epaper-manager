@@ -190,6 +190,8 @@ class SK_EPaper_Admin {
                     'copied'        => __( 'Copied!', 'sk-epaper-manager' ),
                     'copiedToast'   => __( 'Shortcode copied to clipboard!', 'sk-epaper-manager' ),
                     'linkCopied'    => __( 'Link copied to clipboard!', 'sk-epaper-manager' ),
+                    /* translators: 1: PDF file name, 2: Number of pages in it */
+                    'pdfPages'      => __( '%1$s has %2$d pages', 'sk-epaper-manager' ),
                     /* translators: %s: Comma separated list of rejected file names */
                     'invalidFiles'  => __( 'Invalid file format rejected: %s', 'sk-epaper-manager' ),
                     'allowedFormats' => __( 'Please select only Image (JPG, PNG, WEBP) or PDF files for ePaper pages.', 'sk-epaper-manager' ),
@@ -690,7 +692,7 @@ class SK_EPaper_Admin {
                     /* translators: %d: Page number */
                     $page_pill_label = sprintf( __( 'Page %d', 'sk-epaper-manager' ), $page_index );
                     ?>
-                    <li data-id="<?php echo esc_attr( $id ); ?>" class="<?php echo $is_image ? 'is-image' : 'is-file'; ?>">
+                    <li data-id="<?php echo esc_attr( $id ); ?>" data-pdf-pages="<?php echo esc_attr( $is_image ? 0 : SK_EPaper_PDF::get_attachment_pages( $id ) ); ?>" data-pdf-name="<?php echo esc_attr( $is_image ? '' : $title ); ?>" class="<?php echo $is_image ? 'is-image' : 'is-file'; ?>">
                         <span class="drag-handle" title="<?php esc_attr_e( 'Drag to reorder page', 'sk-epaper-manager' ); ?>">
                             <span class="dashicons dashicons-menu"></span>
                         </span>
@@ -720,6 +722,8 @@ class SK_EPaper_Admin {
                 endforeach;
                 ?>
             </ul>
+
+            <?php SK_EPaper_PDF::render_warning(); ?>
 
             <div class="sk-upload-actions-row">
                 <button type="button" class="button button-primary sk-epaper-upload-button">

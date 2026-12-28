@@ -102,6 +102,28 @@ $sk_epaper_notice = isset( $_GET['sk_demo_notice'] ) ? sanitize_text_field( wp_u
                 </ol>
             </div>
 
+            <div class="sk-dashboard-card" id="sk-epaper-pdf">
+                <h2><span class="dashicons dashicons-media-document"></span>
+                    <?php esc_html_e( 'If your paper is one PDF with many pages', 'sk-epaper-manager' ); ?></h2>
+
+                <p><?php esc_html_e( 'Each file you add becomes one page of the edition. So turn the PDF into one image per page first:', 'sk-epaper-manager' ); ?></p>
+
+                <ol class="sk-guide-steps">
+                    <li>
+                        <strong><?php esc_html_e( 'Save the pages as JPG images', 'sk-epaper-manager' ); ?></strong>
+                        <p><?php esc_html_e( 'Export JPG instead of PDF from the program you design the paper in, or put the PDF through any PDF to JPG converter. Choose about 2000 pixels wide (roughly 200 dpi), so small text stays readable when readers zoom in.', 'sk-epaper-manager' ); ?></p>
+                    </li>
+                    <li>
+                        <strong><?php esc_html_e( 'Number the files', 'sk-epaper-manager' ); ?></strong>
+                        <p><?php esc_html_e( 'For example 01.jpg, 02.jpg, 03.jpg. It makes checking the order easy.', 'sk-epaper-manager' ); ?></p>
+                    </li>
+                    <li>
+                        <strong><?php esc_html_e( 'Add them all at once', 'sk-epaper-manager' ); ?></strong>
+                        <p><?php esc_html_e( 'Click Add ePaper Pages, drop all the images in the window together and add them. Drag any page that is out of order.', 'sk-epaper-manager' ); ?></p>
+                    </li>
+                </ol>
+            </div>
+
             <div class="sk-dashboard-card" id="sk-epaper-latest">
                 <h2><span class="dashicons dashicons-admin-links"></span>
                     <?php esc_html_e( "Let readers open today's paper in one tap", 'sk-epaper-manager' ); ?></h2>
