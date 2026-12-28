@@ -114,13 +114,14 @@ class SK_EPaper_CPT {
      * @return void
      */
     public static function check_flush_rules() {
-        // v210 adds the /p/N/ page deep link rule.
-        if ( '1' !== get_option( 'sk_epaper_flush_rules_v210' ) ) {
+        // v210 added the /p/N/ page deep link rule, v230 the /latest/ link.
+        if ( '1' !== get_option( 'sk_epaper_flush_rules_v230' ) ) {
             self::register_post_type();
             self::register_taxonomies();
             SK_EPaper_Share::add_rewrite_rule();
+            SK_EPaper_Latest::add_rewrite_rules();
             flush_rewrite_rules();
-            update_option( 'sk_epaper_flush_rules_v210', '1' );
+            update_option( 'sk_epaper_flush_rules_v230', '1' );
         }
     }
 
@@ -133,13 +134,15 @@ class SK_EPaper_CPT {
         self::register_post_type();
         self::register_taxonomies();
         SK_EPaper_Share::add_rewrite_rule();
+        SK_EPaper_Latest::add_rewrite_rules();
         flush_rewrite_rules();
-        update_option( 'sk_epaper_flush_rules_v210', '1' );
+        update_option( 'sk_epaper_flush_rules_v230', '1' );
 
         SK_EPaper_Feedback::maybe_set_install_time();
         // Before migrations: on a fresh install they stamp the schema version,
         // which is what the share default uses to tell old sites from new.
         SK_EPaper_Share::maybe_set_defaults();
+        SK_EPaper_Whats_New::maybe_queue();
         SK_EPaper_Migrations::maybe_upgrade();
 
         // Reactivation after a deactivate cleared the daily purge.

@@ -2040,3 +2040,14 @@ a.epaper-tax-pill:focus-visible {
     transition: none;
   }
 }
+
+/* [sk_epaper_latest_button]. The colour follows the brand colour setting. */
+.sk-epaper-latest-button {
+  display: inline-block;
+  padding: 0.75em 1.5em;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}

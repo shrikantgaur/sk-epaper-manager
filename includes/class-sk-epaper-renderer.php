@@ -242,6 +242,7 @@ class SK_EPaper_Renderer {
             $primary     = esc_attr( $primary_color );
             $custom_css .= "
             .epaper-hover-read-btn,
+            .sk-epaper-latest-button,
             .arrow:hover {
                 background: {$primary} !important;
                 color: #ffffff !important;
@@ -1153,17 +1154,32 @@ class SK_EPaper_Renderer {
     /**
      * [sk_epaper id="123"] - single ePaper viewer.
      *
+     * id="latest" (2.3.0) always shows the newest edition, optionally of one
+     * edition="city-slug" and/or language="language-slug".
+     *
      * @param array $atts Shortcode attributes.
      * @return string
      */
     public static function shortcode_handler( $atts ) {
         $atts = shortcode_atts(
             array(
-                'id' => 0,
+                'id'       => 0,
+                'edition'  => '',
+                'language' => '',
             ),
             $atts,
             'sk_epaper'
         );
+
+        if ( 'latest' === strtolower( trim( (string) $atts['id'] ) ) ) {
+            $latest = SK_EPaper_Latest::get_latest_id( sanitize_title( $atts['edition'] ), sanitize_title( $atts['language'] ) );
+
+            if ( ! $latest ) {
+                return '<p class="sk-epaper-error">' . esc_html__( 'No edition has been published yet.', 'sk-epaper-manager' ) . '</p>';
+            }
+
+            return self::render_viewer( $latest );
+        }
 
         $post_id = absint( $atts['id'] );
 

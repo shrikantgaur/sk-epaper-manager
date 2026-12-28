@@ -63,6 +63,8 @@ require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-blocks.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-demo.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-feedback.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-share.php';
+require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-latest.php';
+require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-whats-new.php';
 require_once SK_EPAPER_PATH . 'includes/functions-compat.php';
 
 /*
@@ -91,6 +93,7 @@ register_deactivation_hook( __FILE__, SK_EPAPER_PREFIX . 'deactivate' );
 add_action( 'wp_enqueue_scripts', SK_EPAPER_PREFIX . 'enqueue_styles' );
 add_action( 'wp_enqueue_scripts', SK_EPAPER_PREFIX . 'enqueue_scripts' );
 add_shortcode( 'sk_epaper', SK_EPAPER_PREFIX . 'shortcode_handler' );
+add_shortcode( 'sk_epaper_latest_button', array( 'SK_EPaper_Latest', 'button_shortcode' ) );
 add_shortcode( 'sk_epaper_archive', SK_EPAPER_PREFIX . 'archive_shortcode_handler' );
 
 // Admin.
@@ -137,6 +140,20 @@ add_action( 'admin_enqueue_scripts', array( 'SK_EPaper_Share', 'enqueue_notice_a
 add_action( 'admin_notices', array( 'SK_EPaper_Share', 'render_notice' ) );
 add_action( 'wp_ajax_sk_epaper_share_notice', array( 'SK_EPaper_Share', 'ajax_notice_choice' ) );
 add_filter( 'sk_epaper_show_review_notice', array( 'SK_EPaper_Share', 'suppress_review_notice' ) );
+
+// Latest edition link.
+add_action( 'init', array( 'SK_EPaper_Latest', 'add_rewrite_rules' ) );
+add_filter( 'query_vars', array( 'SK_EPaper_Latest', 'register_query_vars' ) );
+add_action( 'parse_request', array( 'SK_EPaper_Latest', 'handle_request' ) );
+add_filter( 'wp_unique_post_slug_is_bad_flat_slug', array( 'SK_EPaper_Latest', 'reserve_slug' ), 10, 3 );
+
+// "New in 2.3" notice after an update.
+add_action( 'admin_init', array( 'SK_EPaper_Whats_New', 'maybe_queue' ), 5 );
+add_action( 'admin_init', array( 'SK_EPaper_Whats_New', 'handle_link' ) );
+add_action( 'admin_enqueue_scripts', array( 'SK_EPaper_Whats_New', 'enqueue_assets' ) );
+add_action( 'admin_notices', array( 'SK_EPaper_Whats_New', 'render_notice' ) );
+add_action( 'wp_ajax_sk_epaper_whats_new', array( 'SK_EPaper_Whats_New', 'ajax_dismiss' ) );
+add_filter( 'sk_epaper_show_review_notice', array( 'SK_EPaper_Whats_New', 'suppress_review_notice' ) );
 
 // Data migrations.
 add_action( 'admin_init', array( 'SK_EPaper_Migrations', 'maybe_upgrade' ) );

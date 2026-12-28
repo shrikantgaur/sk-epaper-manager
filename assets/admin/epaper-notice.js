@@ -105,6 +105,69 @@
     });
   });
 
+  /*
+   * "New in 2.3" notice: copy the link, or dismiss for good. The how-to button
+   * is a plain link that records the answer on the server and moves on.
+   */
+  ready(function () {
+    var notice = document.getElementById('sk-epaper-whats-new');
+    if (!notice || typeof sk_epaper_whats_new === 'undefined') return;
+
+    var config = sk_epaper_whats_new;
+
+    function copy(button) {
+      var source = document.getElementById(button.getAttribute('data-sk-copy'));
+      if (!source) return;
+
+      function done() {
+        button.textContent = config.copied;
+        speak(config.copied);
+      }
+
+      // Clipboard access needs HTTPS. Otherwise select the link and use the
+      // old command; if that fails too it stays selected for a manual copy.
+      function select() {
+        var range = document.createRange();
+        range.selectNodeContents(source);
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        try {
+          if (document.execCommand('copy')) done();
+        } catch (err) { /* left selected */ }
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(source.textContent.trim()).then(done, select);
+      } else {
+        select();
+      }
+    }
+
+    notice.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-sk-copy]');
+      if (button) {
+        copy(button);
+        return;
+      }
+
+      var link = event.target.closest('[data-sk-dismiss]');
+      if (link) {
+        event.preventDefault();
+        post(config, 'dismiss').then(function () {
+          notice.parentNode && notice.parentNode.removeChild(notice);
+        }).catch(function () {
+          window.location.href = link.getAttribute('href');
+        });
+        return;
+      }
+
+      if (event.target.closest('.notice-dismiss')) {
+        post(config, 'dismiss').catch(function () {});
+      }
+    });
+  });
+
   ready(function () {
     var notice = document.getElementById('sk-epaper-review-notice');
 

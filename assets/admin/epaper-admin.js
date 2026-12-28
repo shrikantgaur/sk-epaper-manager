@@ -182,10 +182,15 @@ jQuery(function ($) {
     function triggerCopySuccess() {
       btn.addClass('is-copied').html('<span class="dashicons dashicons-yes-alt"></span> ' + skText('copied', 'Copied!'));
 
+      const message = btn.data('copies') === 'link'
+        ? skText('linkCopied', 'Link copied to clipboard!')
+        : skText('copiedToast', 'Shortcode copied to clipboard!');
+
       let toast = $('#sk-copy-toast');
       if (!toast.length) {
-        toast = $('<div id="sk-copy-toast" class="sk-copy-toast-notice"><span class="dashicons dashicons-yes-alt"></span> ' + skText('copiedToast', 'Shortcode copied to clipboard!') + '</div>').appendTo('body');
+        toast = $('<div id="sk-copy-toast" class="sk-copy-toast-notice"><span class="dashicons dashicons-yes-alt"></span> <span class="sk-copy-toast-text"></span></div>').appendTo('body');
       }
+      toast.find('.sk-copy-toast-text').text(message);
       toast.stop(true, true).fadeIn(200).delay(1800).fadeOut(300);
 
       setTimeout(function () {
@@ -242,6 +247,19 @@ jQuery(function ($) {
     sc += ']';
     $('#sc-archive-code').text(sc);
     $('#sc-archive-php').text("<?php echo do_shortcode('" + sc + "'); ?>");
+  });
+
+  // Latest edition link: city URLs come from the server, language is a query argument.
+  $('#sk-latest-edition, #sk-latest-lang').on('change', function () {
+    const lang = $('#sk-latest-lang').val();
+    const city = $('#sk-latest-edition option:selected');
+    let url = city.data('url') || $('#sc-latest-code').data('url');
+
+    if (lang) {
+      url += (url.indexOf('?') === -1 ? '?' : '&') + 'sk_language=' + lang;
+    }
+    $('#sc-latest-code').text(url);
+    $('#sc-latest-open').attr('href', url);
   });
 
   // Admin Analytics AJAX Filter & Pagination without page reload (with Loading Spinner Overlay)

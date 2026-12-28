@@ -24,7 +24,7 @@
 
       if (!records) return null;
 
-      return [{ label: __('— Select an edition —', 'sk-epaper-manager'), value: 0 }].concat(
+      return [{ label: __('— Select an edition —', 'sk-epaper-manager'), value: 0 }, { label: __('Always the newest edition', 'sk-epaper-manager'), value: -1 }].concat(
         records.map(function (record) {
           return {
             label: record.title && record.title.rendered ? record.title.rendered : '#' + record.id,

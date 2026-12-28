@@ -128,7 +128,7 @@ class SK_EPaper_Admin {
      * @return bool
      */
     protected static function notice_on_screen() {
-        return SK_EPaper_Feedback::should_show() || SK_EPaper_Share::notice_should_show();
+        return SK_EPaper_Feedback::should_show() || SK_EPaper_Share::notice_should_show() || SK_EPaper_Whats_New::should_show();
     }
 
     /**
@@ -189,6 +189,7 @@ class SK_EPaper_Admin {
                     'remove'        => __( 'Remove', 'sk-epaper-manager' ),
                     'copied'        => __( 'Copied!', 'sk-epaper-manager' ),
                     'copiedToast'   => __( 'Shortcode copied to clipboard!', 'sk-epaper-manager' ),
+                    'linkCopied'    => __( 'Link copied to clipboard!', 'sk-epaper-manager' ),
                     /* translators: %s: Comma separated list of rejected file names */
                     'invalidFiles'  => __( 'Invalid file format rejected: %s', 'sk-epaper-manager' ),
                     'allowedFormats' => __( 'Please select only Image (JPG, PNG, WEBP) or PDF files for ePaper pages.', 'sk-epaper-manager' ),
@@ -730,6 +731,15 @@ class SK_EPaper_Admin {
                     <?php esc_html_e( 'Allowed Formats:', 'sk-epaper-manager' ); ?> <strong>JPG, PNG, WEBP, GIF, PDF</strong>
                 </span>
                 <input type="hidden" name="<?php echo esc_attr( SK_EPAPER_PREFIX . 'images' ); ?>" id="<?php echo esc_attr( SK_EPAPER_PREFIX . 'images' ); ?>" value="<?php echo esc_attr( implode( ',', $image_ids ) ); ?>">
+            </div>
+
+            <div class="sk-latest-link-row">
+                <strong><?php esc_html_e( 'Permanent link to your newest edition:', 'sk-epaper-manager' ); ?></strong>
+                <code id="sk-latest-link"><?php echo esc_html( SK_EPaper_Latest::get_url() ); ?></code>
+                <button type="button" class="button button-small sk-copy-btn" data-target="#sk-latest-link" data-copies="link"><?php esc_html_e( 'Copy Link', 'sk-epaper-manager' ); ?></button>
+                <?php if ( current_user_can( 'manage_options' ) ) : ?>
+                    <a href="<?php echo esc_url( SK_EPaper_Whats_New::get_guide_url() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Where to use it', 'sk-epaper-manager' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'sk-epaper-manager' ); ?></span></a>
+                <?php endif; ?>
             </div>
 
             <?php

@@ -109,6 +109,11 @@ class SK_EPaper_Blocks {
      * @return string
      */
     public static function render_viewer_block( $attributes ) {
+        // -1 is the "Always the newest edition" choice.
+        if ( isset( $attributes['id'] ) && -1 === (int) $attributes['id'] ) {
+            return SK_EPaper_Renderer::shortcode_handler( array( 'id' => 'latest' ) );
+        }
+
         $post_id = isset( $attributes['id'] ) ? absint( $attributes['id'] ) : 0;
 
         if ( ! $post_id ) {

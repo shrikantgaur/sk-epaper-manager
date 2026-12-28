@@ -149,6 +149,63 @@ $sk_languages = get_terms( array(
                 </div>
             </div>
         </div>
+
+        <!-- Latest Edition Link -->
+        <div class="sk-shortcode-card">
+            <div class="sk-card-header">
+                <h2>
+                    <span class="dashicons dashicons-admin-links"></span>
+                    <?php esc_html_e( '3. Latest Edition Link', 'sk-epaper-manager' ); ?>
+                </h2>
+                <span class="badge-pill bg-blue"><?php esc_html_e( 'Permanent Link', 'sk-epaper-manager' ); ?></span>
+            </div>
+            <div class="sk-card-body">
+                <p class="sk-card-desc">
+                    <?php esc_html_e( 'One link that always opens your newest edition. Put it in your site menu, a WhatsApp group or a printed QR code once, and never change it again.', 'sk-epaper-manager' ); ?>
+                </p>
+
+                <?php $sk_latest_url = SK_EPaper_Latest::get_url(); ?>
+                <div class="sk-shortcode-box">
+                    <code id="sc-latest-code" data-url="<?php echo esc_url( $sk_latest_url ); ?>"><?php echo esc_html( $sk_latest_url ); ?></code>
+                    <button type="button" class="button button-primary sk-copy-btn" data-target="#sc-latest-code" data-copies="link">
+                        <span class="dashicons dashicons-admin-page"></span>
+                        <?php esc_html_e( 'Copy Link', 'sk-epaper-manager' ); ?>
+                    </button>
+                </div>
+
+                <div class="sk-builder-grid" style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+                    <?php if ( ! empty( $sk_editions ) && ! is_wp_error( $sk_editions ) ) : ?>
+                        <div style="flex: 1; min-width: 120px;">
+                            <label for="sk-latest-edition"><strong><?php esc_html_e( 'City / Edition:', 'sk-epaper-manager' ); ?></strong></label>
+                            <select id="sk-latest-edition" class="widefat sk-custom-select" style="margin-top: 6px;">
+                                <option value=""><?php esc_html_e( 'All Cities', 'sk-epaper-manager' ); ?></option>
+                                <?php foreach ( $sk_editions as $sk_term ) : ?>
+                                    <option value="<?php echo esc_attr( $sk_term->slug ); ?>" data-url="<?php echo esc_url( SK_EPaper_Latest::get_url( $sk_term->slug ) ); ?>">
+                                        <?php echo esc_html( $sk_term->name ); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    <?php endif; ?>
+                    <?php if ( ! empty( $sk_languages ) && ! is_wp_error( $sk_languages ) ) : ?>
+                        <div style="flex: 1; min-width: 120px;">
+                            <label for="sk-latest-lang"><strong><?php esc_html_e( 'Language:', 'sk-epaper-manager' ); ?></strong></label>
+                            <select id="sk-latest-lang" class="widefat sk-custom-select" style="margin-top: 6px;">
+                                <option value=""><?php esc_html_e( 'All Languages', 'sk-epaper-manager' ); ?></option>
+                                <?php foreach ( $sk_languages as $sk_term ) : ?>
+                                    <option value="<?php echo esc_attr( $sk_term->slug ); ?>">
+                                        <?php echo esc_html( $sk_term->name ); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    <?php endif; ?>
+                </div>
+
+                <p class="description" style="margin-top: 15px;">
+                    <?php esc_html_e( 'Newest means the latest edition date up to today, so an edition dated tomorrow opens tomorrow.', 'sk-epaper-manager' ); ?>
+                    <a id="sc-latest-open" href="<?php echo esc_url( $sk_latest_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open the link', 'sk-epaper-manager' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'sk-epaper-manager' ); ?></span></a>
+                </p>
+            </div>
+        </div>
     </div>
 
     <!-- How to Use Section -->

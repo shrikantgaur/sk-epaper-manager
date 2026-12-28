@@ -594,6 +594,10 @@
   line-height: 1.4;
 }
 
+/* Links are longer than shortcodes; Hindi city names come out as %XX codes. */
+#sc-latest-code { min-width: 0; overflow-wrap: anywhere; }
+.sk-shortcode-box .sk-copy-btn { flex-shrink: 0; white-space: nowrap; }
+
 .bg-blue { background: #eef2ff; color: #5850ec; font-size: 11px; padding: 3px 8px; }
 .bg-green { background: #d1fae5; color: #047857; font-size: 11px; padding: 3px 8px; }
 
@@ -1255,4 +1259,31 @@
 .sk-epaper-share-notice.sk-review-is-busy {
   opacity: 0.6;
   pointer-events: none;
+}
+
+/* Latest edition link: edit screen row and Getting Started. */
+.sk-latest-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.sk-latest-link-row code,
+.sk-guide-copy code,
+#sk-epaper-whats-new code {
+  overflow-wrap: anywhere;
+}
+
+ul.sk-guide-steps {
+  list-style: disc;
+}
+
+#sk-epaper-latest {
+  scroll-margin-top: 50px;
 }

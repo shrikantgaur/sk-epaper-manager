@@ -102,6 +102,63 @@ $sk_epaper_notice = isset( $_GET['sk_demo_notice'] ) ? sanitize_text_field( wp_u
                 </ol>
             </div>
 
+            <div class="sk-dashboard-card" id="sk-epaper-latest">
+                <h2><span class="dashicons dashicons-admin-links"></span>
+                    <?php esc_html_e( "Let readers open today's paper in one tap", 'sk-epaper-manager' ); ?></h2>
+
+                <p><?php esc_html_e( 'This link always opens your newest edition. Readers do not see it on your site until you add it, and you only need to do that once:', 'sk-epaper-manager' ); ?></p>
+                <p><span class="sk-guide-copy"><code id="sk-guide-latest"><?php echo esc_html( SK_EPaper_Latest::get_url() ); ?></code> <button type="button" class="button button-small sk-copy-btn" data-target="#sk-guide-latest" data-copies="link"><?php esc_html_e( 'Copy Link', 'sk-epaper-manager' ); ?></button></span></p>
+
+                <ul class="sk-guide-steps">
+                    <li>
+                        <strong><?php esc_html_e( 'In your site menu', 'sk-epaper-manager' ); ?></strong>
+                        <p>
+                            <?php if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) : ?>
+                                <?php
+                                printf(
+                                    /* translators: %s: Link to the Site Editor */
+                                    esc_html__( 'Open %s, click your menu, add a Custom Link, paste the link and name it, for example "Today\'s ePaper".', 'sk-epaper-manager' ),
+                                    '<a href="' . esc_url( admin_url( 'site-editor.php' ) ) . '">' . esc_html__( 'Appearance &rarr; Editor', 'sk-epaper-manager' ) . '</a>'
+                                );
+                                ?>
+                            <?php else : ?>
+                                <?php
+                                printf(
+                                    /* translators: %s: Link to the Menus screen */
+                                    esc_html__( 'Open %s, choose Custom Links, paste the link, name it, for example "Today\'s ePaper", then add it and save the menu.', 'sk-epaper-manager' ),
+                                    '<a href="' . esc_url( admin_url( 'nav-menus.php' ) ) . '">' . esc_html__( 'Appearance &rarr; Menus', 'sk-epaper-manager' ) . '</a>'
+                                );
+                                ?>
+                            <?php endif; ?>
+                        </p>
+                    </li>
+                    <li>
+                        <strong><?php esc_html_e( 'The paper itself on your homepage', 'sk-epaper-manager' ); ?></strong>
+                        <p><?php esc_html_e( 'Edit your homepage and add this shortcode, or add the ePaper Viewer block and choose "Always the newest edition". The new paper appears there when you publish it.', 'sk-epaper-manager' ); ?></p>
+                        <span class="sk-guide-copy"><code id="sk-guide-embed">[sk_epaper id="latest"]</code> <button type="button" class="button button-small sk-copy-btn" data-target="#sk-guide-embed"><?php esc_html_e( 'Copy Shortcode', 'sk-epaper-manager' ); ?></button></span>
+                    </li>
+                    <li>
+                        <strong><?php esc_html_e( 'A button on any page', 'sk-epaper-manager' ); ?></strong>
+                        <p><?php esc_html_e( 'Change the text to whatever you like.', 'sk-epaper-manager' ); ?></p>
+                        <span class="sk-guide-copy"><code id="sk-guide-button">[sk_epaper_latest_button text="<?php esc_html_e( "Read today's ePaper", 'sk-epaper-manager' ); ?>"]</code> <button type="button" class="button button-small sk-copy-btn" data-target="#sk-guide-button"><?php esc_html_e( 'Copy Shortcode', 'sk-epaper-manager' ); ?></button></span>
+                    </li>
+                    <li>
+                        <strong><?php esc_html_e( 'WhatsApp and printed QR codes', 'sk-epaper-manager' ); ?></strong>
+                        <p><?php esc_html_e( 'Paste the link in your group or channel description, or turn it into a QR code with any free QR code maker and print it. The code keeps working because the link never changes.', 'sk-epaper-manager' ); ?></p>
+                    </li>
+                </ul>
+
+                <p class="description">
+                    <?php
+                    printf(
+                        /* translators: %s: Link to the shortcode helper screen */
+                        esc_html__( 'Links for one city or language are on the %s screen. If you use a page cache and the homepage shows an old edition, clear the cache after publishing.', 'sk-epaper-manager' ),
+                        '<a href="' . esc_url( admin_url( 'edit.php?post_type=epaper&page=sk-epaper-shortcodes' ) ) . '">' . esc_html__( 'Shortcodes & Helper', 'sk-epaper-manager' ) . '</a>'
+                    );
+                    ?>
+                </p>
+            </div>
+
             <div class="sk-dashboard-card">
                 <h2><span class="dashicons dashicons-chart-bar"></span>
                     <?php esc_html_e( 'How view counts work', 'sk-epaper-manager' ); ?></h2>
@@ -128,6 +185,10 @@ $sk_epaper_notice = isset( $_GET['sk_demo_notice'] ) ? sanitize_text_field( wp_u
                         <tr>
                             <td><code>[sk_epaper id="123"]</code></td>
                             <td><?php esc_html_e( 'One edition with the full reader.', 'sk-epaper-manager' ); ?></td>
+                        </tr>
+                        <tr>
+                            <td><code>[sk_epaper id="latest"]</code></td>
+                            <td><?php esc_html_e( 'Always the newest edition.', 'sk-epaper-manager' ); ?></td>
                         </tr>
                         <tr>
                             <td><code>[sk_epaper_archive count="6"]</code></td>

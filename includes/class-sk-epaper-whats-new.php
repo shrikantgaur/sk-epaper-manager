@@ -1,0 +1,187 @@
+<?php
+/**
+ * One-time "what is new" notice after an update.
+ *
+ * Sites that update see it once, on the Plugins screen and on the plugin's own
+ * screens only. New installs never see it: Getting Started covers them.
+ *
+ * @package SK_ePaper_Manager
+ * @since   2.3.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+/**
+ * The 2.3 notice.
+ */
+class SK_EPaper_Whats_New {
+
+    const OPTION = 'sk_epaper_whats_new_v230';
+    const ACTION = 'sk_epaper_whats_new';
+
+    /**
+     * Address of the how-to section on Getting Started.
+     *
+     * @return string
+     */
+    public static function get_guide_url() {
+        return admin_url( 'edit.php?post_type=epaper&page=sk-epaper-guide#sk-epaper-latest' );
+    }
+
+    /**
+     * Decide, once, whether this site should be told.
+     *
+     * A stored schema version means the plugin was here before this release.
+     * Runs before migrations, which stamp that version on a new install.
+     *
+     * @return void
+     */
+    public static function maybe_queue() {
+        if ( false !== get_option( self::OPTION, false ) ) {
+            return;
+        }
+
+        $existing = false !== get_option( 'sk_epaper_db_version', false );
+
+        add_option( self::OPTION, $existing ? 'pending' : 'seen' );
+    }
+
+    /**
+     * Whether the notice shows on this request.
+     *
+     * @return bool
+     */
+    public static function should_show() {
+        if ( 'pending' !== get_option( self::OPTION, '' ) || ! current_user_can( 'manage_options' ) ) {
+            return false;
+        }
+
+        // The 2.1 share notice asks a question, so it goes first.
+        if ( ! function_exists( 'get_current_screen' ) || SK_EPaper_Share::notice_should_show() ) {
+            return false;
+        }
+
+        $screen = get_current_screen();
+
+        if ( ! $screen || 'dashboard' === $screen->id ) {
+            return false;
+        }
+
+        return 'plugins' === $screen->id || SK_EPaper_Feedback::is_allowed_screen();
+    }
+
+    /**
+     * Never show the review notice on the same screen.
+     *
+     * @param bool $show Whether the review notice would show.
+     * @return bool
+     */
+    public static function suppress_review_notice( $show ) {
+        return $show && ! self::should_show();
+    }
+
+    /**
+     * Notice script and styles.
+     *
+     * @return void
+     */
+    public static function enqueue_assets() {
+        if ( ! self::should_show() ) {
+            return;
+        }
+
+        wp_enqueue_script(
+            SK_EPAPER_PREFIX . 'notice',
+            SK_EPAPER_URL . 'assets/admin/epaper-notice.js',
+            array( 'wp-a11y' ),
+            SK_EPAPER_VERSION,
+            true
+        );
+
+        wp_localize_script(
+            SK_EPAPER_PREFIX . 'notice',
+            'sk_epaper_whats_new',
+            array(
+                'ajax_url' => admin_url( 'admin-ajax.php' ),
+                'action'   => self::ACTION,
+                'nonce'    => wp_create_nonce( self::ACTION ),
+                'copied'   => __( 'Copied!', 'sk-epaper-manager' ),
+            )
+        );
+    }
+
+    /**
+     * AJAX: the notice was dismissed.
+     *
+     * @return void
+     */
+    public static function ajax_dismiss() {
+        check_ajax_referer( self::ACTION, 'nonce' );
+
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( array( 'message' => __( 'Permission denied.', 'sk-epaper-manager' ) ), 403 );
+        }
+
+        update_option( self::OPTION, 'seen' );
+        wp_send_json_success();
+    }
+
+    /**
+     * Plain link: dismiss, then stay here or open the how-to guide.
+     *
+     * @return void
+     */
+    public static function handle_link() {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- verified below.
+        if ( ! isset( $_GET[ self::ACTION ] ) || ! current_user_can( 'manage_options' ) ) {
+            return;
+        }
+
+        check_admin_referer( self::ACTION );
+
+        $choice = sanitize_key( wp_unslash( $_GET[ self::ACTION ] ) );
+
+        update_option( self::OPTION, 'seen' );
+
+        wp_safe_redirect( 'guide' === $choice ? self::get_guide_url() : remove_query_arg( array( self::ACTION, '_wpnonce' ) ) );
+        exit;
+    }
+
+    /**
+     * Print the notice.
+     *
+     * @return void
+     */
+    public static function render_notice() {
+        if ( ! self::should_show() ) {
+            return;
+        }
+
+        $guide_url   = wp_nonce_url( add_query_arg( self::ACTION, 'guide' ), self::ACTION );
+        $dismiss_url = wp_nonce_url( add_query_arg( self::ACTION, 'dismiss' ), self::ACTION );
+        ?>
+        <div class="notice notice-info is-dismissible sk-epaper-share-notice" id="sk-epaper-whats-new" role="region" aria-labelledby="sk-epaper-whats-new-title">
+            <p class="sk-review-notice-title" id="sk-epaper-whats-new-title">
+                <strong><?php esc_html_e( 'New in SK ePaper Manager 2.3', 'sk-epaper-manager' ); ?></strong>
+            </p>
+            <p>
+                <strong><?php esc_html_e( 'One link that always opens your newest edition.', 'sk-epaper-manager' ); ?></strong>
+                <?php esc_html_e( 'Add it once to your menu, homepage, WhatsApp group or a printed QR code:', 'sk-epaper-manager' ); ?>
+                <br>
+                <code id="sk-epaper-whats-new-link"><?php echo esc_html( SK_EPaper_Latest::get_url() ); ?></code>
+                <button type="button" class="button button-small" data-sk-copy="sk-epaper-whats-new-link"><?php esc_html_e( 'Copy Link', 'sk-epaper-manager' ); ?></button>
+            </p>
+            <p>
+                <strong><?php esc_html_e( 'Better zoom for readers.', 'sk-epaper-manager' ); ?></strong>
+                <?php esc_html_e( 'Sharp text, drag to move the page, and pinch or double tap on phones. Nothing to set up.', 'sk-epaper-manager' ); ?>
+            </p>
+            <p class="sk-review-notice-actions">
+                <a class="button button-primary" href="<?php echo esc_url( $guide_url ); ?>"><?php esc_html_e( 'Show me how to use the link', 'sk-epaper-manager' ); ?></a>
+                <a class="button-link sk-review-secondary" data-sk-dismiss href="<?php echo esc_url( $dismiss_url ); ?>"><?php esc_html_e( 'Dismiss', 'sk-epaper-manager' ); ?></a>
+            </p>
+        </div>
+        <?php
+    }
+}
