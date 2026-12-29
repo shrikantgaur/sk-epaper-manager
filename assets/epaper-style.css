@@ -2416,3 +2416,47 @@ a.epaper-cal-arrow:hover {
 .epaper-calendar td.is-today span {
   border-color: #0f172a;
 }
+
+/* ------------------------------------------------------------------
+   Headlines below the reader (added in 2.4.0)
+------------------------------------------------------------------ */
+.epaper-headlines {
+  margin: 28px 0 0;
+  padding: 20px 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.epaper-headlines h2 {
+  margin: 0 0 8px;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.epaper-headlines p {
+  margin: 0 0 10px;
+}
+
+.epaper-headlines ul {
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 22px;
+  list-style: disc;
+}
+
+.epaper-headlines li {
+  margin: 0 0 6px;
+}
+
+@media (max-width: 600px) {
+  .epaper-headlines {
+    margin-top: 20px;
+    padding: 16px;
+    font-size: 16px;
+  }
+}

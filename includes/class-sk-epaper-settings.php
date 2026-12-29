@@ -53,6 +53,7 @@ class SK_EPaper_Settings {
         'sk_epaper_output_og'         => 1,
         'sk_epaper_share_position'    => 'both',
         'sk_epaper_share_on_cards'    => 1,
+        'sk_epaper_share_headlines'   => 1,
     );
 
     /**
@@ -132,6 +133,7 @@ class SK_EPaper_Settings {
             'sk_epaper_output_og'        => array( 'boolean', array( __CLASS__, 'sanitize_checkbox' ) ),
             'sk_epaper_share_position'   => array( 'string', array( __CLASS__, 'sanitize_share_position' ) ),
             'sk_epaper_share_on_cards'   => array( 'boolean', array( __CLASS__, 'sanitize_checkbox' ) ),
+            'sk_epaper_share_headlines'  => array( 'boolean', array( __CLASS__, 'sanitize_checkbox' ) ),
         );
 
         foreach ( $schema as $name => $config ) {

@@ -35,6 +35,7 @@ $sk_epaper_share_networks    = (array) SK_EPaper_Settings::get( 'share_networks'
 $sk_epaper_output_og         = SK_EPaper_Settings::get( 'output_og' );
 $sk_epaper_share_position    = SK_EPaper_Share::get_position();
 $sk_epaper_share_on_cards    = SK_EPaper_Settings::get( 'share_on_cards' );
+$sk_epaper_share_headlines   = SK_EPaper_Settings::get( 'share_headlines' );
 $sk_epaper_seo_plugin        = SK_EPaper_Share::detect_seo_plugin();
 ?>
 
@@ -308,6 +309,19 @@ $sk_epaper_seo_plugin        = SK_EPaper_Share::detect_seo_plugin();
                         </label>
                         <p class="description">
                             <?php esc_html_e( 'Shares the whole edition, so readers can pass on today\'s paper straight from the archive.', 'sk-epaper-manager' ); ?>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php esc_html_e( 'Headlines', 'sk-epaper-manager' ); ?></th>
+                    <td>
+                        <input type="hidden" name="sk_epaper_share_headlines" value="0">
+                        <label>
+                            <input type="checkbox" name="sk_epaper_share_headlines" value="1" <?php checked( $sk_epaper_share_headlines, 1 ); ?>>
+                            <?php esc_html_e( 'Add the first headlines of the edition to WhatsApp messages', 'sk-epaper-manager' ); ?>
+                        </label>
+                        <p class="description">
+                            <?php esc_html_e( 'Used only for editions where you filled in the Main Headlines box. Also used by the phone\'s own share menu.', 'sk-epaper-manager' ); ?>
                         </p>
                     </td>
                 </tr>

@@ -69,6 +69,7 @@ require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-pdf.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-nav.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-calendar.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-shares.php';
+require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-headlines.php';
 require_once SK_EPAPER_PATH . 'includes/functions-compat.php';
 
 /*
@@ -144,6 +145,10 @@ add_action( 'admin_enqueue_scripts', array( 'SK_EPaper_Share', 'enqueue_notice_a
 add_action( 'admin_notices', array( 'SK_EPaper_Share', 'render_notice' ) );
 add_action( 'wp_ajax_sk_epaper_share_notice', array( 'SK_EPaper_Share', 'ajax_notice_choice' ) );
 add_filter( 'sk_epaper_show_review_notice', array( 'SK_EPaper_Share', 'suppress_review_notice' ) );
+
+// Headlines box on the edition screen.
+add_action( 'add_meta_boxes', array( 'SK_EPaper_Headlines', 'add_meta_box' ) );
+add_action( 'sk_epaper_save_meta', array( 'SK_EPaper_Headlines', 'save' ) );
 
 // Share counts.
 add_action( 'rest_api_init', array( 'SK_EPaper_Shares', 'register_rest_routes' ) );

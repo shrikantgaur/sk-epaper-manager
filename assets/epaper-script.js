@@ -178,6 +178,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  // A message with the day's headlines between its first line and the link.
+  function skWithHeadlines(text, headlines) {
+    return headlines ? text + '\n\n' + headlines + '\n\n' : text + ' ';
+  }
+
   /*
    * Share menus on edition cards (archive grid and "More Editions").
    * Links are rendered on the server; this only opens and closes the menu
@@ -261,12 +266,17 @@ document.addEventListener('DOMContentLoaded', function () {
         });
       }
 
+      const whatsapp = menu.querySelector('a[data-share="whatsapp"]');
+      if (whatsapp && menu.dataset.headlines) {
+        whatsapp.href = 'https://wa.me/?text=' + encodeURIComponent(skWithHeadlines(menu.dataset.text || '', menu.dataset.headlines) + (menu.dataset.url || ''));
+      }
+
       const nativeBtn = menu.querySelector('[data-share="native"]');
       if (nativeBtn && canNativeShare) {
         nativeBtn.hidden = false;
         nativeBtn.addEventListener('click', e => {
           e.preventDefault();
-          navigator.share({ title: menu.dataset.text || '', text: menu.dataset.text || '', url: menu.dataset.url || '' })
+          navigator.share({ title: menu.dataset.text || '', text: skWithHeadlines(menu.dataset.text || '', menu.dataset.headlines).trim(), url: menu.dataset.url || '' })
             .then(() => skCountShare(menu.dataset.epaperId, 0, 'native'))
             .catch(() => {});
         });
@@ -468,11 +478,12 @@ document.addEventListener('DOMContentLoaded', function () {
         .replace('%3$s', () => (shareMeta && shareMeta.dataset.site) || '');
     }
 
-    // Mirrors SK_EPaper_Share::network_href().
+    // Mirrors SK_EPaper_Share::network_href(), plus the headlines: esc_url()
+    // on the server would drop their line breaks.
     function shareHref(network, url, text) {
       const enc = encodeURIComponent;
       switch (network) {
-        case 'whatsapp': return 'https://wa.me/?text=' + enc(text + ' ' + url);
+        case 'whatsapp': return 'https://wa.me/?text=' + enc(skWithHeadlines(text, shareMeta && shareMeta.dataset.headlines) + url);
         case 'facebook': return 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url);
         case 'x': return 'https://x.com/intent/tweet?text=' + enc(text) + '&url=' + enc(url);
       }
@@ -540,7 +551,7 @@ document.addEventListener('DOMContentLoaded', function () {
         btn.addEventListener('click', e => {
           e.preventDefault();
           const n = currentIndex + 1;
-          navigator.share({ title: shareText(n), text: shareText(n), url: pageUrl(n) })
+          navigator.share({ title: shareText(n), text: skWithHeadlines(shareText(n), shareMeta && shareMeta.dataset.headlines).trim(), url: pageUrl(n) })
             .then(() => skCountShare(wrapper.dataset.epaperId, n, 'native'))
             .catch(() => {});
         });

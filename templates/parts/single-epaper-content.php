@@ -22,6 +22,7 @@ $sk_epaper_post_id = is_singular( 'epaper' ) ? get_queried_object_id() : get_the
         // View counting happens through the REST beacon in assets/epaper-script.js
         // (with a noscript pixel fallback), so it keeps working behind page caching.
         echo SK_EPaper_Renderer::render_viewer( $sk_epaper_post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        echo SK_EPaper_Headlines::render( $sk_epaper_post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render().
         echo SK_EPaper_Renderer::render_related( $sk_epaper_post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         ?>
     </main>

@@ -400,7 +400,8 @@ class SK_EPaper_Share {
      */
     protected static function data_attributes( $post_id ) {
         return ' data-title="' . esc_attr( SK_EPaper_Nav::get_full_title( $post_id ) ) . '"'
-            . ' data-site="' . esc_attr( self::plain( get_bloginfo( 'name' ) ) ) . '"';
+            . ' data-site="' . esc_attr( self::plain( get_bloginfo( 'name' ) ) ) . '"'
+            . SK_EPaper_Headlines::get_share_attribute( $post_id );
     }
 
     /**
@@ -519,7 +520,7 @@ class SK_EPaper_Share {
         $html .= '<div class="epaper-share-popover epaper-card-share-popover" id="' . esc_attr( $menu_id ) . '" role="group"'
             /* translators: %s: ePaper edition title */
             . ' aria-label="' . esc_attr( sprintf( __( 'Share %s', 'sk-epaper-manager' ), $title ) ) . '"'
-            . ' data-epaper-id="' . esc_attr( absint( $post_id ) ) . '" data-url="' . esc_url( $url ) . '" data-text="' . esc_attr( $text ) . '" hidden>';
+            . ' data-epaper-id="' . esc_attr( absint( $post_id ) ) . '" data-url="' . esc_url( $url ) . '" data-text="' . esc_attr( $text ) . '"' . SK_EPaper_Headlines::get_share_attribute( $post_id ) . ' hidden>';
         $html .= self::render_buttons( $post_id, 1, $url, $text );
         $html .= '<span class="epaper-share-status" role="status" aria-live="polite"></span>';
         $html .= '</div></div>';
@@ -664,7 +665,7 @@ class SK_EPaper_Share {
             'og:site_name' => self::plain( get_bloginfo( 'name' ) ),
         );
 
-        $excerpt = has_excerpt( $post_id ) ? self::plain( get_the_excerpt( $post_id ) ) : '';
+        $excerpt = has_excerpt( $post_id ) ? self::plain( get_the_excerpt( $post_id ) ) : SK_EPaper_Headlines::get_description( $post_id );
 
         if ( '' !== $excerpt ) {
             $tags['og:description'] = $excerpt;

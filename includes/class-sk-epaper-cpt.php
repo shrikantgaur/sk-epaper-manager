@@ -362,13 +362,14 @@ class SK_EPaper_CPT {
             . " AND sk_ep_tt.taxonomy IN ('epaper_edition', 'epaper_language')";
         $join .= " LEFT JOIN {$wpdb->terms} sk_ep_t ON sk_ep_tt.term_id = sk_ep_t.term_id";
         $join .= " LEFT JOIN {$wpdb->postmeta} sk_ep_pl ON {$wpdb->posts}.ID = sk_ep_pl.post_id"
-            . " AND sk_ep_pl.meta_key = '" . SK_EPAPER_PREFIX . "page_labels'";
+            . " AND sk_ep_pl.meta_key IN ('" . SK_EPAPER_PREFIX . "page_labels', '" . SK_EPaper_Headlines::META_HEADLINES . "', '" . SK_EPaper_Headlines::META_SUMMARY . "')";
 
         return $join;
     }
 
     /**
-     * Widen the search clause to cover Edition, Language and page labels.
+     * Widen the search clause to cover Edition, Language, page labels and
+     * headlines.
      *
      * The extra terms are folded into the search fragment rather than appended
      * to the WHERE, so any active edition/language/month filter still applies.
@@ -384,14 +385,17 @@ class SK_EPaper_CPT {
             return $search;
         }
 
-        $like  = '%' . $wpdb->esc_like( (string) $query->get( 's' ) ) . '%';
         $inner = preg_replace( '/^\s*AND\s*/i', '', $search );
+        $terms = array_filter( (array) $query->get( 'search_terms' ), 'is_string' );
+        $extra = array();
 
-        $extra = $wpdb->prepare(
-            '( sk_ep_t.name LIKE %s OR sk_ep_pl.meta_value LIKE %s )',
-            $like,
-            $like
-        );
+        // Every word has to be there, in any order, as in WordPress's own search.
+        foreach ( $terms ? $terms : array( (string) $query->get( 's' ) ) as $term ) {
+            $like    = '%' . $wpdb->esc_like( $term ) . '%';
+            $extra[] = $wpdb->prepare( '( sk_ep_t.name LIKE %s OR sk_ep_pl.meta_value LIKE %s )', $like, $like );
+        }
+
+        $extra = '( ' . implode( ' AND ', $extra ) . ' )';
 
         return " AND ( {$inner} OR {$extra} ) ";
     }
