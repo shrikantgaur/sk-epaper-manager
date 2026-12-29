@@ -35,6 +35,7 @@ class SK_EPaper_Settings {
         // 0 means "do not constrain" - let the theme's own container decide.
         'sk_epaper_content_width'     => 1240,
         'sk_epaper_show_edition_bar'  => 1,
+        'sk_epaper_show_calendar'     => 1,
         'sk_epaper_enable_fullscreen' => 1,
         'sk_epaper_show_related'      => 1,
         'sk_epaper_related_count'     => 3,
@@ -116,6 +117,7 @@ class SK_EPaper_Settings {
             'sk_epaper_thumb_position'   => array( 'string', array( __CLASS__, 'sanitize_thumb_position' ) ),
             'sk_epaper_content_width'    => array( 'integer', array( __CLASS__, 'sanitize_content_width' ) ),
             'sk_epaper_show_edition_bar' => array( 'boolean', array( __CLASS__, 'sanitize_checkbox' ) ),
+            'sk_epaper_show_calendar'    => array( 'boolean', array( __CLASS__, 'sanitize_checkbox' ) ),
             'sk_epaper_enable_fullscreen' => array( 'boolean', array( __CLASS__, 'sanitize_checkbox' ) ),
             'sk_epaper_show_related'     => array( 'boolean', array( __CLASS__, 'sanitize_checkbox' ) ),
             'sk_epaper_related_count'    => array( 'integer', array( __CLASS__, 'sanitize_related_count' ) ),

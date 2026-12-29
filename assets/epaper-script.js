@@ -60,6 +60,59 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  /*
+   * Archive calendar. The arrows and the month list are ordinary links and a
+   * form; this only fetches the same page and swaps the month in place.
+   */
+  document.querySelectorAll('.epaper-calendar').forEach(calendar => {
+    let latest = 0;
+
+    function show(url, focusKey) {
+      const turn = ++latest;
+      calendar.classList.add('is-loading');
+
+      fetch(url, { credentials: 'same-origin' })
+        .then(response => {
+          if (!response.ok) throw new Error('calendar');
+          return response.text();
+        })
+        .then(html => {
+          if (turn !== latest) return;
+          const fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('.epaper-cal-month');
+          if (!fresh) throw new Error('calendar');
+
+          calendar.querySelector('.epaper-cal-month').replaceWith(document.importNode(fresh, true));
+          calendar.classList.remove('is-loading');
+
+          // At the first or last month that arrow is gone: use the list.
+          const target = calendar.querySelector('[data-cal="' + focusKey + '"]') || calendar.querySelector('select');
+          if (target) target.focus({ preventScroll: true });
+
+          const status = calendar.querySelector('[role="status"]');
+          const caption = calendar.querySelector('caption');
+          if (status && caption) status.textContent = caption.textContent;
+        })
+        .catch(() => {
+          if (turn === latest) window.location.href = url;
+        });
+    }
+
+    calendar.addEventListener('click', e => {
+      const arrow = e.target.closest('a[data-cal]');
+      if (!arrow || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      show(arrow.href, arrow.dataset.cal);
+    });
+
+    calendar.addEventListener('change', e => {
+      if (!e.target.matches('select[data-cal]')) return;
+      const form = e.target.form;
+      const url = new URL(form.getAttribute('action'), window.location.href);
+      new FormData(form).forEach((value, key) => url.searchParams.set(key, value));
+      show(url.href, 'month');
+    });
+  });
+
   // A share menu closes once the reader really scrolls away. Small movements
   // (momentum from a flick, the browser bringing a tapped button into view)
   // must not snap it shut the moment it opens.

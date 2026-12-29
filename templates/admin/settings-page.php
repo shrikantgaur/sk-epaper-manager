@@ -129,6 +129,16 @@ $sk_epaper_seo_plugin        = SK_EPaper_Share::detect_seo_plugin();
                     </td>
                 </tr>
                 <tr>
+                    <th scope="row"><?php esc_html_e( 'Archive Calendar', 'sk-epaper-manager' ); ?></th>
+                    <td>
+                        <input type="hidden" name="sk_epaper_show_calendar" value="0">
+                        <label>
+                            <input type="checkbox" name="sk_epaper_show_calendar" value="1" <?php checked( SK_EPaper_Settings::get( 'show_calendar' ), 1 ); ?>>
+                            <?php esc_html_e( 'Show a calendar on the archive page, with every day that has an edition marked', 'sk-epaper-manager' ); ?>
+                        </label>
+                    </td>
+                </tr>
+                <tr>
                     <th scope="row"><?php esc_html_e( 'Page Thumbnails', 'sk-epaper-manager' ); ?></th>
                     <td>
                         <input type="hidden" name="sk_epaper_show_thumbnails" value="0">

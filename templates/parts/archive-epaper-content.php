@@ -157,6 +157,8 @@ $sk_epaper_months = SK_EPaper_CPT::get_archive_months();
             <?php endif; ?>
         </form>
 
+        <?php echo SK_EPaper_Calendar::render( $sk_epaper_form_action ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render(). ?>
+
         <!-- ePaper Grid -->
         <section class="epaper-grid-container">
             <?php if ( have_posts() ) : ?>
