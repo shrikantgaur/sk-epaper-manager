@@ -44,6 +44,11 @@ class SK_EPaper_Migrations {
             SK_EPaper_Stats::install();
         }
 
+        // 1.5.0 (plugin 2.4.0): the share totals table. Additive as well.
+        if ( '' === $stored || version_compare( $stored, '1.5.0', '<' ) ) {
+            SK_EPaper_Shares::install();
+        }
+
         // Fresh install: nothing to migrate, just stamp the version. New sites
         // start on the block editor; upgrades keep the classic editor they know.
         if ( '' === $stored && ! self::has_epapers() ) {

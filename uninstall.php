@@ -63,6 +63,7 @@ $sk_epaper_options = array(
     'sk_epaper_share_position',
     'sk_epaper_share_on_cards',
     'sk_epaper_stats_table_ready',
+    'sk_epaper_shares_table_ready',
     'sk_epaper_legacy_transients_cleaned',
 );
 
@@ -109,6 +110,10 @@ $wpdb->query(
 // anonymous visit hashes; totals live in post meta handled above.
 $sk_epaper_stats_table = esc_sql( $wpdb->prefix . 'sk_epaper_stats' );
 $wpdb->query( "DROP TABLE IF EXISTS {$sk_epaper_stats_table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+// Share totals (2.4.0+).
+$sk_epaper_shares_table = esc_sql( $wpdb->prefix . 'sk_epaper_shares' );
+$wpdb->query( "DROP TABLE IF EXISTS {$sk_epaper_shares_table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
 wp_clear_scheduled_hook( 'sk_epaper_purge_stats' );
 wp_clear_scheduled_hook( 'sk_epaper_cleanup_legacy_transients' );

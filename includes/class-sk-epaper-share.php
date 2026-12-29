@@ -519,7 +519,7 @@ class SK_EPaper_Share {
         $html .= '<div class="epaper-share-popover epaper-card-share-popover" id="' . esc_attr( $menu_id ) . '" role="group"'
             /* translators: %s: ePaper edition title */
             . ' aria-label="' . esc_attr( sprintf( __( 'Share %s', 'sk-epaper-manager' ), $title ) ) . '"'
-            . ' data-url="' . esc_url( $url ) . '" data-text="' . esc_attr( $text ) . '" hidden>';
+            . ' data-epaper-id="' . esc_attr( absint( $post_id ) ) . '" data-url="' . esc_url( $url ) . '" data-text="' . esc_attr( $text ) . '" hidden>';
         $html .= self::render_buttons( $post_id, 1, $url, $text );
         $html .= '<span class="epaper-share-status" role="status" aria-live="polite"></span>';
         $html .= '</div></div>';
@@ -540,6 +540,7 @@ class SK_EPaper_Share {
             array(
                 'placeholder' => self::PLACEHOLDER,
                 'text'        => self::get_text_template(),
+                'count'       => esc_url_raw( SK_EPaper_Shares::get_endpoint() ),
                 'i18n'        => array(
                     'copied'     => __( 'Link copied', 'sk-epaper-manager' ),
                     'copyFailed' => __( 'Could not copy the link', 'sk-epaper-manager' ),

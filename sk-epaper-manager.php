@@ -30,7 +30,7 @@ if ( ! defined( 'SK_EPAPER_VERSION' ) ) {
  * 2.0.0 must not re-run a migration sites have already completed.
  */
 if ( ! defined( 'SK_EPAPER_DB_VERSION' ) ) {
-    define( 'SK_EPAPER_DB_VERSION', '1.4.0' );
+    define( 'SK_EPAPER_DB_VERSION', '1.5.0' );
 }
 
 /*
@@ -68,6 +68,7 @@ require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-whats-new.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-pdf.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-nav.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-calendar.php';
+require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-shares.php';
 require_once SK_EPAPER_PATH . 'includes/functions-compat.php';
 
 /*
@@ -143,6 +144,10 @@ add_action( 'admin_enqueue_scripts', array( 'SK_EPaper_Share', 'enqueue_notice_a
 add_action( 'admin_notices', array( 'SK_EPaper_Share', 'render_notice' ) );
 add_action( 'wp_ajax_sk_epaper_share_notice', array( 'SK_EPaper_Share', 'ajax_notice_choice' ) );
 add_filter( 'sk_epaper_show_review_notice', array( 'SK_EPaper_Share', 'suppress_review_notice' ) );
+
+// Share counts.
+add_action( 'rest_api_init', array( 'SK_EPaper_Shares', 'register_rest_routes' ) );
+add_action( 'deleted_post', array( 'SK_EPaper_Shares', 'delete_post' ) );
 
 // City and date in the page title, with or without an SEO plugin.
 add_filter( 'document_title_parts', array( 'SK_EPaper_Nav', 'filter_title_parts' ) );

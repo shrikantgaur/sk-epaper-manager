@@ -138,7 +138,7 @@ class SK_EPaper_Views {
      *
      * @return bool
      */
-    protected static function should_count() {
+    public static function should_count() {
         if ( wp_doing_cron() ) {
             return false;
         }
@@ -182,19 +182,21 @@ class SK_EPaper_Views {
      *
      * @since 2.2.0
      *
-     * @param int $post_id ePaper post ID.
-     * @return bool Whether this is a new view.
+     * @param int    $post_id ePaper post ID.
+     * @param string $what    Something other than a view to claim, such as a
+     *                        share (2.4.0). Kept apart from the day's view.
+     * @return bool Whether this is new today.
      */
-    protected static function claim( $post_id ) {
+    public static function claim( $post_id, $what = '' ) {
         if ( SK_EPaper_Stats::is_ready() ) {
-            $claimed = SK_EPaper_Stats::claim_visit( $post_id, self::visitor_hash() );
+            $claimed = SK_EPaper_Stats::claim_visit( $post_id, '' === $what ? self::visitor_hash() : md5( self::visitor_hash() . '|' . $what ) );
 
             if ( null !== $claimed ) {
                 return $claimed;
             }
         }
 
-        $key = self::dedupe_key( $post_id );
+        $key = self::dedupe_key( '' === $what ? $post_id : $post_id . '|' . $what );
 
         if ( get_transient( $key ) ) {
             return false;
@@ -222,7 +224,7 @@ class SK_EPaper_Views {
     /**
      * Per-visitor dedupe key (transient fallback). No raw IP is stored - only a salted hash.
      *
-     * @param int $post_id ePaper post ID.
+     * @param int|string $post_id ePaper post ID, and what is claimed if not a view.
      * @return string
      */
     protected static function dedupe_key( $post_id ) {

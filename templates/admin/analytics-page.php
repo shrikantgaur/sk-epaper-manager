@@ -320,4 +320,7 @@ $sk_all_languages = get_terms( array( 'taxonomy' => 'epaper_language', 'hide_emp
             </div>
         </div>
     </div>
+
+    <!-- 4. Shares -->
+    <?php SK_EPaper_Shares::render_card(); ?>
 </div>

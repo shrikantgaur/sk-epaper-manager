@@ -161,6 +161,23 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Count a press of a share button. Page 0 is a whole edition. Only this
+  // site is told, and a failure never gets in the way of sharing.
+  function skCountShare(epaperId, page, network) {
+    const base = (typeof sk_epaper_share !== 'undefined' && sk_epaper_share.count) || '';
+    if (!base || !epaperId || !network) return;
+    const url = base + [epaperId, page, network].map(encodeURIComponent).join('/');
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, new Blob([], { type: 'text/plain' }));
+      } else {
+        fetch(url, { method: 'POST', credentials: 'same-origin', keepalive: true }).catch(() => {});
+      }
+    } catch (err) {
+      /* best effort */
+    }
+  }
+
   /*
    * Share menus on edition cards (archive grid and "More Editions").
    * Links are rendered on the server; this only opens and closes the menu
@@ -236,7 +253,10 @@ document.addEventListener('DOMContentLoaded', function () {
         copyBtn.addEventListener('click', e => {
           e.preventDefault();
           skCopyText(menu.dataset.url || '')
-            .then(() => status(menu, i18n.copied || 'Link copied'))
+            .then(() => {
+              status(menu, i18n.copied || 'Link copied');
+              skCountShare(menu.dataset.epaperId, 0, 'copy');
+            })
             .catch(() => status(menu, i18n.copyFailed || 'Could not copy the link'));
         });
       }
@@ -246,12 +266,17 @@ document.addEventListener('DOMContentLoaded', function () {
         nativeBtn.hidden = false;
         nativeBtn.addEventListener('click', e => {
           e.preventDefault();
-          navigator.share({ title: menu.dataset.text || '', text: menu.dataset.text || '', url: menu.dataset.url || '' }).catch(() => {});
+          navigator.share({ title: menu.dataset.text || '', text: menu.dataset.text || '', url: menu.dataset.url || '' })
+            .then(() => skCountShare(menu.dataset.epaperId, 0, 'native'))
+            .catch(() => {});
         });
       }
 
       menu.addEventListener('click', e => {
-        if (e.target.closest('a[data-share]')) setTimeout(() => close(false), 0);
+        const link = e.target.closest('a[data-share]');
+        if (!link) return;
+        skCountShare(menu.dataset.epaperId, 0, link.dataset.share);
+        setTimeout(() => close(false), 0);
       });
 
       menu.addEventListener('keydown', e => {
@@ -480,6 +505,13 @@ document.addEventListener('DOMContentLoaded', function () {
       }, 2500));
     }
 
+    shareGroups.forEach(group => {
+      group.addEventListener('click', e => {
+        const link = e.target.closest('a[data-share]');
+        if (link) skCountShare(wrapper.dataset.epaperId, currentIndex + 1, link.dataset.share);
+      });
+    });
+
     const copyText = skCopyText;
 
     if (shareGroups.length) {
@@ -494,7 +526,10 @@ document.addEventListener('DOMContentLoaded', function () {
           e.preventDefault();
           const group = btn.closest('.epaper-share-group');
           copyText(pageUrl(currentIndex + 1))
-            .then(() => showShareStatus(group, i18n.copied || 'Link copied'))
+            .then(() => {
+              showShareStatus(group, i18n.copied || 'Link copied');
+              skCountShare(wrapper.dataset.epaperId, currentIndex + 1, 'copy');
+            })
             .catch(() => showShareStatus(group, i18n.copyFailed || 'Could not copy the link'));
         });
       });
@@ -505,7 +540,9 @@ document.addEventListener('DOMContentLoaded', function () {
         btn.addEventListener('click', e => {
           e.preventDefault();
           const n = currentIndex + 1;
-          navigator.share({ title: shareText(n), text: shareText(n), url: pageUrl(n) }).catch(() => {});
+          navigator.share({ title: shareText(n), text: shareText(n), url: pageUrl(n) })
+            .then(() => skCountShare(wrapper.dataset.epaperId, n, 'native'))
+            .catch(() => {});
         });
       });
     }
