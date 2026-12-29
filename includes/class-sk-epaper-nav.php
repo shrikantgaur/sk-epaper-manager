@@ -553,11 +553,15 @@ class SK_EPaper_Nav {
         }
 
         $date  = self::get_date( $post->ID );
-        $label = 'prev' === $which
+
+        if ( 'prev' === $which ) {
             /* translators: %s: Edition date */
-            ? __( 'Previous edition: %s', 'sk-epaper-manager' )
+            $label = __( 'Previous edition: %s', 'sk-epaper-manager' );
+        } else {
             /* translators: %s: Edition date */
-            : __( 'Next edition: %s', 'sk-epaper-manager' );
+            $label = __( 'Next edition: %s', 'sk-epaper-manager' );
+        }
+
         $label = sprintf( $label, self::format_date( $date ) );
         $icon  = '<span class="dashicons dashicons-arrow-' . ( 'prev' === $which ? 'left' : 'right' ) . '-alt2" aria-hidden="true"></span>';
         $text  = '<span>' . esc_html( self::format_short( $date, $open ) ) . '</span>';

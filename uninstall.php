@@ -56,6 +56,7 @@ $sk_epaper_options = array(
     'sk_epaper_flush_rules_v210',
     'sk_epaper_flush_rules_v230',
     'sk_epaper_whats_new_v230',
+    'sk_epaper_whats_new_v240',
     'sk_epaper_enable_share',
     'sk_epaper_share_networks',
     'sk_epaper_output_og',

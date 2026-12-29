@@ -106,7 +106,7 @@
   });
 
   /*
-   * "New in 2.3" notice: copy the link, or dismiss for good. The how-to button
+   * "New in 2.4" notice: copy the link, or dismiss for good. The how-to button
    * is a plain link that records the answer on the server and moves on.
    */
   ready(function () {

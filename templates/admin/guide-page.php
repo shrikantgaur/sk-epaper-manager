@@ -102,6 +102,28 @@ $sk_epaper_notice = isset( $_GET['sk_demo_notice'] ) ? sanitize_text_field( wp_u
                 </ol>
             </div>
 
+            <div class="sk-dashboard-card" id="sk-epaper-headlines">
+                <h2><span class="dashicons dashicons-editor-ul"></span>
+                    <?php esc_html_e( 'Let Google and readers find your news', 'sk-epaper-manager' ); ?></h2>
+
+                <p><?php esc_html_e( 'A page is a picture, so its words cannot be searched. A few typed headlines fix that:', 'sk-epaper-manager' ); ?></p>
+
+                <ol class="sk-guide-steps">
+                    <li>
+                        <strong><?php esc_html_e( 'Open the edition and find "Main Headlines"', 'sk-epaper-manager' ); ?></strong>
+                        <p><?php esc_html_e( 'The box is on the same screen as the pages. It is optional.', 'sk-epaper-manager' ); ?></p>
+                    </li>
+                    <li>
+                        <strong><?php esc_html_e( 'Type about 5 headlines, one on each line', 'sk-epaper-manager' ); ?></strong>
+                        <p><?php esc_html_e( 'You can paste a list; bullets and numbers are removed. Add a short summary if you like.', 'sk-epaper-manager' ); ?></p>
+                    </li>
+                    <li>
+                        <strong><?php esc_html_e( 'Update or publish', 'sk-epaper-manager' ); ?></strong>
+                        <p><?php esc_html_e( 'They show below the reader and can be found with the archive search. If sharing is on, the first three also go into WhatsApp messages.', 'sk-epaper-manager' ); ?></p>
+                    </li>
+                </ol>
+            </div>
+
             <div class="sk-dashboard-card" id="sk-epaper-pdf">
                 <h2><span class="dashicons dashicons-media-document"></span>
                     <?php esc_html_e( 'If your paper is one PDF with many pages', 'sk-epaper-manager' ); ?></h2>

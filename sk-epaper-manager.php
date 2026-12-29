@@ -4,7 +4,7 @@ Plugin Name: SK ePaper Manager
 Text Domain: sk-epaper-manager
 Domain Path: /languages
 Description: SK ePaper Manager lets you upload, manage, and display beautiful ePapers on your WordPress site.
-Version: 2.3.0
+Version: 2.4.0
 Author: Shri Kant Gaur
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -21,7 +21,7 @@ if ( ! defined( 'SK_EPAPER_PREFIX' ) ) {
 }
 
 if ( ! defined( 'SK_EPAPER_VERSION' ) ) {
-    define( 'SK_EPAPER_VERSION', '2.3.0' );
+    define( 'SK_EPAPER_VERSION', '2.4.0' );
 }
 
 /*

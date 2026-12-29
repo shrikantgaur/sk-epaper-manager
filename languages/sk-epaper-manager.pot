@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-28T17:40:45+00:00\n"
-"Project-Id-Version: SK ePaper Manager 2.3.0\n"
+"POT-Creation-Date: 2026-12-29T15:55:43+00:00\n"
+"Project-Id-Version: SK ePaper Manager 2.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sk-epaper-manager\n"
 "X-Domain: sk-epaper-manager\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -48,8 +48,8 @@ msgid "ePaper Shortcodes"
 msgstr ""
 
 #: includes/class-sk-epaper-admin.php:44
-#: templates/admin/guide-page.php:178
-#: templates/admin/guide-page.php:231
+#: templates/admin/guide-page.php:200
+#: templates/admin/guide-page.php:253
 msgid "Shortcodes & Helper"
 msgstr ""
 
@@ -64,19 +64,20 @@ msgstr ""
 #: includes/class-sk-epaper-admin.php:63
 #: includes/class-sk-epaper-admin.php:64
 #: includes/class-sk-epaper-feedback.php:109
-#: templates/admin/guide-page.php:281
-#: templates/admin/guide-page.php:288
+#: templates/admin/guide-page.php:305
+#: templates/admin/guide-page.php:312
 msgid "Request a Feature"
 msgstr ""
 
 #: includes/class-sk-epaper-admin.php:66
-#: includes/class-sk-epaper-admin.php:745
+#: includes/class-sk-epaper-admin.php:747
 #: includes/class-sk-epaper-feedback.php:424
 #: includes/class-sk-epaper-feedback.php:449
-#: includes/class-sk-epaper-pdf.php:176
-#: includes/class-sk-epaper-pdf.php:182
-#: templates/admin/guide-page.php:289
-#: templates/admin/guide-page.php:316
+#: includes/class-sk-epaper-pdf.php:177
+#: includes/class-sk-epaper-pdf.php:183
+#: includes/class-sk-epaper-pro-info.php:92
+#: includes/class-sk-epaper-pro-info.php:121
+#: templates/admin/guide-page.php:313
 #: templates/admin/shortcodes-page.php:205
 msgid "(opens in a new tab)"
 msgstr ""
@@ -123,7 +124,7 @@ msgid "Remove"
 msgstr ""
 
 #: includes/class-sk-epaper-admin.php:190
-#: includes/class-sk-epaper-whats-new.php:110
+#: includes/class-sk-epaper-whats-new.php:121
 msgid "Copied!"
 msgstr ""
 
@@ -153,8 +154,8 @@ msgstr ""
 
 #: includes/class-sk-epaper-admin.php:479
 #: includes/class-sk-epaper-feedback.php:307
-#: includes/class-sk-epaper-share.php:784
-#: includes/class-sk-epaper-whats-new.php:124
+#: includes/class-sk-epaper-share.php:786
+#: includes/class-sk-epaper-whats-new.php:135
 msgid "Permission denied."
 msgstr ""
 
@@ -164,6 +165,7 @@ msgid "Rank"
 msgstr ""
 
 #: includes/class-sk-epaper-admin.php:522
+#: includes/class-sk-epaper-shares.php:399
 #: templates/admin/analytics-page.php:230
 msgid "Edition Title"
 msgstr ""
@@ -175,7 +177,7 @@ msgid "City / Edition"
 msgstr ""
 
 #: includes/class-sk-epaper-admin.php:524
-#: includes/class-sk-epaper-admin.php:875
+#: includes/class-sk-epaper-admin.php:877
 #: templates/admin/analytics-page.php:166
 #: templates/admin/analytics-page.php:232
 #: templates/parts/archive-epaper-content.php:106
@@ -183,7 +185,7 @@ msgid "Language"
 msgstr ""
 
 #: includes/class-sk-epaper-admin.php:525
-#: includes/class-sk-epaper-admin.php:877
+#: includes/class-sk-epaper-admin.php:879
 #: templates/admin/analytics-page.php:233
 msgid "Pages"
 msgstr ""
@@ -206,7 +208,7 @@ msgstr ""
 #. translators: %d: Number of pages in the edition
 #. translators: %d: Total number of pages
 #: includes/class-sk-epaper-admin.php:560
-#: includes/class-sk-epaper-renderer.php:1088
+#: includes/class-sk-epaper-renderer.php:1117
 #: templates/admin/analytics-page.php:278
 #, php-format
 msgid "%d Page"
@@ -264,32 +266,32 @@ msgstr ""
 msgid "Allowed Formats:"
 msgstr ""
 
-#: includes/class-sk-epaper-admin.php:741
+#: includes/class-sk-epaper-admin.php:743
 msgid "Permanent link to your newest edition:"
 msgstr ""
 
-#: includes/class-sk-epaper-admin.php:743
-#: includes/class-sk-epaper-whats-new.php:174
-#: templates/admin/guide-page.php:132
+#: includes/class-sk-epaper-admin.php:745
+#: includes/class-sk-epaper-whats-new.php:195
+#: templates/admin/guide-page.php:154
 #: templates/admin/shortcodes-page.php:172
 msgid "Copy Link"
 msgstr ""
 
-#: includes/class-sk-epaper-admin.php:745
+#: includes/class-sk-epaper-admin.php:747
 msgid "Where to use it"
 msgstr ""
 
-#: includes/class-sk-epaper-admin.php:874
+#: includes/class-sk-epaper-admin.php:876
 #: templates/parts/archive-epaper-content.php:92
 #: assets/admin/epaper-blocks.js:55
 msgid "Edition"
 msgstr ""
 
-#: includes/class-sk-epaper-admin.php:876
+#: includes/class-sk-epaper-admin.php:878
 msgid "Publication Date"
 msgstr ""
 
-#: includes/class-sk-epaper-admin.php:878
+#: includes/class-sk-epaper-admin.php:880
 msgid "Views"
 msgstr ""
 
@@ -317,6 +319,27 @@ msgstr ""
 
 #: includes/class-sk-epaper-blocks.php:120
 msgid "Select an ePaper edition to display."
+msgstr ""
+
+#. translators: 1: Date, 2: Number of editions
+#: includes/class-sk-epaper-calendar.php:241
+#, php-format
+msgid "%1$s: %2$s edition"
+msgid_plural "%1$s: %2$s editions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-sk-epaper-calendar.php:302
+msgid "Pick a day from the calendar"
+msgstr ""
+
+#: includes/class-sk-epaper-calendar.php:319
+#: templates/parts/archive-epaper-content.php:120
+msgid "Month"
+msgstr ""
+
+#: includes/class-sk-epaper-calendar.php:324
+msgid "Go"
 msgstr ""
 
 #: includes/class-sk-epaper-cpt.php:27
@@ -473,7 +496,7 @@ msgid "Open the feature request form"
 msgstr ""
 
 #: includes/class-sk-epaper-feedback.php:313
-#: includes/class-sk-epaper-share.php:790
+#: includes/class-sk-epaper-share.php:792
 msgid "Invalid request."
 msgstr ""
 
@@ -517,55 +540,220 @@ msgstr ""
 msgid "Open the support forum"
 msgstr ""
 
+#: includes/class-sk-epaper-headlines.php:68
+msgid "Main Headlines (optional)"
+msgstr ""
+
+#: includes/class-sk-epaper-headlines.php:84
+msgid "Shown as text below the reader, so that Google and screen readers can read it too. Readers can also search the archive by these words."
+msgstr ""
+
+#: includes/class-sk-epaper-headlines.php:86
+msgid "Headlines, one on each line"
+msgstr ""
+
+#. translators: %s: Highest number of headlines
+#: includes/class-sk-epaper-headlines.php:91
+#, php-format
+msgid "About 5 is enough, %s at most."
+msgstr ""
+
+#. translators: %s: Number of headlines
+#: includes/class-sk-epaper-headlines.php:95
+#, php-format
+msgid "The first %s are added when a reader shares on WhatsApp."
+msgstr ""
+
+#: includes/class-sk-epaper-headlines.php:101
+msgid "Summary, one or two lines"
+msgstr ""
+
+#: includes/class-sk-epaper-headlines.php:184
+msgid "In this edition"
+msgstr ""
+
 #: includes/class-sk-epaper-latest.php:243
-#: templates/admin/guide-page.php:165
+#: templates/admin/guide-page.php:187
 msgid "Read today's ePaper"
 msgstr ""
 
-#: includes/class-sk-epaper-pdf.php:163
+#: includes/class-sk-epaper-nav.php:63
+msgctxt "short date format"
+msgid "j M"
+msgstr ""
+
+#: includes/class-sk-epaper-nav.php:65
+msgctxt "short date format"
+msgid "j M Y"
+msgstr ""
+
+#. translators: %s: Edition date
+#: includes/class-sk-epaper-nav.php:559
+#, php-format
+msgid "Previous edition: %s"
+msgstr ""
+
+#. translators: %s: Edition date
+#: includes/class-sk-epaper-nav.php:562
+#, php-format
+msgid "Next edition: %s"
+msgstr ""
+
+#: includes/class-sk-epaper-nav.php:605
+msgid "Other editions"
+msgstr ""
+
+#: includes/class-sk-epaper-nav.php:619
+msgid "Choose another city"
+msgstr ""
+
+#: includes/class-sk-epaper-pdf.php:164
 msgid "A PDF with several pages counts as one page of the edition."
 msgstr ""
 
-#: includes/class-sk-epaper-pdf.php:168
+#: includes/class-sk-epaper-pdf.php:169
 msgid "Readers will see only its first page."
 msgstr ""
 
-#: includes/class-sk-epaper-pdf.php:170
+#: includes/class-sk-epaper-pdf.php:171
 msgid "Readers will scroll the whole PDF inside one page, without page thumbnails or page links."
 msgstr ""
 
-#: includes/class-sk-epaper-pdf.php:173
+#: includes/class-sk-epaper-pdf.php:174
 msgid "To fix it:"
 msgstr ""
 
-#: includes/class-sk-epaper-pdf.php:174
+#: includes/class-sk-epaper-pdf.php:175
 msgid "save the PDF as one JPG image per page and add all the images together."
 msgstr ""
 
-#: includes/class-sk-epaper-pdf.php:176
+#: includes/class-sk-epaper-pdf.php:177
 msgid "Show me how"
 msgstr ""
 
-#: includes/class-sk-epaper-pdf.php:181
+#: includes/class-sk-epaper-pdf.php:182
 msgid "Planned for Pro: splitting the PDF into pages for you."
 msgstr ""
 
-#: includes/class-sk-epaper-pdf.php:182
-#: templates/admin/guide-page.php:315
+#: includes/class-sk-epaper-pdf.php:183
+#: includes/class-sk-epaper-pro-info.php:91
 msgid "Join Early Access"
 msgstr ""
 
-#: includes/class-sk-epaper-pdf.php:183
+#: includes/class-sk-epaper-pdf.php:184
+#: includes/class-sk-epaper-pro-info.php:122
 msgid "Hide this line"
 msgstr ""
 
+#: includes/class-sk-epaper-pro-info.php:36
+msgid "Editions, pages and cities"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:36
+msgid "No limit, no watermark"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:37
+msgid "Reader with zoom, full screen, and previous and next day"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:38
+msgid "Archive with search and calendar, latest edition link"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:39
+msgid "Sharing, headlines, view and share counts"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:40
+msgid "Adding editions"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:40
+msgid "One edition at a time"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:40
+msgid "Bulk upload: a whole edition, or a week of editions, in one go"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:41
+msgid "One PDF with all pages"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:41
+msgid "You save the pages as images first"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:41
+msgid "Every page is made for you"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:42
+msgid "Sharing one story"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:42
+msgid "Readers share the whole page"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:42
+msgid "Readers cut out the story and share it"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:58
+msgid "Free and Pro"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:60
+msgid "Pro is an add-on for people who publish often. It is in early access, not on sale yet. Everything you use today stays free."
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:66
+#: includes/class-sk-epaper-pro-info.php:74
+msgid "Free"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:67
+#: includes/class-sk-epaper-pro-info.php:75
+msgid "Pro"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:74
+msgid "Yes"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:77
+msgid "Same as free"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:80
+msgid "Ready to try"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:80
+msgid "Planned"
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:97
+msgid "Opens a sign-up form on an external site. The plugin itself never sends any data."
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:120
+msgid "Do you upload this many pages often? Bulk upload in Pro adds a whole edition, or a week of editions, in one go."
+msgstr ""
+
+#: includes/class-sk-epaper-pro-info.php:121
+msgid "See Free and Pro"
+msgstr ""
+
 #: includes/class-sk-epaper-renderer.php:320
-#: templates/parts/archive-epaper-content.php:193
+#: templates/parts/archive-epaper-content.php:195
 msgid "Previous"
 msgstr ""
 
 #: includes/class-sk-epaper-renderer.php:321
-#: templates/parts/archive-epaper-content.php:194
+#: templates/parts/archive-epaper-content.php:196
 msgid "Next"
 msgstr ""
 
@@ -582,110 +770,119 @@ msgid "ePaper reader"
 msgstr ""
 
 #. translators: %s: ePaper edition title
-#: includes/class-sk-epaper-renderer.php:476
+#: includes/class-sk-epaper-renderer.php:478
 #, php-format
 msgid "ePaper: %s"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:486
+#: includes/class-sk-epaper-renderer.php:488
 msgid "Page:"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:488
+#: includes/class-sk-epaper-renderer.php:490
 msgid "of"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:501
+#: includes/class-sk-epaper-renderer.php:503
 msgid "Previous page"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:507
+#: includes/class-sk-epaper-renderer.php:509
 msgid "Next page"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:576
+#: includes/class-sk-epaper-renderer.php:578
 msgid "Zoom In"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:577
+#: includes/class-sk-epaper-renderer.php:579
 msgid "Zoom Out"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:581
+#: includes/class-sk-epaper-renderer.php:583
 msgid "Print Page"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:581
+#: includes/class-sk-epaper-renderer.php:583
 msgid "Print current page"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:582
+#: includes/class-sk-epaper-renderer.php:584
 msgid "Print All Pages"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:582
+#: includes/class-sk-epaper-renderer.php:584
 msgid "Print all pages"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:586
+#: includes/class-sk-epaper-renderer.php:588
 msgid "Download Page"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:586
+#: includes/class-sk-epaper-renderer.php:588
 msgid "Download current page"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:836
+#: includes/class-sk-epaper-renderer.php:593
+msgid "Exit Full Screen"
+msgstr ""
+
+#: includes/class-sk-epaper-renderer.php:593
+#: templates/admin/settings-page.php:113
+msgid "Full Screen"
+msgstr ""
+
+#: includes/class-sk-epaper-renderer.php:844
 msgid "ePaper pages"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:837
+#: includes/class-sk-epaper-renderer.php:845
 msgid "Show previous pages"
 msgstr ""
 
 #. translators: %d: Page number
-#: includes/class-sk-epaper-renderer.php:846
+#: includes/class-sk-epaper-renderer.php:854
 #, php-format
 msgid "Go to page %d"
 msgstr ""
 
 #. translators: 1: Page label, 2: Page number
-#: includes/class-sk-epaper-renderer.php:850
+#: includes/class-sk-epaper-renderer.php:858
 #, php-format
 msgid "Go to %1$s (page %2$d)"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:878
+#: includes/class-sk-epaper-renderer.php:886
 msgid "Show more pages"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:940
+#: includes/class-sk-epaper-renderer.php:948
 msgid "More Editions"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:943
+#: includes/class-sk-epaper-renderer.php:951
 msgid "View all"
 msgstr ""
 
 #. translators: %s: ePaper edition title
-#: includes/class-sk-epaper-renderer.php:1072
+#: includes/class-sk-epaper-renderer.php:1101
 #, php-format
 msgid "Read %s"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:1095
+#: includes/class-sk-epaper-renderer.php:1124
 msgid "Read ePaper"
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:1178
+#: includes/class-sk-epaper-renderer.php:1207
 msgid "No edition has been published yet."
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:1187
+#: includes/class-sk-epaper-renderer.php:1216
 msgid "Invalid ePaper ID."
 msgstr ""
 
-#: includes/class-sk-epaper-renderer.php:1296
+#: includes/class-sk-epaper-renderer.php:1325
 msgid "No ePapers found."
 msgstr ""
 
@@ -738,9 +935,9 @@ msgid "Copy link to this page"
 msgstr ""
 
 #: includes/class-sk-epaper-share.php:363
-#: includes/class-sk-epaper-share.php:418
-#: includes/class-sk-epaper-share.php:453
-#: includes/class-sk-epaper-share.php:456
+#: includes/class-sk-epaper-share.php:419
+#: includes/class-sk-epaper-share.php:454
+#: includes/class-sk-epaper-share.php:457
 msgid "Share this page"
 msgstr ""
 
@@ -749,87 +946,150 @@ msgid "X"
 msgstr ""
 
 #: includes/class-sk-epaper-share.php:370
-#: includes/class-sk-epaper-share.php:419
-#: includes/class-sk-epaper-share.php:452
-#: includes/class-sk-epaper-share.php:517
+#: includes/class-sk-epaper-share.php:420
+#: includes/class-sk-epaper-share.php:453
+#: includes/class-sk-epaper-share.php:518
 msgid "Share"
 msgstr ""
 
 #. translators: 1: ePaper edition title, 2: Site name. The edition URL is added after this text.
-#: includes/class-sk-epaper-share.php:482
+#: includes/class-sk-epaper-share.php:483
 #, php-format
 msgid "%1$s | %2$s"
 msgstr ""
 
-#: includes/class-sk-epaper-share.php:516
-#: includes/class-sk-epaper-share.php:521
+#: includes/class-sk-epaper-share.php:517
+#: includes/class-sk-epaper-share.php:522
 #, php-format
 msgid "Share %s"
 msgstr ""
 
-#: includes/class-sk-epaper-share.php:544
+#: includes/class-sk-epaper-share.php:546
 msgid "Link copied"
 msgstr ""
 
-#: includes/class-sk-epaper-share.php:545
+#: includes/class-sk-epaper-share.php:547
 msgid "Could not copy the link"
 msgstr ""
 
 #. translators: 1: ePaper edition title, 2: Page number
-#: includes/class-sk-epaper-share.php:656
+#: includes/class-sk-epaper-share.php:658
 #, php-format
 msgid "%1$s – Page %2$d"
 msgstr ""
 
-#: includes/class-sk-epaper-share.php:865
-#: includes/class-sk-epaper-share.php:895
+#: includes/class-sk-epaper-share.php:867
+#: includes/class-sk-epaper-share.php:897
 msgid "Share bar enabled."
 msgstr ""
 
-#: includes/class-sk-epaper-share.php:866
-#: includes/class-sk-epaper-share.php:896
+#: includes/class-sk-epaper-share.php:868
+#: includes/class-sk-epaper-share.php:898
 msgid "Choose networks in Settings"
 msgstr ""
 
-#: includes/class-sk-epaper-share.php:879
+#: includes/class-sk-epaper-share.php:881
 msgid "New in 2.1: share buttons and page links for your ePaper readers"
 msgstr ""
 
-#: includes/class-sk-epaper-share.php:882
+#: includes/class-sk-epaper-share.php:884
 msgid "Readers can share the exact page they are on to WhatsApp, Facebook and X, or copy a link that opens the edition on that page. The share bar is off on your site until you switch it on."
 msgstr ""
 
-#: includes/class-sk-epaper-share.php:886
+#: includes/class-sk-epaper-share.php:888
 msgid "Enable share bar"
 msgstr ""
 
-#: includes/class-sk-epaper-share.php:889
-#: includes/class-sk-epaper-whats-new.php:182
+#: includes/class-sk-epaper-share.php:891
+#: includes/class-sk-epaper-whats-new.php:200
 msgid "Dismiss"
 msgstr ""
 
-#: includes/class-sk-epaper-whats-new.php:167
-msgid "New in SK ePaper Manager 2.3"
+#: includes/class-sk-epaper-shares.php:332
+msgid "Phone share menu"
 msgstr ""
 
-#: includes/class-sk-epaper-whats-new.php:170
-msgid "One link that always opens your newest edition."
+#: includes/class-sk-epaper-shares.php:349
+msgid "Whole edition"
 msgstr ""
 
-#: includes/class-sk-epaper-whats-new.php:171
-msgid "Add it once to your menu, homepage, WhatsApp group or a printed QR code:"
+#: includes/class-sk-epaper-shares.php:355
+msgid "A page removed since"
 msgstr ""
 
-#: includes/class-sk-epaper-whats-new.php:177
-msgid "Better zoom for readers."
+#. translators: %s: Page number
+#: includes/class-sk-epaper-shares.php:359
+#, php-format
+msgid "Page %s"
+msgstr ""
+
+#: includes/class-sk-epaper-shares.php:378
+msgid "Most Shared Pages"
+msgstr ""
+
+#: includes/class-sk-epaper-shares.php:383
+msgid "No shares yet. When a reader presses a share button, the page and the network are counted here."
+msgstr ""
+
+#: includes/class-sk-epaper-shares.php:386
+msgid "Share buttons are switched off. Turn them on to see which pages your readers share."
+msgstr ""
+
+#: includes/class-sk-epaper-shares.php:387
+#: templates/admin/guide-page.php:330
+msgid "Open Settings"
+msgstr ""
+
+#: includes/class-sk-epaper-shares.php:400
+msgid "Page"
+msgstr ""
+
+#: includes/class-sk-epaper-shares.php:401
+msgid "Shared on"
+msgstr ""
+
+#: includes/class-sk-epaper-shares.php:402
+msgid "Shares"
+msgstr ""
+
+#: includes/class-sk-epaper-shares.php:425
+msgid "All editions, since version 2.4. A press of a share button counts once per reader, page and network a day; whether the message was then sent is not known. The totals stay on your own site and do not say who shared."
 msgstr ""
 
 #: includes/class-sk-epaper-whats-new.php:178
-msgid "Sharp text, drag to move the page, and pinch or double tap on phones. Nothing to set up."
+msgid "New in SK ePaper Manager 2.4"
 msgstr ""
 
 #: includes/class-sk-epaper-whats-new.php:181
-msgid "Show me how to use the link"
+msgid "Your readers already have:"
+msgstr ""
+
+#: includes/class-sk-epaper-whats-new.php:182
+msgid "full screen reading, links to the previous and next day and to other cities, and a calendar on the archive page."
+msgstr ""
+
+#: includes/class-sk-epaper-whats-new.php:183
+msgid "Each one can be switched off in Settings."
+msgstr ""
+
+#: includes/class-sk-epaper-whats-new.php:186
+msgid "New for you: the Main Headlines box."
+msgstr ""
+
+#: includes/class-sk-epaper-whats-new.php:187
+msgid "Type the main headlines when you add an edition. Google can read them, and they go into WhatsApp messages."
+msgstr ""
+
+#: includes/class-sk-epaper-whats-new.php:191
+msgid "One link that always opens your newest edition."
+msgstr ""
+
+#: includes/class-sk-epaper-whats-new.php:192
+msgid "Add it once to your menu, homepage, WhatsApp group or a printed QR code:"
+msgstr ""
+
+#: includes/class-sk-epaper-whats-new.php:199
+msgid "Show me how to use headlines"
 msgstr ""
 
 #: templates/admin/analytics-page.php:90
@@ -965,507 +1225,535 @@ msgid "The edition appears on your archive at %s."
 msgstr ""
 
 #: templates/admin/guide-page.php:107
-msgid "If your paper is one PDF with many pages"
+msgid "Let Google and readers find your news"
 msgstr ""
 
 #: templates/admin/guide-page.php:109
-msgid "Each file you add becomes one page of the edition. So turn the PDF into one image per page first:"
+msgid "A page is a picture, so its words cannot be searched. A few typed headlines fix that:"
 msgstr ""
 
 #: templates/admin/guide-page.php:113
-msgid "Save the pages as JPG images"
+msgid "Open the edition and find \"Main Headlines\""
 msgstr ""
 
 #: templates/admin/guide-page.php:114
-msgid "Export JPG instead of PDF from the program you design the paper in, or put the PDF through any PDF to JPG converter. Choose about 2000 pixels wide (roughly 200 dpi), so small text stays readable when readers zoom in."
+msgid "The box is on the same screen as the pages. It is optional."
 msgstr ""
 
 #: templates/admin/guide-page.php:117
-msgid "Number the files"
+msgid "Type about 5 headlines, one on each line"
 msgstr ""
 
 #: templates/admin/guide-page.php:118
-msgid "For example 01.jpg, 02.jpg, 03.jpg. It makes checking the order easy."
+msgid "You can paste a list; bullets and numbers are removed. Add a short summary if you like."
 msgstr ""
 
 #: templates/admin/guide-page.php:121
-msgid "Add them all at once"
+msgid "Update or publish"
 msgstr ""
 
 #: templates/admin/guide-page.php:122
-msgid "Click Add ePaper Pages, drop all the images in the window together and add them. Drag any page that is out of order."
+msgid "They show below the reader and can be found with the archive search. If sharing is on, the first three also go into WhatsApp messages."
 msgstr ""
 
 #: templates/admin/guide-page.php:129
-msgid "Let readers open today's paper in one tap"
+msgid "If your paper is one PDF with many pages"
 msgstr ""
 
 #: templates/admin/guide-page.php:131
-msgid "This link always opens your newest edition. Readers do not see it on your site until you add it, and you only need to do that once:"
+msgid "Each file you add becomes one page of the edition. So turn the PDF into one image per page first:"
+msgstr ""
+
+#: templates/admin/guide-page.php:135
+msgid "Save the pages as JPG images"
 msgstr ""
 
 #: templates/admin/guide-page.php:136
+msgid "Export JPG instead of PDF from the program you design the paper in, or put the PDF through any PDF to JPG converter. Choose about 2000 pixels wide (roughly 200 dpi), so small text stays readable when readers zoom in."
+msgstr ""
+
+#: templates/admin/guide-page.php:139
+msgid "Number the files"
+msgstr ""
+
+#: templates/admin/guide-page.php:140
+msgid "For example 01.jpg, 02.jpg, 03.jpg. It makes checking the order easy."
+msgstr ""
+
+#: templates/admin/guide-page.php:143
+msgid "Add them all at once"
+msgstr ""
+
+#: templates/admin/guide-page.php:144
+msgid "Click Add ePaper Pages, drop all the images in the window together and add them. Drag any page that is out of order."
+msgstr ""
+
+#: templates/admin/guide-page.php:151
+msgid "Let readers open today's paper in one tap"
+msgstr ""
+
+#: templates/admin/guide-page.php:153
+msgid "This link always opens your newest edition. Readers do not see it on your site until you add it, and you only need to do that once:"
+msgstr ""
+
+#: templates/admin/guide-page.php:158
 msgid "In your site menu"
 msgstr ""
 
 #. translators: %s: Link to the Site Editor
-#: templates/admin/guide-page.php:142
+#: templates/admin/guide-page.php:164
 #, php-format
 msgid "Open %s, click your menu, add a Custom Link, paste the link and name it, for example \"Today's ePaper\"."
 msgstr ""
 
-#: templates/admin/guide-page.php:143
+#: templates/admin/guide-page.php:165
 msgid "Appearance &rarr; Editor"
 msgstr ""
 
 #. translators: %s: Link to the Menus screen
-#: templates/admin/guide-page.php:150
+#: templates/admin/guide-page.php:172
 #, php-format
 msgid "Open %s, choose Custom Links, paste the link, name it, for example \"Today's ePaper\", then add it and save the menu."
 msgstr ""
 
-#: templates/admin/guide-page.php:151
+#: templates/admin/guide-page.php:173
 msgid "Appearance &rarr; Menus"
 msgstr ""
 
-#: templates/admin/guide-page.php:158
+#: templates/admin/guide-page.php:180
 msgid "The paper itself on your homepage"
 msgstr ""
 
-#: templates/admin/guide-page.php:159
+#: templates/admin/guide-page.php:181
 msgid "Edit your homepage and add this shortcode, or add the ePaper Viewer block and choose \"Always the newest edition\". The new paper appears there when you publish it."
 msgstr ""
 
-#: templates/admin/guide-page.php:160
-#: templates/admin/guide-page.php:165
+#: templates/admin/guide-page.php:182
+#: templates/admin/guide-page.php:187
 #: templates/admin/shortcodes-page.php:64
 #: templates/admin/shortcodes-page.php:107
 msgid "Copy Shortcode"
 msgstr ""
 
-#: templates/admin/guide-page.php:163
+#: templates/admin/guide-page.php:185
 msgid "A button on any page"
 msgstr ""
 
-#: templates/admin/guide-page.php:164
+#: templates/admin/guide-page.php:186
 msgid "Change the text to whatever you like."
 msgstr ""
 
-#: templates/admin/guide-page.php:168
+#: templates/admin/guide-page.php:190
 msgid "WhatsApp and printed QR codes"
 msgstr ""
 
-#: templates/admin/guide-page.php:169
+#: templates/admin/guide-page.php:191
 msgid "Paste the link in your group or channel description, or turn it into a QR code with any free QR code maker and print it. The code keeps working because the link never changes."
 msgstr ""
 
 #. translators: %s: Link to the shortcode helper screen
-#: templates/admin/guide-page.php:177
+#: templates/admin/guide-page.php:199
 #, php-format
 msgid "Links for one city or language are on the %s screen. If you use a page cache and the homepage shows an old edition, clear the cache after publishing."
 msgstr ""
 
-#: templates/admin/guide-page.php:186
+#: templates/admin/guide-page.php:208
 msgid "How view counts work"
 msgstr ""
 
-#: templates/admin/guide-page.php:189
+#: templates/admin/guide-page.php:211
 msgid "A view is counted when a reader opens an edition, not when it appears in the archive list."
 msgstr ""
 
-#: templates/admin/guide-page.php:190
+#: templates/admin/guide-page.php:212
 msgid "The same reader opening the same edition again within 24 hours counts once. Refreshing does not inflate the number."
 msgstr ""
 
-#: templates/admin/guide-page.php:191
+#: templates/admin/guide-page.php:213
 msgid "Search engine crawlers and other known bots are ignored."
 msgstr ""
 
-#: templates/admin/guide-page.php:192
+#: templates/admin/guide-page.php:214
 msgid "Counting happens through a small background request, so it keeps working on sites with full page caching."
 msgstr ""
 
-#: templates/admin/guide-page.php:193
+#: templates/admin/guide-page.php:215
 msgid "Counts are per edition, not per page. Turning pages inside an edition does not add views."
 msgstr ""
 
-#: templates/admin/guide-page.php:197
+#: templates/admin/guide-page.php:219
 msgid "Numbers can look lower than other analytics tools because those often count every request, including repeats and bots."
 msgstr ""
 
-#: templates/admin/guide-page.php:203
+#: templates/admin/guide-page.php:225
 msgid "Show ePapers anywhere"
 msgstr ""
 
-#: templates/admin/guide-page.php:209
+#: templates/admin/guide-page.php:231
 msgid "One edition with the full reader."
 msgstr ""
 
-#: templates/admin/guide-page.php:213
+#: templates/admin/guide-page.php:235
 msgid "Always the newest edition."
 msgstr ""
 
-#: templates/admin/guide-page.php:217
+#: templates/admin/guide-page.php:239
 msgid "A grid of the latest editions."
 msgstr ""
 
-#: templates/admin/guide-page.php:221
+#: templates/admin/guide-page.php:243
 msgid "Only one city or edition."
 msgstr ""
 
 #. translators: %s: Link to the shortcode helper screen
-#: templates/admin/guide-page.php:230
+#: templates/admin/guide-page.php:252
 #, php-format
 msgid "In the block editor, search for \"ePaper\" to add the same thing as a block. More options on the %s screen."
 msgstr ""
 
-#: templates/admin/guide-page.php:241
+#: templates/admin/guide-page.php:265
 msgid "Sample content"
 msgstr ""
 
-#: templates/admin/guide-page.php:243
+#: templates/admin/guide-page.php:267
 msgid "Not ready to upload a real edition yet? Create three sample editions with six labelled pages each, so you can try the reader, the filters and the settings straight away."
 msgstr ""
 
 #. translators: %d: Number of sample editions installed
-#: templates/admin/guide-page.php:251
+#: templates/admin/guide-page.php:275
 #, php-format
 msgid "%d sample edition installed."
 msgid_plural "%d sample editions installed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/admin/guide-page.php:264
+#: templates/admin/guide-page.php:288
 msgid "Import sample editions"
 msgstr ""
 
-#: templates/admin/guide-page.php:269
+#: templates/admin/guide-page.php:293
 msgid "Remove sample content"
 msgstr ""
 
-#: templates/admin/guide-page.php:275
+#: templates/admin/guide-page.php:299
 msgid "Sample pages are drawn on your own server, nothing is downloaded. Removing them deletes only the sample editions and their images - your own editions are never touched."
 msgstr ""
 
-#: templates/admin/guide-page.php:283
+#: templates/admin/guide-page.php:307
 msgid "Missing something your newsroom needs? Tell us what would make your ePaper workflow easier. Every request is read, and the most asked-for ideas get built first."
 msgstr ""
 
-#: templates/admin/guide-page.php:297
-msgid "Early Access to Pro"
-msgstr ""
-
-#: templates/admin/guide-page.php:299
-msgid "A Pro add-on for people who publish often. Everything you use today stays free."
-msgstr ""
-
-#: templates/admin/guide-page.php:301
-msgid "Ready to try"
-msgstr ""
-
-#: templates/admin/guide-page.php:303
-msgid "Bulk upload: a whole edition, or a week of editions, in one go"
-msgstr ""
-
-#: templates/admin/guide-page.php:306
-msgid "Planned"
-msgstr ""
-
-#: templates/admin/guide-page.php:308
-msgid "PDF to pages: add one PDF and every page is made for you"
-msgstr ""
-
-#: templates/admin/guide-page.php:309
-msgid "Clip and share: readers cut out one story and share it"
-msgstr ""
-
-#: templates/admin/guide-page.php:321
-msgid "Opens a sign-up form on an external site. The plugin itself never sends any data."
-msgstr ""
-
-#: templates/admin/guide-page.php:328
+#: templates/admin/guide-page.php:320
 msgid "Worth setting up"
 msgstr ""
 
-#: templates/admin/guide-page.php:331
+#: templates/admin/guide-page.php:323
 msgid "PDF Rendering: choose \"Page images\" so PDF editions zoom, print and swipe like image editions."
 msgstr ""
 
-#: templates/admin/guide-page.php:332
+#: templates/admin/guide-page.php:324
 msgid "Content Width: match your theme so the reader lines up with the rest of your site."
 msgstr ""
 
-#: templates/admin/guide-page.php:333
+#: templates/admin/guide-page.php:325
 msgid "Brand colour: used for the arrows, the active page and pagination."
 msgstr ""
 
-#: templates/admin/guide-page.php:338
-msgid "Open Settings"
-msgstr ""
-
-#: templates/admin/settings-page.php:44
+#: templates/admin/settings-page.php:47
 msgid "ePaper Viewer Settings"
 msgstr ""
 
-#: templates/admin/settings-page.php:47
+#: templates/admin/settings-page.php:50
 msgid "Customize viewer toolbar controls, buttons, and brand color theme."
 msgstr ""
 
-#: templates/admin/settings-page.php:58
+#: templates/admin/settings-page.php:61
 msgid "Settings saved successfully."
 msgstr ""
 
-#: templates/admin/settings-page.php:73
+#: templates/admin/settings-page.php:76
 msgid "Reader Controls"
 msgstr ""
 
-#: templates/admin/settings-page.php:77
+#: templates/admin/settings-page.php:80
 msgid "Download Button"
 msgstr ""
 
-#: templates/admin/settings-page.php:82
+#: templates/admin/settings-page.php:85
 msgid "Allow visitors to download ePaper pages"
 msgstr ""
 
-#: templates/admin/settings-page.php:85
+#: templates/admin/settings-page.php:88
 msgid "Note: this hides the button only. Uploaded files stay reachable at their direct media URLs."
 msgstr ""
 
-#: templates/admin/settings-page.php:90
+#: templates/admin/settings-page.php:93
 msgid "Print Buttons"
 msgstr ""
 
-#: templates/admin/settings-page.php:95
+#: templates/admin/settings-page.php:98
 msgid "Allow visitors to print current or all pages"
 msgstr ""
 
-#: templates/admin/settings-page.php:100
+#: templates/admin/settings-page.php:103
 msgid "Zoom Controls"
 msgstr ""
 
-#: templates/admin/settings-page.php:105
+#: templates/admin/settings-page.php:108
 msgid "Show Zoom In / Zoom Out buttons"
 msgstr ""
 
-#: templates/admin/settings-page.php:110
-msgid "Page Thumbnails"
+#: templates/admin/settings-page.php:118
+msgid "Show the full screen button"
 msgstr ""
 
-#: templates/admin/settings-page.php:115
-msgid "Show the page thumbnail rail for jumping between pages"
+#: templates/admin/settings-page.php:123
+msgid "Edition Bar"
 msgstr ""
 
-#: templates/admin/settings-page.php:120
-msgid "Related Editions"
+#: templates/admin/settings-page.php:128
+msgid "Show the date and city above the reader, with links to the previous and next edition and to other cities"
 msgstr ""
 
-#: templates/admin/settings-page.php:125
-msgid "Show a \"More Editions\" row below the reader"
-msgstr ""
-
-#: templates/admin/settings-page.php:130
-msgid "How many to show, three per row. Matched first by Edition, then Language, then most recent."
-msgstr ""
-
-#: templates/admin/settings-page.php:135
-msgid "Thumbnail Position"
+#: templates/admin/settings-page.php:133
+msgid "Archive Calendar"
 msgstr ""
 
 #: templates/admin/settings-page.php:138
-msgid "Below the reader"
+msgid "Show a calendar on the archive page, with every day that has an edition marked"
 msgstr ""
 
-#: templates/admin/settings-page.php:139
-msgid "Left side"
+#: templates/admin/settings-page.php:143
+msgid "Page Thumbnails"
 msgstr ""
 
-#: templates/admin/settings-page.php:140
-msgid "Right side"
+#: templates/admin/settings-page.php:148
+msgid "Show the page thumbnail rail for jumping between pages"
 msgstr ""
 
-#: templates/admin/settings-page.php:142
-msgid "Side rails automatically drop below the reader on small screens."
+#: templates/admin/settings-page.php:153
+msgid "Related Editions"
 msgstr ""
 
-#: templates/admin/settings-page.php:150
-msgid "Performance"
+#: templates/admin/settings-page.php:158
+msgid "Show a \"More Editions\" row below the reader"
 msgstr ""
 
-#: templates/admin/settings-page.php:154
-msgid "Lazy Load Pages"
-msgstr ""
-
-#: templates/admin/settings-page.php:159
-msgid "Load pages as the reader moves through them instead of all at once (strongly recommended)"
-msgstr ""
-
-#: templates/admin/settings-page.php:164
-msgid "ePapers Per Archive Page"
+#: templates/admin/settings-page.php:163
+msgid "How many to show, three per row. The same Edition comes first, closest in date to the one being read."
 msgstr ""
 
 #: templates/admin/settings-page.php:168
-msgid "How many editions to show on the ePaper archive and taxonomy pages before paginating (Default: 24)."
+msgid "Thumbnail Position"
+msgstr ""
+
+#: templates/admin/settings-page.php:171
+msgid "Below the reader"
 msgstr ""
 
 #: templates/admin/settings-page.php:172
-msgid "PDF Rendering"
+msgid "Left side"
+msgstr ""
+
+#: templates/admin/settings-page.php:173
+msgid "Right side"
 msgstr ""
 
 #: templates/admin/settings-page.php:175
-msgid "Browser embed (default)"
+msgid "Side rails automatically drop below the reader on small screens."
 msgstr ""
 
-#: templates/admin/settings-page.php:176
-msgid "Page images (recommended)"
+#: templates/admin/settings-page.php:183
+msgid "Performance"
 msgstr ""
 
-#: templates/admin/settings-page.php:177
-msgid "PDF.js renderer"
-msgstr ""
-
-#: templates/admin/settings-page.php:180
-msgid "Page images use the preview WordPress generates for each PDF, so zoom, swipe, printing and lazy loading all behave exactly like image editions. Requires Imagick with Ghostscript on the server."
-msgstr ""
-
-#: templates/admin/settings-page.php:182
-msgid "PDF.js is unavailable: add pdf.min.js and pdf.worker.min.js to assets/vendor/pdfjs/ to enable it."
+#: templates/admin/settings-page.php:187
+msgid "Lazy Load Pages"
 msgstr ""
 
 #: templates/admin/settings-page.php:192
-msgid "Appearance & Editing"
+msgid "Load pages as the reader moves through them instead of all at once (strongly recommended)"
 msgstr ""
 
-#: templates/admin/settings-page.php:196
-msgid "Content Width"
+#: templates/admin/settings-page.php:197
+msgid "ePapers Per Archive Page"
 msgstr ""
 
-#: templates/admin/settings-page.php:200
-msgid "px"
+#: templates/admin/settings-page.php:201
+msgid "How many editions to show on the ePaper archive and taxonomy pages before paginating (Default: 24)."
 msgstr ""
 
-#: templates/admin/settings-page.php:202
-msgid "Maximum width of the reader and the archive, so both line up with the rest of your theme. Set to 0 to remove the limit and let your theme's own container control the width."
+#: templates/admin/settings-page.php:205
+msgid "PDF Rendering"
 msgstr ""
 
-#: templates/admin/settings-page.php:207
-msgid "Header Background Color"
+#: templates/admin/settings-page.php:208
+msgid "Browser embed (default)"
 msgstr ""
 
-#: templates/admin/settings-page.php:211
-msgid "Select background color for the ePaper viewer header toolbar (Default: #000000)."
+#: templates/admin/settings-page.php:209
+msgid "Page images (recommended)"
+msgstr ""
+
+#: templates/admin/settings-page.php:210
+msgid "PDF.js renderer"
+msgstr ""
+
+#: templates/admin/settings-page.php:213
+msgid "Page images use the preview WordPress generates for each PDF, so zoom, swipe, printing and lazy loading all behave exactly like image editions. Requires Imagick with Ghostscript on the server."
 msgstr ""
 
 #: templates/admin/settings-page.php:215
-msgid "Frontend Primary Brand Color"
+msgid "PDF.js is unavailable: add pdf.min.js and pdf.worker.min.js to assets/vendor/pdfjs/ to enable it."
 msgstr ""
 
-#: templates/admin/settings-page.php:219
-msgid "Select primary accent color for frontend buttons, hovers, navigation arrows, and taxonomy badges (Default: #000000)."
+#: templates/admin/settings-page.php:225
+msgid "Appearance & Editing"
 msgstr ""
 
-#: templates/admin/settings-page.php:223
-msgid "Block Editor"
+#: templates/admin/settings-page.php:229
+msgid "Content Width"
 msgstr ""
 
-#: templates/admin/settings-page.php:228
-msgid "Edit ePapers with the block editor instead of the classic editor"
+#: templates/admin/settings-page.php:233
+msgid "px"
 msgstr ""
 
-#: templates/admin/settings-page.php:231
-msgid "The pages meta box works in both editors. Existing sites keep the classic editor unless you switch here."
+#: templates/admin/settings-page.php:235
+msgid "Maximum width of the reader and the archive, so both line up with the rest of your theme. Set to 0 to remove the limit and let your theme's own container control the width."
 msgstr ""
 
 #: templates/admin/settings-page.php:240
-msgid "Sharing"
+msgid "Header Background Color"
 msgstr ""
 
 #: templates/admin/settings-page.php:244
-msgid "Share Bar"
+msgid "Select background color for the ePaper viewer header toolbar (Default: #000000)."
 msgstr ""
 
-#: templates/admin/settings-page.php:249
-msgid "Show share buttons under the reader"
+#: templates/admin/settings-page.php:248
+msgid "Frontend Primary Brand Color"
 msgstr ""
 
 #: templates/admin/settings-page.php:252
-msgid "Readers share the page they are on, and the link opens the edition on that page. Plain links only: no scripts or trackers from any network are loaded."
+msgid "Select primary accent color for frontend buttons, hovers, navigation arrows, and taxonomy badges (Default: #000000)."
 msgstr ""
 
-#: templates/admin/settings-page.php:257
-msgid "Position"
-msgstr ""
-
-#: templates/admin/settings-page.php:260
-msgid "Toolbar button and below the reader"
+#: templates/admin/settings-page.php:256
+msgid "Block Editor"
 msgstr ""
 
 #: templates/admin/settings-page.php:261
+msgid "Edit ePapers with the block editor instead of the classic editor"
+msgstr ""
+
+#: templates/admin/settings-page.php:264
+msgid "The pages meta box works in both editors. Existing sites keep the classic editor unless you switch here."
+msgstr ""
+
+#: templates/admin/settings-page.php:273
+msgid "Sharing"
+msgstr ""
+
+#: templates/admin/settings-page.php:277
+msgid "Share Bar"
+msgstr ""
+
+#: templates/admin/settings-page.php:282
+msgid "Show share buttons under the reader"
+msgstr ""
+
+#: templates/admin/settings-page.php:285
+msgid "Readers share the page they are on, and the link opens the edition on that page. Plain links only: no scripts or trackers from any network are loaded."
+msgstr ""
+
+#: templates/admin/settings-page.php:290
+msgid "Position"
+msgstr ""
+
+#: templates/admin/settings-page.php:293
+msgid "Toolbar button and below the reader"
+msgstr ""
+
+#: templates/admin/settings-page.php:294
 msgid "Toolbar button only"
 msgstr ""
 
-#: templates/admin/settings-page.php:262
+#: templates/admin/settings-page.php:295
 msgid "Below the reader only"
 msgstr ""
 
-#: templates/admin/settings-page.php:265
+#: templates/admin/settings-page.php:298
 msgid "The toolbar stays on screen while reading, so its Share button is always one tap away."
 msgstr ""
 
-#: templates/admin/settings-page.php:270
+#: templates/admin/settings-page.php:303
 msgid "Edition Cards"
 msgstr ""
 
-#: templates/admin/settings-page.php:275
+#: templates/admin/settings-page.php:308
 msgid "Add a share button to edition cards on the archive and in \"More Editions\""
 msgstr ""
 
-#: templates/admin/settings-page.php:278
+#: templates/admin/settings-page.php:311
 msgid "Shares the whole edition, so readers can pass on today's paper straight from the archive."
 msgstr ""
 
-#: templates/admin/settings-page.php:283
+#: templates/admin/settings-page.php:316
+msgid "Headlines"
+msgstr ""
+
+#: templates/admin/settings-page.php:321
+msgid "Add the first headlines of the edition to WhatsApp messages"
+msgstr ""
+
+#: templates/admin/settings-page.php:324
+msgid "Used only for editions where you filled in the Main Headlines box. Also used by the phone's own share menu."
+msgstr ""
+
+#: templates/admin/settings-page.php:329
 msgid "Networks"
 msgstr ""
 
-#: templates/admin/settings-page.php:286
+#: templates/admin/settings-page.php:332
 msgid "Share networks"
 msgstr ""
 
-#: templates/admin/settings-page.php:298
+#: templates/admin/settings-page.php:344
 msgid "Open Graph Tags"
 msgstr ""
 
-#: templates/admin/settings-page.php:303
+#: templates/admin/settings-page.php:349
 msgid "Add Open Graph tags to editions, so shared links show a page preview"
 msgstr ""
 
 #. translators: %s: Name of the active SEO plugin
-#: templates/admin/settings-page.php:310
+#: templates/admin/settings-page.php:356
 #, php-format
 msgid "Currently skipped: %s is active and adds its own Open Graph tags."
 msgstr ""
 
-#: templates/admin/settings-page.php:315
+#: templates/admin/settings-page.php:361
 msgid "Skipped automatically when Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework or Jetpack adds its own tags."
 msgstr ""
 
-#: templates/admin/settings-page.php:325
+#: templates/admin/settings-page.php:371
 msgid "Data"
 msgstr ""
 
-#: templates/admin/settings-page.php:329
+#: templates/admin/settings-page.php:375
 msgid "On Uninstall"
 msgstr ""
 
-#: templates/admin/settings-page.php:334
+#: templates/admin/settings-page.php:380
 msgid "Delete plugin settings and stored ePaper data when the plugin is deleted"
 msgstr ""
 
-#: templates/admin/settings-page.php:337
+#: templates/admin/settings-page.php:383
 msgid "Off by default, so deleting and reinstalling the plugin for troubleshooting is safe. ePaper posts and uploaded media are never removed either way."
 msgstr ""
 
-#: templates/admin/settings-page.php:357
+#: templates/admin/settings-page.php:403
 msgid "Save Settings"
 msgstr ""
 
@@ -1605,10 +1893,6 @@ msgstr ""
 msgid "Search editions..."
 msgstr ""
 
-#: templates/parts/archive-epaper-content.php:120
-msgid "Month"
-msgstr ""
-
 #: templates/parts/archive-epaper-content.php:122
 msgid "Any Month"
 msgstr ""
@@ -1630,19 +1914,19 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
-#: templates/parts/archive-epaper-content.php:172
+#: templates/parts/archive-epaper-content.php:174
 msgid "No editions match these filters."
 msgstr ""
 
-#: templates/parts/archive-epaper-content.php:174
+#: templates/parts/archive-epaper-content.php:176
 msgid "No ePaper editions found matching this category."
 msgstr ""
 
-#: templates/parts/archive-epaper-content.php:181
+#: templates/parts/archive-epaper-content.php:183
 msgid "Clear filters"
 msgstr ""
 
-#: templates/parts/archive-epaper-content.php:195
+#: templates/parts/archive-epaper-content.php:197
 msgid "ePaper archive navigation"
 msgstr ""
 
@@ -1717,11 +2001,11 @@ msgid "Leave empty for all languages."
 msgstr ""
 
 #: assets/admin/epaper-blocks.js:171
-msgid "ePaper Template Content"
+msgid "ePaper Page Content (built-in templates)"
 msgstr ""
 
 #: assets/admin/epaper-blocks.js:172
-msgid "Prints the ePaper reader or archive on ePaper pages."
+msgid "Already in place on ePaper pages. To show an ePaper anywhere else, use ePaper Viewer or ePaper Archive."
 msgstr ""
 
 #: assets/admin/epaper-blocks.js:182

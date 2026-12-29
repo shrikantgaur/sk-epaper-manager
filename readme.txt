@@ -4,7 +4,7 @@ Tags: epaper, e-paper, newspaper, magazine, pdf
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -188,6 +188,26 @@ Nothing is removed unless you opt in first, under **Settings > On Uninstall**. E
 
 == Changelog ==
 
+= 2.4.0 =
+**New for readers** (on after the update; each has a switch in Settings)
+* Full screen button in the reader, on phones too.
+* A bar above the reader with the date and city, links to the previous and next edition, and links to other cities.
+* A calendar on the archive page with every day that has an edition marked.
+
+**New for publishers**
+* Main Headlines box on the edition screen: headlines and a short summary, shown as text below the reader. The first three headlines go into WhatsApp messages, and archive search looks in them too.
+* Share counts in Analytics: which pages readers share, and where. Counted from this update on, when sharing is on.
+* Getting Started: how to use headlines, and a table of what is in Free and in Pro.
+
+**Changes**
+* Page titles, search results and share messages now include the city and date when your title does not already have them.
+* More Editions shows papers from around the date being read, not only the newest.
+* Archive search finds every word you type, in any order.
+
+**For developers**
+* New filters: sk_epaper_full_title, sk_epaper_show_edition_bar, sk_epaper_show_calendar and sk_epaper_count_shares. New action: sk_epaper_share_counted.
+* A theme with its own copy of the archive template will not show the calendar, and one with its own single template will not show the headlines, until the copy is updated.
+
 = 2.3.0 =
 **New**
 * Better zoom: a sharper image loads as readers zoom in, the page can be dragged with a mouse or finger, and phones get pinch and double tap. On a computer, double click, trackpad pinch and the + - 0 keys work too.
@@ -365,6 +385,9 @@ This plugin is licensed under the GPLv2 or later.
 See [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 
 == Upgrade Notice ==
+
+= 2.4.0 =
+Readers get full screen reading, previous and next day links and an archive calendar, each with a switch in Settings. New Main Headlines box and share counts for you. Editions, settings, shortcodes and links are unchanged.
 
 = 2.3.0 =
 Better zoom on phones and computers, and one permanent link that always opens your newest edition. Editions, settings, shortcodes, links and view counts are unchanged.

@@ -32,18 +32,23 @@ The same demo is behind the **Live Preview** button on the
 ## 🚀 Features
 
 ### For readers
-* **Page reader** with zoom, print (single page or all), download, keyboard arrows and touch swipe.
+* **Full screen reading**, and a bar with the previous and next edition and other cities.
+* **Page reader** with sharp zoom, print (single page or all), download, keyboard arrows and touch swipe.
 * **Page rail** of thumbnails - below the reader or as a side rail - with optional section names like Front Page, City, Sports.
 * **Pages load on demand.** A 24 page edition no longer pushes every full size image on first paint.
+* **Archive calendar** with every day that has an edition marked.
 * **Archive filters:** search, Edition, Language, month and an exact edition date. The date picker only offers days that actually have an edition.
-* **Related editions** under each reader, matched by Edition, then Language, then recency.
+* **Sharing** of one exact page or a whole edition, without third-party scripts.
+* **Related editions** under each reader, from around the date being read.
 * **Accessible:** real buttons with labels, keyboard focus, a live region for the page counter, and reduced-motion support.
 
 ### For publishers
 * **Custom post type** for editions, with **Editions** (city/regional) and **Languages** taxonomies.
+* **One permanent link**, `/epapers/latest/`, that always opens the newest edition.
+* **Main headlines as text** below the reader, in WhatsApp messages and in archive search.
 * **Drag and drop** page ordering, a publication date, and a label per page.
 * **Images or PDFs.** With Imagick and Ghostscript available, PDF pages can render as page images so zoom, print and lazy loading behave exactly like image editions.
-* **Analytics** with reader engagement, top editions, live filtering and an edition date range.
+* **Analytics** with reader engagement, top editions, share counts by page, live filtering and an edition date range.
 * **Getting Started screen** with a step-by-step guide and one-click sample content.
 * **Blocks and shortcodes** - `sk/epaper-viewer` and `sk/epaper-archive`, or the original shortcodes.
 
@@ -165,6 +170,18 @@ automatically. Two things change visibly:
 ---
 
 ## 📝 Changelog
+
+### 2.4.0
+* **Readers:** full screen button, previous and next edition and other cities above the reader, and an archive calendar. Each has a switch in Settings.
+* **Publishers:** Main Headlines box, share counts by page and network, headlines guide.
+* City and date are added to page titles and share messages when the title lacks them.
+* Developers: filters `sk_epaper_full_title`, `sk_epaper_show_edition_bar`, `sk_epaper_show_calendar`, `sk_epaper_count_shares`; action `sk_epaper_share_counted`.
+
+### 2.3.0
+* Better zoom, `/epapers/latest/`, `[sk_epaper id="latest"]`, `[sk_epaper_latest_button]`, and a warning when a multi-page PDF is added as one page.
+
+### 2.2.0
+* Header and footer fixed on block themes; view dedupe moved to its own small table. Details in [readme.txt](readme.txt).
 
 ### 2.1.0
 **Sharing**
