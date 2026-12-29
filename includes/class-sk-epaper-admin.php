@@ -737,6 +737,8 @@ class SK_EPaper_Admin {
                 <input type="hidden" name="<?php echo esc_attr( SK_EPAPER_PREFIX . 'images' ); ?>" id="<?php echo esc_attr( SK_EPAPER_PREFIX . 'images' ); ?>" value="<?php echo esc_attr( implode( ',', $image_ids ) ); ?>">
             </div>
 
+            <?php SK_EPaper_Pro_Info::render_large_edition_line( $post->ID, $image_ids ); ?>
+
             <div class="sk-latest-link-row">
                 <strong><?php esc_html_e( 'Permanent link to your newest edition:', 'sk-epaper-manager' ); ?></strong>
                 <code id="sk-latest-link"><?php echo esc_html( SK_EPaper_Latest::get_url() ); ?></code>

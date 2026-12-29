@@ -131,17 +131,18 @@ class SK_EPaper_PDF {
     }
 
     /**
-     * Whether the line about Pro may be shown.
+     * Whether a line about Pro may be shown on the edit screen.
      *
      * @return bool
      */
-    protected static function shows_pro_line() {
+    public static function shows_pro_line() {
         $show = current_user_can( 'manage_options' )
             && ! defined( 'SKEP_VERSION' )
             && ! get_user_meta( get_current_user_id(), self::HIDE_META, true );
 
         /**
-         * Filter whether the multi-page PDF warning mentions Pro.
+         * Filter whether the edit screen mentions Pro: in the multi-page PDF
+         * warning and, since 2.4.0, under a large edition.
          *
          * @since 2.3.0
          *
@@ -177,10 +178,10 @@ class SK_EPaper_PDF {
                 <?php endif; ?>
             </p>
             <?php if ( self::shows_pro_line() ) : ?>
-                <p class="sk-pdf-warning-pro">
+                <p class="sk-pdf-warning-pro sk-pro-line">
                     <?php esc_html_e( 'Planned for Pro: splitting the PDF into pages for you.', 'sk-epaper-manager' ); ?>
                     <a href="<?php echo esc_url( SK_EPaper_Feedback::get_url( 'early_access' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Join Early Access', 'sk-epaper-manager' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'sk-epaper-manager' ); ?></span></a>
-                    <button type="button" class="button-link sk-pdf-warning-hide"><?php esc_html_e( 'Hide this line', 'sk-epaper-manager' ); ?></button>
+                    <button type="button" class="button-link sk-pro-line-hide"><?php esc_html_e( 'Hide this line', 'sk-epaper-manager' ); ?></button>
                 </p>
             <?php endif; ?>
         </div>

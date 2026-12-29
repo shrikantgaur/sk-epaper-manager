@@ -73,7 +73,10 @@ jQuery(function ($) {
         .replace('%2$d', () => pages);
       $('<li>').text(line).appendTo(files);
     });
-    pdfWarning.prop('hidden', !files.children().length);
+    const hasFiles = files.children().length > 0;
+    pdfWarning.prop('hidden', !hasFiles);
+    // One thing at a time: the warning matters more.
+    $('.sk-large-edition-line').prop('hidden', hasFiles);
   }
 
   // Page counts of PDFs that were just added. No answer means no warning.
@@ -93,8 +96,9 @@ jQuery(function ($) {
     });
   }
 
-  pdfWarning.on('click', '.sk-pdf-warning-hide', function () {
-    $(this).closest('.sk-pdf-warning-pro').remove();
+  // Both lines about Pro go together, for good.
+  $('.sk-epaper-admin-meta-container').on('click', '.sk-pro-line-hide', function () {
+    $('.sk-pro-line').remove();
     $.post(sk_epaper_admin_ajax.ajax_url, { action: 'sk_epaper_hide_pdf_pro', nonce: pdfWarning.data('nonce') });
   });
 

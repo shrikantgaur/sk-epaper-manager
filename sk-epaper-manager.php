@@ -70,6 +70,7 @@ require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-nav.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-calendar.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-shares.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-headlines.php';
+require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-pro-info.php';
 require_once SK_EPAPER_PATH . 'includes/functions-compat.php';
 
 /*

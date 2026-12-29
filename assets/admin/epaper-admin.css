@@ -1285,6 +1285,7 @@ ul.sk-guide-steps {
 }
 
 #sk-epaper-latest,
+#sk-epaper-pro,
 #sk-epaper-pdf {
   scroll-margin-top: 50px;
 }
@@ -1321,4 +1322,62 @@ ul.sk-guide-steps {
 .sk-pdf-warning-pro {
   padding-top: 8px;
   border-top: 1px solid #fde68a;
+}
+
+/* Free and Pro: Getting Started table and the line under a large edition. */
+.sk-large-edition-line {
+  margin: 16px 0 0;
+  color: #475569;
+}
+
+.sk-large-edition-line[hidden] {
+  display: none;
+}
+
+.sk-pro-table {
+  margin: 0 0 16px;
+  table-layout: fixed;
+}
+
+.sk-pro-table th,
+.sk-pro-table td {
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.sk-pro-table tbody th {
+  font-weight: 600;
+}
+
+.sk-pro-state {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.sk-pro-state.is-ready {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+@media (max-width: 600px) {
+  .sk-pro-table thead {
+    display: none;
+  }
+
+  .sk-pro-table tr,
+  .sk-pro-table tbody th,
+  .sk-pro-table tbody td {
+    display: block;
+  }
+
+  .sk-pro-table tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+  }
 }

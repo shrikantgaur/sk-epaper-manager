@@ -233,6 +233,8 @@ $sk_epaper_notice = isset( $_GET['sk_demo_notice'] ) ? sanitize_text_field( wp_u
                     ?>
                 </p>
             </div>
+
+            <?php SK_EPaper_Pro_Info::render_card(); ?>
         </div>
 
         <div class="sk-guide-side">
@@ -290,38 +292,6 @@ $sk_epaper_notice = isset( $_GET['sk_demo_notice'] ) ? sanitize_text_field( wp_u
                     </a>
                 </p>
             </div>
-
-            <?php if ( ! defined( 'SKEP_VERSION' ) ) : // Nothing to offer once Pro is active. ?>
-            <div class="sk-dashboard-card sk-feedback-card sk-early-access-card">
-                <h2><span class="dashicons dashicons-star-filled"></span>
-                    <?php esc_html_e( 'Early Access to Pro', 'sk-epaper-manager' ); ?></h2>
-
-                <p><?php esc_html_e( 'A Pro add-on for people who publish often. Everything you use today stays free.', 'sk-epaper-manager' ); ?></p>
-
-                <p><strong><?php esc_html_e( 'Ready to try', 'sk-epaper-manager' ); ?></strong></p>
-                <ul class="sk-guide-list">
-                    <li><?php esc_html_e( 'Bulk upload: a whole edition, or a week of editions, in one go', 'sk-epaper-manager' ); ?></li>
-                </ul>
-
-                <p><strong><?php esc_html_e( 'Planned', 'sk-epaper-manager' ); ?></strong></p>
-                <ul class="sk-guide-list">
-                    <li><?php esc_html_e( 'PDF to pages: add one PDF and every page is made for you', 'sk-epaper-manager' ); ?></li>
-                    <li><?php esc_html_e( 'Clip and share: readers cut out one story and share it', 'sk-epaper-manager' ); ?></li>
-                </ul>
-
-                <p>
-                    <a class="button button-primary" href="<?php echo esc_url( SK_EPaper_Feedback::get_url( 'early_access' ) ); ?>" target="_blank" rel="noopener noreferrer">
-                        <span class="dashicons dashicons-external" aria-hidden="true"></span>
-                        <?php esc_html_e( 'Join Early Access', 'sk-epaper-manager' ); ?>
-                        <span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'sk-epaper-manager' ); ?></span>
-                    </a>
-                </p>
-
-                <p class="description">
-                    <?php esc_html_e( 'Opens a sign-up form on an external site. The plugin itself never sends any data.', 'sk-epaper-manager' ); ?>
-                </p>
-            </div>
-            <?php endif; ?>
 
             <div class="sk-dashboard-card">
                 <h2><span class="dashicons dashicons-admin-settings"></span>
