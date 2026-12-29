@@ -168,8 +168,8 @@
   // The real output depends on the page being viewed, so the Site Editor
   // shows a label rather than a preview.
   blocks.registerBlockType('sk/epaper-template', {
-    title: __('ePaper Template Content', 'sk-epaper-manager'),
-    description: __('Prints the ePaper reader or archive on ePaper pages.', 'sk-epaper-manager'),
+    title: __('ePaper Page Content (built-in templates)', 'sk-epaper-manager'),
+    description: __('Already in place on ePaper pages. To show an ePaper anywhere else, use ePaper Viewer or ePaper Archive.', 'sk-epaper-manager'),
     icon: 'book-alt',
     category: 'theme',
     supports: { html: false, inserter: false },

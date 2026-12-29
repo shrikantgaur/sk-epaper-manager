@@ -28,7 +28,9 @@ Made for daily and weekly newspapers, magazines, schools, colleges and societies
 
 * **Zoom that makes small print readable** - pinch or double tap on a phone, drag to move around the page, and a sharper image loads as they zoom in
 * **Easy page turning** - swipe, arrow keys, or a strip of page thumbnails with names like Front Page, City and Sports
-* **Every past edition** - an archive they can filter by city, language, month or exact date, and search
+* **Full screen reading** - more of the page on a small phone
+* **Previous and next day, and other cities** - one tap away, without going back to the archive
+* **Every past edition** - a calendar that marks the days with a paper, filters for city, language and month, and search
 * **Sharing of one exact page** - on WhatsApp, Facebook and X, or by copying a link that opens on that page
 * **Print and download**, which you can switch off
 
@@ -37,7 +39,8 @@ Made for daily and weekly newspapers, magazines, schools, colleges and societies
 * **One link that never changes** - `/epapers/latest/` always opens your newest edition. Put it in your menu, your WhatsApp group or a printed QR code once
 * **Today's paper on your homepage** - add `[sk_epaper id="latest"]` once and it shows each new edition as you publish it
 * **Several cities and languages** in one place, each with its own page
-* **Reader numbers** - see which editions are read most. Known bots and repeat visits are not counted
+* **Headlines as text** - type the day's main headlines and they show below the reader, where Google and screen readers can read them, and in WhatsApp messages
+* **Reader numbers** - see which editions are read most and which pages are shared most. Known bots and repeat visits are not counted
 * **Your own look** - brand colour, width, thumbnails on the side or below, and templates your theme can override
 * **Blocks and shortcodes** - for the block editor, Elementor, Divi and other page builders
 
@@ -65,37 +68,15 @@ Made for daily and weekly newspapers, magazines, schools, colleges and societies
 
 == Frequently Asked Questions ==
 
+= Is it really free? =
+
+Yes. There is no page limit, no edition limit, no watermark and no account. A separate Pro add-on, now in early access, is for people who publish often; for example, it uploads a week of editions in one go. Nothing in this plugin stops working or waits for Pro.
+
 = My paper is one PDF with many pages. What should I do? =
 
 Turn it into one JPG image per page first, then add all the images together. Export JPG from the program you design the paper in, or use any PDF to JPG converter. About 2000 pixels wide keeps small text readable.
 
 Each file you add becomes one page of the edition. If you add a PDF with several pages, the edit screen tells you so. **ePapers > Getting Started** has the steps.
-
-= How do I show today's paper in my menu or on my homepage? =
-
-For the menu, add a custom link to `/epapers/latest/` on your site. It always opens the newest edition, by the edition date you set. For one city use `/epapers/latest/your-city/`.
-
-To show the paper itself, put `[sk_epaper id="latest"]` on your homepage, or add the **ePaper Viewer** block and choose *Always the newest edition*. If you use a page cache and the homepage shows an old edition, clear the cache after publishing.
-
-= Can readers share a single page? =
-
-Yes. Turn on the share bar under **ePapers > Settings > Sharing**. Readers can share the page they are on to WhatsApp, Facebook or X, copy the link, or use their phone's share menu. Choose whether the buttons appear in the reader toolbar, under the reader, or both. Edition cards in the archive get a share button too, for sharing a whole edition.
-
-Every shared link opens the edition on that page: `/epapers/{edition}/p/5/` (or `?epage=5` on sites without pretty permalinks). As readers turn pages, the address bar follows along, so a bookmark or a copied URL also points to the right page.
-
-= Does the plugin send any data anywhere? =
-
-No. Share buttons are ordinary links: nothing from WhatsApp, Facebook or X loads until a reader clicks one. The "Request a Feature" and "Early Access" links in the admin simply open a web page; the plugin itself never sends anything.
-
-= I use Yoast SEO / Rank Math. Will I get duplicate Open Graph tags? =
-
-No. The plugin skips its own Open Graph tags when Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework or Jetpack is adding them. You can also switch them off under Settings > Sharing.
-
-= Can I try it before installing? =
-
-Yes. [Open the live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/shrikantgaur/sk-epaper-manager/main/blueprints/blueprint-standalone.json) (or use the *Live Preview* button on this page). It opens a temporary WordPress site with sample editions already loaded, and disappears when you close the tab.
-
-Once installed, **ePapers > Getting Started** can create the same sample editions on your own site, and remove them again in one click.
 
 = Does it support PDF files? =
 
@@ -108,6 +89,38 @@ Under **Settings > PDF Rendering** you can choose how PDFs are shown:
 
 Page images need Imagick with Ghostscript on the server. Most hosts have both. If yours does not, the browser embed still works.
 
+= How do I show today's paper in my menu or on my homepage? =
+
+For the menu, add a custom link to `/epapers/latest/` on your site. It always opens the newest edition, by the edition date you set. For one city use `/epapers/latest/your-city/`.
+
+To show the paper itself, put `[sk_epaper id="latest"]` on your homepage, or add the **ePaper Viewer** block and choose *Always the newest edition*. If you use a page cache and the homepage shows an old edition, clear the cache after publishing.
+
+= Can Google find the news inside my pages? =
+
+Not from a picture of a page. Type the main headlines, and a short summary if you like, in the **Main Headlines** box when you add an edition. They show as text below the reader, and readers can find the edition by those words in your archive search. The first three also go into WhatsApp messages when someone shares the edition.
+
+= Can readers share a single page? =
+
+Yes. Sharing is on for new installs. If you updated from version 2.0 or older, turn it on under **ePapers > Settings > Sharing**. Readers can share the page they are on to WhatsApp, Facebook or X, copy the link, or use their phone's share menu. Choose whether the buttons appear in the reader toolbar, under the reader, or both. Edition cards in the archive get a share button too, for sharing a whole edition.
+
+Every shared link opens the edition on that page: `/epapers/{edition}/p/5/` (or `?epage=5` on sites without pretty permalinks). As readers turn pages, the address bar follows along, so a bookmark or a copied URL also points to the right page.
+
+= Does the plugin send any data anywhere? =
+
+No. View and share counts stay in your own database. To count a repeat visit only once, a scrambled visitor code is kept there for about two days and then deleted; the IP address itself is never stored.
+
+Share buttons are ordinary links: nothing from WhatsApp, Facebook or X loads until a reader clicks one. The "Request a Feature" and "Early Access" links in the admin simply open a web page; the plugin itself never sends anything.
+
+= I use Yoast SEO / Rank Math. Will I get duplicate Open Graph tags? =
+
+No. The plugin skips its own Open Graph tags when Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework or Jetpack is adding them. You can also switch them off under Settings > Sharing.
+
+= Can I try it before installing? =
+
+Yes. [Open the live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/shrikantgaur/sk-epaper-manager/main/blueprints/blueprint-standalone.json) (or use the *Live Preview* button on this page). It opens a temporary WordPress site with sample editions already loaded, and disappears when you close the tab.
+
+Once installed, **ePapers > Getting Started** can create the same sample editions on your own site, and remove them again in one click.
+
 = How are view counts calculated? =
 
 A view is counted when a reader opens an edition, not when it appears in the archive list.
@@ -115,22 +128,20 @@ A view is counted when a reader opens an edition, not when it appears in the arc
 * The same reader opening the same edition again within 24 hours counts once, so refreshing does not inflate the number.
 * Known search engine crawlers and bots are ignored.
 * Counting happens through a small background request, so it keeps working on sites with full page caching.
-* Counts are per edition, not per page. Turning pages inside an edition adds nothing.
-
-= My view counts dropped after updating. Why? =
-
-They are more accurate now. Before 2.0.0 every page load counted, including bots, crawlers and the same reader refreshing. Your historical totals are untouched, but the numbers grow more slowly from here.
+* Views are counted per edition, not per page. Turning pages inside an edition adds nothing. Shares are counted per page.
 
 = Does turning off the Download button stop people downloading pages? =
 
-No. That setting hides the toolbar button, but the uploaded images and PDFs still live in your normal WordPress uploads folder and stay reachable at their direct URLs.
+No. It only hides the button. A page has to load in the browser before anyone can read it, so a determined reader can always save it, and the files stay reachable at their direct addresses in your uploads folder.
 
-Genuinely restricting access needs protected file delivery, which is planned for a future release. If you need it today, put access rules on your uploads directory at the web server level.
+Do not publish anything here that must stay private.
 
 = Where are my ePapers displayed? =
 
 * Archive: `/epapers/`
+* Newest edition: `/epapers/latest/`, or `/epapers/latest/{edition-slug}/` for one city
 * Single edition: `/epapers/{edition-name}/`
+* One page of an edition: `/epapers/{edition-name}/p/5/`
 * By city or region: `/epaper-edition/{edition-slug}/`
 * By language: `/epaper-language/{language-slug}/`
 
@@ -158,10 +169,6 @@ The plugin's CSS and JavaScript load only on pages that actually show an ePaper.
 = What happens to my editions if I delete the plugin? =
 
 Nothing is removed unless you opt in first, under **Settings > On Uninstall**. Even then, only plugin settings and stored ePaper data are deleted - your ePaper posts and uploaded media are always left alone.
-
-= I am upgrading from 1.x. Will anything break? =
-
-No. Editions, settings, permalinks and shortcodes are unchanged and upgrade automatically. Two things change visibly: view counts grow more slowly because bots and repeat visits no longer count, and the archive is paginated at 24 editions per page, which you can change in Settings.
 
 == Screenshots ==
 
