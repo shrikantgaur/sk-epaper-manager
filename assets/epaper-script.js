@@ -279,6 +279,7 @@ document.addEventListener('DOMContentLoaded', function () {
     //   sk-epaper:ready       detail { epaperId, page, total, api }
     //   sk-epaper:pagechange  detail { epaperId, page, previous, total }
     //   sk-epaper:zoom        detail { epaperId, page, level }
+    //   sk-epaper:fullscreen  detail { epaperId, page, active }
     // jQuery listeners get the same names with the detail as second argument.
     function emit(name, detail) {
       detail = Object.assign({ epaperId: wrapper.dataset.epaperId, total: numImages }, detail || {});
@@ -954,6 +955,125 @@ document.addEventListener('DOMContentLoaded', function () {
       zoomOutBtn.addEventListener('click', e => {
         e.preventDefault();
         zoomImage(-0.5);
+      });
+    }
+
+    /* ----------------------------------------------------------------
+       Edition bar: the city list closes like any other menu
+    ---------------------------------------------------------------- */
+
+    const cityMenu = wrapper.querySelector('.epaper-bar-cities');
+
+    if (cityMenu) {
+      document.addEventListener('click', e => {
+        if (cityMenu.open && !cityMenu.contains(e.target)) cityMenu.open = false;
+      });
+
+      cityMenu.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || !cityMenu.open) return;
+        e.preventDefault();
+        e.stopPropagation();
+        cityMenu.open = false;
+        cityMenu.querySelector('summary').focus();
+      });
+    }
+
+    /* ----------------------------------------------------------------
+       Full screen
+
+       The browser's own full screen where it exists. iPhone browsers do
+       not offer it for a page element, so there the reader is laid over
+       the whole window instead.
+    ---------------------------------------------------------------- */
+
+    const fullscreenBtn = wrapper.querySelector('.sk-epaper-fullscreen');
+
+    if (fullscreenBtn) {
+      const request = wrapper.requestFullscreen || wrapper.webkitRequestFullscreen;
+      const leave = document.exitFullscreen || document.webkitExitFullscreen;
+      const nativeElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+      const enterLabel = fullscreenBtn.title;
+      let bookmark = null; // where the reader was, while it covers the window
+      let pageScrollY = 0;
+
+      const setState = on => {
+        if (on === wrapper.classList.contains('is-fullscreen')) return;
+        resetZoom();
+        wrapper.classList.toggle('is-fullscreen', on);
+        const label = on ? fullscreenBtn.dataset.exitLabel || enterLabel : enterLabel;
+        fullscreenBtn.title = label;
+        fullscreenBtn.setAttribute('aria-label', label);
+        const icon = fullscreenBtn.querySelector('.dashicons');
+        if (icon) {
+          icon.classList.toggle('dashicons-editor-expand', !on);
+          icon.classList.toggle('dashicons-no-alt', on);
+        }
+        updateThumbNavState();
+        emit('sk-epaper:fullscreen', { page: currentIndex + 1, active: on });
+      };
+
+      // Moved to the end of the body: inside the theme's layout a sticky
+      // header can cover it, and a transformed parent would shrink it.
+      const openOverlay = () => {
+        if (bookmark) return;
+        pageScrollY = window.pageYOffset;
+        bookmark = document.createComment('sk-epaper');
+        wrapper.parentNode.insertBefore(bookmark, wrapper);
+        document.body.appendChild(wrapper);
+        document.documentElement.classList.add('sk-epaper-no-scroll');
+        setState(true);
+        wrapper.scrollTop = 0;
+        fullscreenBtn.focus({ preventScroll: true });
+      };
+
+      const closeOverlay = () => {
+        if (!bookmark) return;
+        bookmark.parentNode.replaceChild(wrapper, bookmark);
+        bookmark = null;
+        document.documentElement.classList.remove('sk-epaper-no-scroll');
+        setState(false);
+        window.scrollTo(0, pageScrollY);
+        fullscreenBtn.focus({ preventScroll: true });
+      };
+
+      const open = () => {
+        if (!request) {
+          openOverlay();
+          return;
+        }
+        try {
+          // Refused, for example inside an iframe: cover the window instead.
+          const asked = request.call(wrapper);
+          if (asked && asked.catch) asked.catch(openOverlay);
+        } catch (err) {
+          openOverlay();
+        }
+      };
+
+      fullscreenBtn.addEventListener('click', e => {
+        e.preventDefault();
+        if (bookmark) {
+          closeOverlay();
+        } else if (nativeElement() === wrapper) {
+          leave.call(document);
+        } else {
+          open();
+        }
+      });
+
+      ['fullscreenchange', 'webkitfullscreenchange'].forEach(name => {
+        document.addEventListener(name, () => {
+          if (!bookmark) setState(nativeElement() === wrapper);
+        });
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && bookmark && !e.defaultPrevented) closeOverlay();
+      });
+
+      // The reader scrolls by itself here, so a new page starts at its top.
+      wrapper.addEventListener('sk-epaper:pagechange', () => {
+        if (wrapper.classList.contains('is-fullscreen')) wrapper.scrollTop = 0;
       });
     }
 

@@ -20,6 +20,8 @@ $sk_epaper_lazy_load         = SK_EPaper_Settings::get( 'lazy_load' );
 $sk_epaper_show_thumbnails   = SK_EPaper_Settings::get( 'show_thumbnails' );
 $sk_epaper_thumb_position    = SK_EPaper_Settings::get( 'thumb_position' );
 $sk_epaper_content_width     = absint( SK_EPaper_Settings::get( 'content_width' ) );
+$sk_epaper_enable_fullscreen = SK_EPaper_Settings::get( 'enable_fullscreen' );
+$sk_epaper_show_edition_bar  = SK_EPaper_Settings::get( 'show_edition_bar' );
 $sk_epaper_show_related      = SK_EPaper_Settings::get( 'show_related' );
 $sk_epaper_related_count     = absint( SK_EPaper_Settings::get( 'related_count' ) );
 $sk_epaper_pdf_mode          = SK_EPaper_Settings::get( 'pdf_mode' );
@@ -107,6 +109,26 @@ $sk_epaper_seo_plugin        = SK_EPaper_Share::detect_seo_plugin();
                     </td>
                 </tr>
                 <tr>
+                    <th scope="row"><?php esc_html_e( 'Full Screen', 'sk-epaper-manager' ); ?></th>
+                    <td>
+                        <input type="hidden" name="sk_epaper_enable_fullscreen" value="0">
+                        <label>
+                            <input type="checkbox" name="sk_epaper_enable_fullscreen" value="1" <?php checked( $sk_epaper_enable_fullscreen, 1 ); ?>>
+                            <?php esc_html_e( 'Show the full screen button', 'sk-epaper-manager' ); ?>
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php esc_html_e( 'Edition Bar', 'sk-epaper-manager' ); ?></th>
+                    <td>
+                        <input type="hidden" name="sk_epaper_show_edition_bar" value="0">
+                        <label>
+                            <input type="checkbox" name="sk_epaper_show_edition_bar" value="1" <?php checked( $sk_epaper_show_edition_bar, 1 ); ?>>
+                            <?php esc_html_e( 'Show the date and city above the reader, with links to the previous and next edition and to other cities', 'sk-epaper-manager' ); ?>
+                        </label>
+                    </td>
+                </tr>
+                <tr>
                     <th scope="row"><?php esc_html_e( 'Page Thumbnails', 'sk-epaper-manager' ); ?></th>
                     <td>
                         <input type="hidden" name="sk_epaper_show_thumbnails" value="0">
@@ -127,7 +149,7 @@ $sk_epaper_seo_plugin        = SK_EPaper_Share::detect_seo_plugin();
                         <p>
                             <input type="number" name="sk_epaper_related_count" min="1" max="24" step="1"
                                 value="<?php echo esc_attr( $sk_epaper_related_count ); ?>" class="small-text">
-                            <span class="description"><?php esc_html_e( 'How many to show, three per row. Matched first by Edition, then Language, then most recent.', 'sk-epaper-manager' ); ?></span>
+                            <span class="description"><?php esc_html_e( 'How many to show, three per row. The same Edition comes first, closest in date to the one being read.', 'sk-epaper-manager' ); ?></span>
                         </p>
                     </td>
                 </tr>

@@ -2051,3 +2051,212 @@ a.epaper-tax-pill:focus-visible {
   font-weight: 600;
   text-decoration: none;
 }
+
+/* ------------------------------------------------------------------
+   Edition bar and full screen (added in 2.4.0)
+------------------------------------------------------------------ */
+.epaper-edition-bar {
+  position: relative;
+  z-index: 21; /* its city list opens over the sticky toolbar */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.epaper-edition-bar a,
+.epaper-edition-bar a:visited {
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.epaper-bar-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 2px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.epaper-bar-next {
+  justify-self: end;
+}
+
+a.epaper-bar-arrow {
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 7px;
+}
+
+a.epaper-bar-arrow:hover,
+.epaper-bar-cities summary:hover,
+.epaper-bar-cities a:hover {
+  background: #e2e8f0;
+}
+
+[dir="rtl"] .epaper-bar-arrow .dashicons {
+  transform: scaleX(-1);
+}
+
+.epaper-bar-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 8px;
+  min-width: 0;
+  text-align: center;
+}
+
+.epaper-bar-current time {
+  font-weight: 700;
+}
+
+.epaper-bar-cities {
+  position: relative;
+  margin: 0;
+}
+
+.epaper-bar-cities summary {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  cursor: pointer;
+  list-style: none;
+}
+
+.epaper-bar-cities summary::-webkit-details-marker {
+  display: none;
+}
+
+.epaper-bar-cities summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: -3px 2px 0;
+  margin-inline-start: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.epaper-bar-cities ul {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  min-width: 100%;
+  max-width: 240px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
+  text-align: start;
+}
+
+.epaper-bar-cities li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.epaper-bar-cities li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 7px;
+}
+
+.epaper-bar-cities small {
+  color: #475569;
+  font-size: 12px;
+}
+
+.epaper-wrapper.is-fullscreen {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2147483000;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  margin: 0 !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 0 !important;
+  background: #ffffff;
+}
+
+.admin-bar .is-fullscreen .epaper-top-header {
+  top: 0;
+}
+
+.sk-epaper-no-scroll,
+.sk-epaper-no-scroll body {
+  overflow: hidden !important;
+}
+
+@media (max-width: 600px) {
+  .epaper-edition-bar {
+    gap: 4px;
+    padding: 4px;
+    font-size: 13px;
+  }
+
+  a.epaper-bar-arrow {
+    padding: 0 4px;
+  }
+
+  /* Title and page number share the first row, so the controls get a whole
+     row and still fit with every button switched on. */
+  .epaper-center {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .epaper-controls-group {
+    justify-content: space-between;
+  }
+
+  .epaper-left {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .epaper-left .current-date {
+    max-width: none;
+  }
+
+  /* Full screen on a phone is for reading: one slim row of controls. */
+  .is-fullscreen .epaper-left,
+  .is-fullscreen .sk-epaper-print,
+  .is-fullscreen .sk-epaper-print-all {
+    display: none !important;
+  }
+
+  .is-fullscreen .epaper-center {
+    order: 0;
+    flex: 0 1 auto;
+  }
+}

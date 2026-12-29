@@ -466,6 +466,8 @@ class SK_EPaper_Renderer {
              * @param int $post_id ePaper post ID.
              */
             do_action( 'sk_epaper_viewer_start', $post_id );
+
+            echo SK_EPaper_Nav::render_bar( $post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render_bar().
             ?>
             <div class="epaper-top-header">
                 <div class="epaper-row">
@@ -586,6 +588,12 @@ class SK_EPaper_Renderer {
             $buttons['download'] = $button( 'download', 'download-btn', __( 'Download Page', 'sk-epaper-manager' ), __( 'Download current page', 'sk-epaper-manager' ), 'dashicons-download', 'a' );
         }
 
+        if ( SK_EPaper_Settings::is_enabled( 'fullscreen' ) ) {
+            $buttons['fullscreen'] = '<button type="button" class="sk-control-button sk-epaper-fullscreen" data-sk-control="fullscreen"'
+                . ' data-exit-label="' . esc_attr__( 'Exit Full Screen', 'sk-epaper-manager' ) . '" title="' . esc_attr__( 'Full Screen', 'sk-epaper-manager' ) . '" aria-label="' . esc_attr__( 'Full Screen', 'sk-epaper-manager' ) . '">'
+                . '<span class="dashicons dashicons-editor-expand" aria-hidden="true"></span></button>';
+        }
+
         if ( $total > 0 ) {
             $share = SK_EPaper_Share::render_toolbar_button( $post_id, $start_page );
 
@@ -597,8 +605,8 @@ class SK_EPaper_Renderer {
         /**
          * Filter the reader toolbar controls.
          *
-         * Keys: zoom_in, zoom_out, print, print_all, download, share. Add,
-         * remove or reorder entries; each value is ready-to-print HTML. Give
+         * Keys: zoom_in, zoom_out, print, print_all, download, fullscreen,
+         * share. Add, remove or reorder entries; each value is ready-to-print HTML. Give
          * custom buttons the sk-control-button class to match the styling.
          *
          * @since 2.2.0
@@ -958,8 +966,10 @@ class SK_EPaper_Renderer {
     /**
      * Find editions related to the given one.
      *
-     * Runs up to three passes - same Edition, then same Language, then simply
-     * the most recent - stopping as soon as enough are found.
+     * Runs up to three passes - same Edition, then same Language, then any -
+     * stopping as soon as enough are found. Each pass takes the editions
+     * closest in date to this one, so an old edition leads to its neighbours.
+     * An edition without a date falls back to the most recent ones.
      *
      * Each pass over-fetches by the size of the skip list and filters in PHP
      * rather than passing post__not_in: MySQL optimises NOT IN poorly, and the
@@ -1005,7 +1015,26 @@ class SK_EPaper_Renderer {
 
         $found = array();
         $seen  = array( (int) $post_id => true );
+        $date  = SK_EPaper_Nav::get_date( $post_id );
 
+        if ( '' !== $date ) {
+            foreach ( $passes as $pass ) {
+                $missing = $count - count( $found );
+
+                if ( $missing < 1 ) {
+                    break;
+                }
+
+                $tax_query = isset( $pass['tax_query'] ) ? $pass['tax_query'] : array();
+
+                foreach ( SK_EPaper_Nav::get_nearby( $date, $missing, $tax_query, array_keys( $seen ) ) as $match ) {
+                    $found[]            = $match;
+                    $seen[ $match->ID ] = true;
+                }
+            }
+        }
+
+        // Editions without a date, or a site with too few dated ones.
         foreach ( $passes as $pass ) {
             if ( count( $found ) >= $count ) {
                 break;
@@ -1069,7 +1098,7 @@ class SK_EPaper_Renderer {
             <a class="epaper-card-overlay-link" href="<?php echo esc_url( $permalink ); ?>"
                 aria-label="<?php
                     /* translators: %s: ePaper edition title */
-                    echo esc_attr( sprintf( __( 'Read %s', 'sk-epaper-manager' ), $title ) );
+                    echo esc_attr( sprintf( __( 'Read %s', 'sk-epaper-manager' ), SK_EPaper_Nav::get_full_title( $post_id ) ) );
                 ?>"></a>
 
             <div class="epaper-card-thumb-wrap">

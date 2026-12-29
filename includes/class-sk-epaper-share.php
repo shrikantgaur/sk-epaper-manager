@@ -287,7 +287,7 @@ class SK_EPaper_Share {
     public static function get_share_text( $post_id, $page ) {
         return sprintf(
             self::get_text_template(),
-            self::plain( get_the_title( $post_id ) ),
+            SK_EPaper_Nav::get_full_title( $post_id ),
             absint( $page ),
             self::plain( get_bloginfo( 'name' ) )
         );
@@ -399,7 +399,7 @@ class SK_EPaper_Share {
      * @return string
      */
     protected static function data_attributes( $post_id ) {
-        return ' data-title="' . esc_attr( self::plain( get_the_title( $post_id ) ) ) . '"'
+        return ' data-title="' . esc_attr( SK_EPaper_Nav::get_full_title( $post_id ) ) . '"'
             . ' data-site="' . esc_attr( self::plain( get_bloginfo( 'name' ) ) ) . '"';
     }
 
@@ -480,7 +480,7 @@ class SK_EPaper_Share {
         return sprintf(
             /* translators: 1: ePaper edition title, 2: Site name. The edition URL is added after this text. */
             __( '%1$s | %2$s', 'sk-epaper-manager' ),
-            self::plain( get_the_title( $post_id ) ),
+            SK_EPaper_Nav::get_full_title( $post_id ),
             self::plain( get_bloginfo( 'name' ) )
         );
     }
@@ -507,7 +507,7 @@ class SK_EPaper_Share {
         $menu_id = 'epaper-card-share-' . absint( $post_id ) . '-' . $instance;
         $url     = (string) get_permalink( $post_id );
         $text    = self::get_card_share_text( $post_id );
-        $title   = self::plain( get_the_title( $post_id ) );
+        $title   = SK_EPaper_Nav::get_full_title( $post_id );
 
         $html  = '<div class="epaper-card-share">';
         $html .= '<button type="button" class="epaper-card-share-toggle" aria-haspopup="true" aria-expanded="false"'
@@ -649,7 +649,7 @@ class SK_EPaper_Share {
 
         $total = count( SK_EPaper_Renderer::get_images( $post_id ) );
         $page  = min( self::get_requested_page( $post_id ), $total );
-        $title = self::plain( get_the_title( $post_id ) );
+        $title = SK_EPaper_Nav::get_full_title( $post_id );
 
         if ( $page > 1 ) {
             /* translators: 1: ePaper edition title, 2: Page number */

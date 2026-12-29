@@ -34,6 +34,8 @@ $sk_epaper_options = array(
     'sk_epaper_lazy_load',
     'sk_epaper_show_thumbnails',
     'sk_epaper_thumb_position',
+    'sk_epaper_show_edition_bar',
+    'sk_epaper_enable_fullscreen',
     'sk_epaper_show_related',
     'sk_epaper_related_count',
     'sk_epaper_content_width',

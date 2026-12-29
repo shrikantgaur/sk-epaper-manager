@@ -66,6 +66,7 @@ require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-share.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-latest.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-whats-new.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-pdf.php';
+require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-nav.php';
 require_once SK_EPAPER_PATH . 'includes/functions-compat.php';
 
 /*
@@ -141,6 +142,15 @@ add_action( 'admin_enqueue_scripts', array( 'SK_EPaper_Share', 'enqueue_notice_a
 add_action( 'admin_notices', array( 'SK_EPaper_Share', 'render_notice' ) );
 add_action( 'wp_ajax_sk_epaper_share_notice', array( 'SK_EPaper_Share', 'ajax_notice_choice' ) );
 add_filter( 'sk_epaper_show_review_notice', array( 'SK_EPaper_Share', 'suppress_review_notice' ) );
+
+// City and date in the page title, with or without an SEO plugin.
+add_filter( 'document_title_parts', array( 'SK_EPaper_Nav', 'filter_title_parts' ) );
+add_filter( 'wpseo_title', array( 'SK_EPaper_Nav', 'add_to_title' ) );
+add_filter( 'wpseo_opengraph_title', array( 'SK_EPaper_Nav', 'add_to_title' ) );
+add_filter( 'wpseo_twitter_title', array( 'SK_EPaper_Nav', 'add_to_title' ) );
+add_filter( 'rank_math/frontend/title', array( 'SK_EPaper_Nav', 'add_to_title' ) );
+add_filter( 'rank_math/opengraph/facebook/og_title', array( 'SK_EPaper_Nav', 'add_to_title' ) );
+add_filter( 'rank_math/opengraph/twitter/twitter_title', array( 'SK_EPaper_Nav', 'add_to_title' ) );
 
 // Latest edition link.
 add_action( 'init', array( 'SK_EPaper_Latest', 'add_rewrite_rules' ) );
