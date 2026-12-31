@@ -1,7 +1,7 @@
 # SK ePaper Manager
 
 [![WordPress Plugin](https://img.shields.io/badge/WordPress-Plugin-5850ec.svg)](https://wordpress.org/plugins/sk-epaper-manager/)
-[![Version](https://img.shields.io/badge/Version-2.3.0-blue.svg)](https://github.com/shrikantgaur/sk-epaper-manager)
+[![Version](https://img.shields.io/wordpress/plugin/v/sk-epaper-manager?label=Version&color=blue)](https://wordpress.org/plugins/sk-epaper-manager/)
 [![Tested Up To](https://img.shields.io/badge/WordPress-7.2-green.svg)](https://wordpress.org/plugins/sk-epaper-manager/)
 [![PHP Requirement](https://img.shields.io/badge/PHP-7.4%2B-purple.svg)](https://www.php.net/)
 [![License](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
