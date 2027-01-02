@@ -49,6 +49,15 @@ class SK_EPaper_Admin {
 
         add_submenu_page(
             'edit.php?post_type=epaper',
+            __( 'Connect AI', 'sk-epaper-manager' ),
+            __( 'Connect AI', 'sk-epaper-manager' ),
+            'manage_options',
+            'sk-epaper-connect-ai',
+            array( 'SK_EPaper_Abilities', 'render_page' )
+        );
+
+        add_submenu_page(
+            'edit.php?post_type=epaper',
             __( 'ePaper Settings', 'sk-epaper-manager' ),
             __( 'Settings', 'sk-epaper-manager' ),
             'manage_options',
@@ -765,6 +774,31 @@ class SK_EPaper_Admin {
     }
 
     /**
+     * Store the pages of an edition, in the order given.
+     *
+     * The caller has checked that this user may edit the edition.
+     *
+     * @since 2.5.0
+     *
+     * @param int   $post_id   Edition ID.
+     * @param int[] $image_ids Attachment IDs.
+     * @return void
+     */
+    public static function store_pages( $post_id, $image_ids ) {
+        // Only keep IDs that really are attachments.
+        $image_ids = array_values(
+            array_filter(
+                $image_ids,
+                static function ( $attachment_id ) {
+                    return 'attachment' === get_post_type( $attachment_id );
+                }
+            )
+        );
+
+        update_post_meta( $post_id, SK_EPAPER_PREFIX . 'images', $image_ids );
+    }
+
+    /**
      * Persist the pages meta box.
      *
      * @param int $post_id Post being saved.
@@ -803,17 +837,7 @@ class SK_EPaper_Admin {
             $raw_input = sanitize_text_field( wp_unslash( $_POST[ SK_EPAPER_PREFIX . 'images' ] ) );
             $image_ids = array_filter( array_map( 'absint', explode( ',', $raw_input ) ) );
 
-            // Only keep IDs that really are attachments.
-            $image_ids = array_values(
-                array_filter(
-                    $image_ids,
-                    static function ( $attachment_id ) {
-                        return 'attachment' === get_post_type( $attachment_id );
-                    }
-                )
-            );
-
-            update_post_meta( $post_id, SK_EPAPER_PREFIX . 'images', $image_ids );
+            self::store_pages( $post_id, $image_ids );
         }
 
         // Page labels are keyed by attachment ID so reordering cannot shuffle them.

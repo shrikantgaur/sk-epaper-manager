@@ -54,6 +54,8 @@ class SK_EPaper_Settings {
         'sk_epaper_share_position'    => 'both',
         'sk_epaper_share_on_cards'    => 1,
         'sk_epaper_share_headlines'   => 1,
+        // Lets AI apps use the plugin's abilities; saved on the Connect AI page.
+        'sk_epaper_ai_access'         => 0,
     );
 
     /**

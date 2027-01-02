@@ -64,6 +64,7 @@ $sk_epaper_options = array(
     'sk_epaper_share_position',
     'sk_epaper_share_on_cards',
     'sk_epaper_share_headlines',
+    'sk_epaper_ai_access',
     'sk_epaper_stats_table_ready',
     'sk_epaper_shares_table_ready',
     'sk_epaper_legacy_transients_cleaned',
@@ -83,6 +84,7 @@ $sk_epaper_meta_keys = array(
     'sk_epaper_headlines',
     'sk_epaper_summary',
     '_sk_epaper_demo',
+    '_sk_epaper_ai_made',
     '_sk_epaper_pdf_pages',
 );
 

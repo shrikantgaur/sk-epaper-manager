@@ -4,7 +4,7 @@ Plugin Name: SK ePaper Manager
 Text Domain: sk-epaper-manager
 Domain Path: /languages
 Description: SK ePaper Manager lets you upload, manage, and display beautiful ePapers on your WordPress site.
-Version: 2.4.0
+Version: 2.5.0
 Author: Shri Kant Gaur
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -21,7 +21,7 @@ if ( ! defined( 'SK_EPAPER_PREFIX' ) ) {
 }
 
 if ( ! defined( 'SK_EPAPER_VERSION' ) ) {
-    define( 'SK_EPAPER_VERSION', '2.4.0' );
+    define( 'SK_EPAPER_VERSION', '2.5.0' );
 }
 
 /*
@@ -71,6 +71,7 @@ require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-calendar.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-shares.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-headlines.php';
 require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-pro-info.php';
+require_once SK_EPAPER_PATH . 'includes/class-sk-epaper-abilities.php';
 require_once SK_EPAPER_PATH . 'includes/functions-compat.php';
 
 /*
@@ -181,6 +182,14 @@ add_filter( 'sk_epaper_show_review_notice', array( 'SK_EPaper_Whats_New', 'suppr
 // Multi-page PDF warning on the edit screen.
 add_action( 'wp_ajax_sk_epaper_pdf_pages', array( 'SK_EPaper_PDF', 'ajax_pages' ) );
 add_action( 'wp_ajax_sk_epaper_hide_pdf_pro', array( 'SK_EPaper_PDF', 'ajax_hide_pro' ) );
+
+// AI access. Off until switched on; the two init hooks only exist on WordPress 6.9+.
+add_action( 'admin_init', array( 'SK_EPaper_Abilities', 'register_setting' ) );
+add_action( 'wp_abilities_api_categories_init', array( 'SK_EPaper_Abilities', 'register_category' ) );
+add_action( 'wp_abilities_api_init', array( 'SK_EPaper_Abilities', 'register' ) );
+add_action( 'mcp_adapter_init', array( 'SK_EPaper_Abilities', 'register_server' ) );
+add_filter( 'display_post_states', array( 'SK_EPaper_Abilities', 'add_post_state' ), 10, 2 );
+add_filter( 'wp_insert_post_data', array( 'SK_EPaper_Abilities', 'set_publisher' ), 10, 2 );
 
 // Data migrations.
 add_action( 'admin_init', array( 'SK_EPaper_Migrations', 'maybe_upgrade' ) );

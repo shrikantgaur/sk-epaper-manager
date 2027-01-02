@@ -4,7 +4,7 @@ Tags: epaper, e-paper, newspaper, magazine, pdf
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.0
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,7 @@ Made for daily and weekly newspapers, magazines, schools, colleges and societies
 * **Headlines as text** - type the day's main headlines and they show below the reader, where Google and screen readers can read them, and in WhatsApp messages
 * **Reader numbers** - see which editions are read most and which pages are shared most. Known bots and repeat visits are not counted
 * **Your own look** - brand colour, width, thumbnails on the side or below, and templates your theme can override
+* **Drafts made by AI, if you want** - ask the Claude app to make today's edition from the pages you uploaded. It reads the pages, fills in the headlines and saves a draft. You check it and publish it yourself. Off until you switch it on
 * **Blocks and shortcodes** - for the block editor, Elementor, Divi and other page builders
 
 = Yours, on your own site =
@@ -105,11 +106,27 @@ Yes. Sharing is on for new installs. If you updated from version 2.0 or older, t
 
 Every shared link opens the edition on that page: `/epapers/{edition}/p/5/` (or `?epage=5` on sites without pretty permalinks). As readers turn pages, the address bar follows along, so a bookmark or a copied URL also points to the right page.
 
+= Can Claude or another AI app make my editions? =
+
+Yes. It makes the draft; you check it and publish it. Open **ePapers > Connect AI** and follow the steps. You need:
+
+* WordPress 6.9 or newer, and a site address with https://
+* the free MCP Adapter plugin, from the WordPress team
+* the Claude app on a Mac or Windows computer, with our free extension
+
+Upload your pages to the Media Library, then ask in Claude: "Make a draft of today's Delhi ePaper from the pages I uploaded, and add the headlines."
+
+The AI app can list editions, read pages, make drafts, correct drafts and tell you total views. It has no way to publish or delete an edition, or to change a published one. AI can misread small print, so read the headlines before you publish.
+
+The Claude website and phone app, and ChatGPT, sign in with OAuth. WordPress needs one more plugin for that.
+
 = Does the plugin send any data anywhere? =
 
-No. View and share counts stay in your own database. To count a repeat visit only once, a scrambled visitor code is kept there for about two days and then deleted; the IP address itself is never stored.
+Not on its own. If you switch on **Connect AI** and connect an app, that app receives the page pictures and edition details it needs to answer you, and its maker handles them under its own privacy policy. This is off until you switch it on.
 
-Share buttons are ordinary links: nothing from WhatsApp, Facebook or X loads until a reader clicks one. The "Request a Feature" and "Early Access" links in the admin simply open a web page; the plugin itself never sends anything.
+View and share counts stay in your own database. To count a repeat visit only once, a scrambled visitor code is kept there for about two days and then deleted; the IP address itself is never stored.
+
+Share buttons are ordinary links: nothing from WhatsApp, Facebook or X loads until a reader clicks one. The "Request a Feature", "Early Access" and "Tell us" links in the admin simply open a web page; the plugin itself never sends anything.
 
 = I use Yoast SEO / Rank Math. Will I get duplicate Open Graph tags? =
 
@@ -187,6 +204,12 @@ Nothing is removed unless you opt in first, under **Settings > On Uninstall**. E
 13. Languages, for papers published in more than one.
 
 == Changelog ==
+
+= 2.5.0 =
+* New: Connect AI page. Let the Claude app list your editions, read the pages you uploaded, make a draft with headlines, correct a draft and tell you total views. Off until you switch it on. Needs WordPress 6.9 and the free MCP Adapter plugin.
+* An AI app can only make and correct drafts. It has no way to publish or delete an edition, or to change a published one.
+* Editions an AI app made are marked "Made with AI" in your list of ePapers, and counted on the Connect AI page. Only you see this.
+* The ePapers menu has its own newspaper icon.
 
 = 2.4.0 =
 **New for readers** (on after the update; each has a switch in Settings)
@@ -385,6 +408,9 @@ This plugin is licensed under the GPLv2 or later.
 See [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 
 == Upgrade Notice ==
+
+= 2.5.0 =
+Optional: let the Claude app make draft editions with headlines from the pages you upload. Off until you switch it on. Editions, settings, shortcodes and links are unchanged.
 
 = 2.4.0 =
 Readers get full screen reading, previous and next day links and an archive calendar, each with a switch in Settings. New Main Headlines box and share counts for you. Editions, settings, shortcodes and links are unchanged.

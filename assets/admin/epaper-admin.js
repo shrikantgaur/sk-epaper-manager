@@ -236,9 +236,12 @@ jQuery(function ($) {
     function triggerCopySuccess() {
       btn.addClass('is-copied').html('<span class="dashicons dashicons-yes-alt"></span> ' + skText('copied', 'Copied!'));
 
-      const message = btn.data('copies') === 'link'
-        ? skText('linkCopied', 'Link copied to clipboard!')
-        : skText('copiedToast', 'Shortcode copied to clipboard!');
+      const copies = btn.data('copies');
+      const message = copies === 'text'
+        ? skText('copied', 'Copied!')
+        : copies === 'link'
+          ? skText('linkCopied', 'Link copied to clipboard!')
+          : skText('copiedToast', 'Shortcode copied to clipboard!');
 
       let toast = $('#sk-copy-toast');
       if (!toast.length) {

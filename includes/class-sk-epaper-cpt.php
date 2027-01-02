@@ -45,6 +45,7 @@ class SK_EPaper_CPT {
             'rewrite'            => array( 'slug' => 'epapers', 'with_front' => false ),
             'hierarchical'       => false,
             'supports'           => array( 'title', 'editor', 'thumbnail' ),
+            'menu_icon'          => self::get_menu_icon(),
             // REST is on so blocks, the block editor and headless clients can
             // read ePapers. Which editor actually loads is decided separately
             // by use_block_editor() below.
@@ -53,6 +54,19 @@ class SK_EPaper_CPT {
         );
 
         register_post_type( 'epaper', $args );
+    }
+
+    /**
+     * Newspaper icon for the admin menu. As a data URI, so that WordPress
+     * paints it in the colours of the user's admin scheme.
+     *
+     * @return string
+     */
+    protected static function get_menu_icon() {
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="#a7aaad" fill-rule="evenodd" d="M6 2h12a1 1 0 0 1 1 1v13.5a1.5 1.5 0 0 1-1.5 1.500H3.500A2.500 2.500 0 0 1 1 15.500V6a1 1 0 0 1 1-1h1v10.500a.75.75 0 0 0 1.500 0V3.500A1.500 1.500 0 0 1 6 2zM7 4.500v2h9.500v-2zM7 8.500v5h4v-5zM12.500 8.500V10h4V8.500zM12.500 12v1.500h4V12zM7 15v1h9.500v-1z"/></svg>';
+
+        // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+        return 'data:image/svg+xml;base64,' . base64_encode( $svg );
     }
 
     /**

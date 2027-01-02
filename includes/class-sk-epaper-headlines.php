@@ -135,15 +135,41 @@ class SK_EPaper_Headlines {
     public static function save( $post_id ) {
         // phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in SK_EPaper_Admin::save_image_meta().
         if ( isset( $_POST['sk_epaper_headlines'] ) && is_string( $_POST['sk_epaper_headlines'] ) ) {
-            self::store( $post_id, self::META_HEADLINES, implode( "\n", self::parse( sanitize_textarea_field( wp_unslash( $_POST['sk_epaper_headlines'] ) ) ) ) );
+            self::store_headlines( $post_id, sanitize_textarea_field( wp_unslash( $_POST['sk_epaper_headlines'] ) ) );
         }
 
         if ( isset( $_POST['sk_epaper_summary'] ) && is_string( $_POST['sk_epaper_summary'] ) ) {
-            $summary = trim( preg_replace( '/\s+/u', ' ', sanitize_textarea_field( wp_unslash( $_POST['sk_epaper_summary'] ) ) ) );
-
-            self::store( $post_id, self::META_SUMMARY, mb_substr( $summary, 0, self::SUMMARY_LENGTH ) );
+            self::store_summary( $post_id, sanitize_textarea_field( wp_unslash( $_POST['sk_epaper_summary'] ) ) );
         }
         // phpcs:enable
+    }
+
+    /**
+     * Clean and store the headlines.
+     *
+     * @since 2.5.0
+     *
+     * @param int    $post_id Edition ID.
+     * @param string $text    One headline per line, unslashed.
+     * @return void
+     */
+    public static function store_headlines( $post_id, $text ) {
+        self::store( $post_id, self::META_HEADLINES, implode( "\n", self::parse( $text ) ) );
+    }
+
+    /**
+     * Clean and store the summary.
+     *
+     * @since 2.5.0
+     *
+     * @param int    $post_id Edition ID.
+     * @param string $text    Summary, unslashed.
+     * @return void
+     */
+    public static function store_summary( $post_id, $text ) {
+        $summary = trim( preg_replace( '/\s+/u', ' ', sanitize_textarea_field( $text ) ) );
+
+        self::store( $post_id, self::META_SUMMARY, mb_substr( $summary, 0, self::SUMMARY_LENGTH ) );
     }
 
     /**
