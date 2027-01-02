@@ -4,7 +4,7 @@ Tags: epaper, e-paper, newspaper, magazine, pdf
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -204,6 +204,9 @@ Nothing is removed unless you opt in first, under **Settings > On Uninstall**. E
 13. Languages, for papers published in more than one.
 
 == Changelog ==
+
+= 2.5.1 =
+* Connect AI page: clearer steps. It now says which password to use, to check that the extension is switched on in the Claude app, and what to do when Claude finds no ePaper tools or says "401" or "not allowed".
 
 = 2.5.0 =
 * New: Connect AI page. Let the Claude app list your editions, read the pages you uploaded, make a draft with headlines, correct a draft and tell you total views. Off until you switch it on. Needs WordPress 6.9 and the free MCP Adapter plugin.
@@ -408,6 +411,9 @@ This plugin is licensed under the GPLv2 or later.
 See [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 
 == Upgrade Notice ==
+
+= 2.5.1 =
+Clearer steps on the Connect AI page. Nothing else changes.
 
 = 2.5.0 =
 Optional: let the Claude app make draft editions with headlines from the pages you upload. Off until you switch it on. Editions, settings, shortcodes and links are unchanged.

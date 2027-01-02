@@ -171,6 +171,9 @@ automatically. Two things change visibly:
 
 ## 📝 Changelog
 
+### 2.5.1
+* **Connect AI page:** clearer steps: which password to use, the switch of the extension in the Claude app, and what to do when Claude finds no ePaper tools or says "401" or "not allowed".
+
 ### 2.5.0
 * **Connect AI page:** let the Claude app list your editions, read uploaded pages, make a draft with headlines, correct a draft and report total views. Off until you switch it on. Needs WordPress 6.9, the free MCP Adapter plugin and the [extension for Claude](https://github.com/shrikantgaur/sk-epaper-claude-extension).
 * An AI app can only make and correct drafts. It has no way to publish or delete an edition, or to change a published one.

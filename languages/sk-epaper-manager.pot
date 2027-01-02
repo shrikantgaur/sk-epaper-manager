@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-02T06:32:10+00:00\n"
-"Project-Id-Version: SK ePaper Manager 2.5.0\n"
+"POT-Creation-Date: 2027-01-02T08:41:01+00:00\n"
+"Project-Id-Version: SK ePaper Manager 2.5.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sk-epaper-manager\n"
 "X-Domain: sk-epaper-manager\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -359,7 +359,7 @@ msgstr ""
 #: includes/class-sk-epaper-pdf.php:183
 #: includes/class-sk-epaper-pro-info.php:92
 #: includes/class-sk-epaper-pro-info.php:121
-#: templates/admin/connect-ai-page.php:178
+#: templates/admin/connect-ai-page.php:184
 #: templates/admin/guide-page.php:313
 #: templates/admin/shortcodes-page.php:205
 msgid "(opens in a new tab)"
@@ -1483,113 +1483,129 @@ msgstr ""
 msgid "Open that user, go to Application Passwords, type a name such as \"Claude\" and add it. Copy the password: it is shown once."
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:101
-msgid "Do not use your own administrator account."
+#: templates/admin/connect-ai-page.php:100
+msgid "An Application Password has 24 letters and numbers. The password you log in to wp-admin with does not work in an AI app."
 msgstr ""
 
 #: templates/admin/connect-ai-page.php:102
+msgid "Do not use your own administrator account."
+msgstr ""
+
+#: templates/admin/connect-ai-page.php:103
 msgid "The password gives the AI app everything that user may do on the site, not only ePapers. To disconnect an app, revoke its password there."
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:108
+#: templates/admin/connect-ai-page.php:109
 msgid "3. Connect your AI app"
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:110
+#: templates/admin/connect-ai-page.php:111
 msgid "Claude on your computer"
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:111
+#: templates/admin/connect-ai-page.php:112
 msgid "You need the Claude app for Mac or Windows. Nothing else has to be installed."
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:114
+#: templates/admin/connect-ai-page.php:115
 msgid "Download the SK ePaper Manager extension for Claude."
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:115
+#: templates/admin/connect-ai-page.php:116
 msgid "Download the extension"
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:117
+#: templates/admin/connect-ai-page.php:118
 msgid "Double-click the downloaded file. Claude opens and asks to install it."
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:119
+#: templates/admin/connect-ai-page.php:120
 msgid "Fill in the three boxes: the site address below, the username of the AI user, and its Application Password."
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:122
-#: templates/admin/connect-ai-page.php:135
+#: templates/admin/connect-ai-page.php:123
 #: templates/admin/connect-ai-page.php:141
+#: templates/admin/connect-ai-page.php:147
 msgid "Copy"
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:125
+#: templates/admin/connect-ai-page.php:126
+msgid "In the Claude app, open the SK ePaper Manager extension and check that its switch is on."
+msgstr ""
+
+#: templates/admin/connect-ai-page.php:127
 msgid "Quit Claude and open it again."
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:128
-msgid "claude.ai and ChatGPT in the browser"
-msgstr ""
-
-#: templates/admin/connect-ai-page.php:129
-msgid "These ask you to sign in with OAuth, which WordPress does not have on its own. They need one more plugin that adds an OAuth sign-in for MCP Adapter; it gives you the link to paste. They also cannot reach a site that runs only on your own computer."
+#: templates/admin/connect-ai-page.php:130
+msgid "Does Claude find no ePaper tools, or say \"401\" or \"not allowed\"?"
 msgstr ""
 
 #: templates/admin/connect-ai-page.php:131
+msgid "Then the username or the Application Password is wrong, or the password was revoked. Make a new Application Password for the AI user, enter it in the settings of the extension, and open Claude again."
+msgstr ""
+
+#: templates/admin/connect-ai-page.php:134
+msgid "claude.ai and ChatGPT in the browser"
+msgstr ""
+
+#: templates/admin/connect-ai-page.php:135
+msgid "These ask you to sign in with OAuth, which WordPress does not have on its own. They need one more plugin that adds an OAuth sign-in for MCP Adapter; it gives you the link to paste. They also cannot reach a site that runs only on your own computer."
+msgstr ""
+
+#: templates/admin/connect-ai-page.php:137
 msgid "Other apps"
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:132
+#: templates/admin/connect-ai-page.php:138
 msgid "The address of your site for apps that support MCP:"
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:138
+#: templates/admin/connect-ai-page.php:144
 msgid "Settings for apps that use a configuration file"
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:139
+#: templates/admin/connect-ai-page.php:145
 msgid "These need Node.js on your computer. Replace USERNAME and APPLICATION PASSWORD."
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:147
+#: templates/admin/connect-ai-page.php:153
 msgid "4. Try it"
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:149
+#: templates/admin/connect-ai-page.php:155
 msgid "Upload the page images to the Media Library with clear names, such as jaipur-01.jpg and jaipur-02.jpg. Then ask:"
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:150
+#: templates/admin/connect-ai-page.php:156
 msgid "Make a draft of today's Jaipur ePaper from the pages I uploaded, and add the headlines."
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:151
+#: templates/admin/connect-ai-page.php:157
 msgid "Open the draft and check the date, city, page order and headlines. AI can misread small print. Then publish it."
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:158
+#: templates/admin/connect-ai-page.php:164
 msgid "AI on this site"
 msgstr ""
 
 #. translators: 1: number of editions, 2: time, such as "2 days".
-#: templates/admin/connect-ai-page.php:166
+#: templates/admin/connect-ai-page.php:172
 #, php-format
 msgid "%1$s edition made with AI so far, the last one %2$s ago."
 msgid_plural "%1$s editions made with AI so far, the last one %2$s ago."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/admin/connect-ai-page.php:172
+#: templates/admin/connect-ai-page.php:178
 msgid "No edition made with AI yet."
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:176
+#: templates/admin/connect-ai-page.php:182
 msgid "They are marked \"Made with AI\" in your list of ePapers. Only you see this; readers do not, and it is not sent anywhere."
 msgstr ""
 
-#: templates/admin/connect-ai-page.php:178
+#: templates/admin/connect-ai-page.php:184
 msgid "How is the AI working for you? Tell us"
 msgstr ""
 
