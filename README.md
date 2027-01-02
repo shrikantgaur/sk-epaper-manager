@@ -171,6 +171,13 @@ automatically. Two things change visibly:
 
 ## 📝 Changelog
 
+### 2.5.0
+* **Connect AI page:** let the Claude app list your editions, read uploaded pages, make a draft with headlines, correct a draft and report total views. Off until you switch it on. Needs WordPress 6.9, the free MCP Adapter plugin and the [extension for Claude](https://github.com/shrikantgaur/sk-epaper-claude-extension).
+* An AI app can only make and correct drafts. It has no way to publish or delete an edition, or to change a published one.
+* Editions an AI app made are marked "Made with AI" in the list of ePapers. Only you see this.
+* The ePapers menu has its own newspaper icon.
+* Developers: action `sk_epaper_ai_draft_created`.
+
 ### 2.4.0
 * **Readers:** full screen button, previous and next edition and other cities above the reader, and an archive calendar. Each has a switch in Settings.
 * **Publishers:** Main Headlines box, share counts by page and network, headlines guide.
