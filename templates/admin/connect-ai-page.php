@@ -97,6 +97,7 @@ $sk_config = wp_json_encode(
                     </li>
                     <li><?php esc_html_e( 'Open that user, go to Application Passwords, type a name such as "Claude" and add it. Copy the password: it is shown once.', 'sk-epaper-manager' ); ?></li>
                 </ol>
+                <p><?php esc_html_e( 'An Application Password has 24 letters and numbers. The password you log in to wp-admin with does not work in an AI app.', 'sk-epaper-manager' ); ?></p>
                 <p>
                     <strong><?php esc_html_e( 'Do not use your own administrator account.', 'sk-epaper-manager' ); ?></strong>
                     <?php esc_html_e( 'The password gives the AI app everything that user may do on the site, not only ePapers. To disconnect an app, revoke its password there.', 'sk-epaper-manager' ); ?>
@@ -122,8 +123,13 @@ $sk_config = wp_json_encode(
                             <button type="button" class="button sk-copy-btn" data-target="#sk-ai-site" data-copies="link"><?php esc_html_e( 'Copy', 'sk-epaper-manager' ); ?></button>
                         </p>
                     </li>
+                    <li><?php esc_html_e( 'In the Claude app, open the SK ePaper Manager extension and check that its switch is on.', 'sk-epaper-manager' ); ?></li>
                     <li><?php esc_html_e( 'Quit Claude and open it again.', 'sk-epaper-manager' ); ?></li>
                 </ol>
+                <p>
+                    <strong><?php esc_html_e( 'Does Claude find no ePaper tools, or say "401" or "not allowed"?', 'sk-epaper-manager' ); ?></strong>
+                    <?php esc_html_e( 'Then the username or the Application Password is wrong, or the password was revoked. Make a new Application Password for the AI user, enter it in the settings of the extension, and open Claude again.', 'sk-epaper-manager' ); ?>
+                </p>
 
                 <h3><?php esc_html_e( 'claude.ai and ChatGPT in the browser', 'sk-epaper-manager' ); ?></h3>
                 <p><?php esc_html_e( 'These ask you to sign in with OAuth, which WordPress does not have on its own. They need one more plugin that adds an OAuth sign-in for MCP Adapter; it gives you the link to paste. They also cannot reach a site that runs only on your own computer.', 'sk-epaper-manager' ); ?></p>
