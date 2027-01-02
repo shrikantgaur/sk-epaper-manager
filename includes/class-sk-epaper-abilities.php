@@ -37,7 +37,7 @@ class SK_EPaper_Abilities {
      * release of its own on GitHub, so that the address and the download count
      * stay the same from one plugin version to the next.
      */
-    const EXTENSION_URL = 'https://github.com/shrikantgaur/sk-epaper-manager/releases/download/claude-extension/sk-epaper-manager.mcpb';
+    const EXTENSION_URL = 'https://github.com/shrikantgaur/sk-epaper-claude-extension/releases/latest/download/sk-epaper-manager.mcpb';
 
     /**
      * Files looked at, and pages in one edition, at most.
